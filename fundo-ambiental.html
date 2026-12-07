@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Simulador do Fundo Ambiental para carros elétricos | TudoCalculado.pt</title>
-<meta name="description" content="Vê se cumpres as regras do incentivo do Fundo Ambiental para carros elétricos e quanto pagarias depois do apoio de 4 000 €.">
+<title>Simulador de apoio a carros elétricos 2027 | TudoCalculado.pt</title>
+<meta name="description" content="Simula o apoio do Governo para carros elétricos: o apoio geral do Fundo Ambiental e o novo apoio de até 15 000 € anunciado para famílias com rendimentos baixos.">
 <link rel="canonical" href="https://tudocalculado.pt/fundo-ambiental">
-<meta property="og:title" content="Simulador do Fundo Ambiental para carros elétricos | TudoCalculado.pt">
-<meta property="og:description" content="Vê se cumpres as regras do incentivo do Fundo Ambiental para carros elétricos e quanto pagarias depois do apoio de 4 000 €.">
+<meta property="og:title" content="Simulador de apoio a carros elétricos 2027 | TudoCalculado.pt">
+<meta property="og:description" content="Simula o apoio do Governo para carros elétricos: o apoio geral do Fundo Ambiental e o novo apoio de até 15 000 € anunciado para famílias com rendimentos baixos.">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7989763159459324"
      crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=Source+Serif+4:wght@400;600;700&display=swap">
@@ -75,29 +75,38 @@ footer{border-top:1px solid var(--bd)}
 <nav><a href="/iva">IVA</a><a href="/credito">Crédito</a><a href="/conversor">Conversor</a></nav></div></header>
 <main class="w">
 <section class="on">
-<h1>Simulador do Fundo Ambiental para carros elétricos</h1>
-<p class="lead">Vê se o teu carro cumpre as regras do incentivo e quanto pagarias depois do apoio.</p>
+<h1>Simulador de apoio a carros elétricos</h1>
+<p class="lead">Simula os dois apoios em cima da mesa: o apoio geral do Fundo Ambiental e o novo apoio para famílias com rendimentos baixos.</p>
 <div class="box">
-<label for="fp">Preço total de aquisição, com IVA (€)</label><input id="fp" type="number" inputmode="decimal" value="35000">
-<label for="fl">Número de lugares</label><select id="fl"><option value="n">Até 5 lugares</option><option value="m">Mais de 5 lugares</option></select>
-<label><input id="fn" type="checkbox" checked style="width:auto"> O carro é novo e 100% elétrico (categoria M1)</label>
-<label><input id="fb" type="checkbox" checked style="width:auto"> Vou abater um carro a combustão com mais de 10 anos</label>
+<label for="fm">Que apoio queres simular?</label><select id="fm"><option value="f">Famílias com rendimentos baixos (anunciado para 2027)</option><option value="g">Apoio geral a particulares (regras de 2026)</option></select>
+<label for="fp">Preço total do carro, com IVA (€)</label><input id="fp" type="number" inputmode="decimal" value="30000">
+<label for="fc">Estado do carro</label><select id="fc"><option value="n">Novo</option><option value="u">Usado, com menos de 5 anos</option><option value="o">Usado, com mais de 5 anos</option></select>
+<div class="gg"><label for="fl">Número de lugares</label><select id="fl"><option value="n">Até 5 lugares</option><option value="m">Mais de 5 lugares</option></select></div>
+<div class="ff"><label><input id="ft" type="checkbox" style="width:auto"> Tenho Tarifa Social de Energia</label>
+<label for="fi">Rendimento anual do agregado (€)</label><input id="fi" type="number" inputmode="decimal" value="9000">
+<label><input id="fd" type="checkbox" checked style="width:auto"> Compro num concessionário</label></div>
+<label><input id="fb" type="checkbox" style="width:auto"> Vou entregar um carro a combustão para abate</label>
 <div class="res" id="fr"></div>
 </div>
-<p><strong>Atenção:</strong> a simulação usa as regras do aviso de junho de 2026 para particulares. É indicativa, e a decisão final é sempre do Fundo Ambiental. Este site não é o Fundo Ambiental.</p>
-<h2>Como funciona o incentivo</h2>
-<p>O Fundo Ambiental atribuiu a particulares até 4&nbsp;000&nbsp;€ por carro 100% elétrico novo. No aviso de 2026, o preço total do carro não podia passar 38&nbsp;500&nbsp;€, ou 55&nbsp;000&nbsp;€ nos modelos com mais de cinco lugares. Também era exigido o abate de um carro a combustão com mais de 10 anos.</p>
-<p>A candidatura é feita online, na plataforma do Fundo Ambiental, e é analisada por ordem de entrada até acabar a verba.</p>
-<h2>Quando há novas candidaturas?</h2>
-<p>A última edição abriu a 11 de junho de 2026 e a verba esgotou poucas horas depois. Foi anunciado que os apoios regressam em 2027, mas as regras, os valores e as datas só são conhecidos quando o aviso for publicado. Antes de comprar, consulta sempre o aviso oficial em <a href="https://www.fundoambiental.pt" rel="noopener">fundoambiental.pt</a>.</p>
-<h2>Outros apoios do aviso de 2026</h2>
-<ul><li>Bicicletas elétricas citadinas: 50% do valor, até 750 €.</li><li>Trotinetes e outros dispositivos de mobilidade elétricos: 50%, até 500 €.</li><li>Motociclos, ciclomotores, triciclos e quadriciclos elétricos: 50%, até 1&nbsp;500 €.</li></ul>
+<p><strong>Atenção:</strong> o apoio para famílias foi anunciado pelo Governo, mas as regras finais ainda não foram publicadas e podem mudar. O apoio geral usa as regras do aviso de 2026. Os resultados são indicativos, e a decisão final é sempre da entidade responsável. Este site não é o Fundo Ambiental.</p>
+<h2>Apoio para famílias com rendimentos baixos (anunciado)</h2>
+<ul>
+<li>Comparticipação de 80% do custo do carro sem IVA, até 15&nbsp;000&nbsp;€, com mais 1&nbsp;000&nbsp;€ se entregares um carro para abate.</li>
+<li>Destina-se a quem tem Tarifa Social de Energia ou um rendimento anual abaixo de 11&nbsp;572&nbsp;€ (80% do rendimento mediano). Está prevista prioridade para quem tem Tarifa Social.</li>
+<li>Carros novos ou usados com menos de cinco anos, comprados num concessionário, até 37&nbsp;500&nbsp;€ e sem poderem ser vendidos durante três anos.</li>
+<li>Pode haver ainda até 1&nbsp;000&nbsp;€ (sem IVA) para um posto de carregamento.</li>
+</ul>
+<p>As notícias divergem em alguns pormenores, como o número de carros apoiados, e a forma de calcular o rendimento do agregado ainda não está clara. Confirma tudo no regulamento quando for publicado.</p>
+<h2>Apoio geral a particulares</h2>
+<p>No aviso de junho de 2026, o Fundo Ambiental atribuía até 4&nbsp;000&nbsp;€ por carro 100% elétrico novo, com preço até 38&nbsp;500&nbsp;€ (55&nbsp;000&nbsp;€ com mais de cinco lugares) e abate de um carro a combustão com mais de 10 anos. A verba esgotou poucas horas depois da abertura. Para 2027 está prevista uma dotação de 50 milhões de euros, com regras ainda por publicar.</p>
 <h2>Perguntas frequentes</h2>
-<h3>Posso candidatar-me a um carro que já comprei?</h3>
-<p>No aviso de 2026, eram elegíveis veículos adquiridos novos desde 1 de janeiro de 2025. Confirma sempre a data no aviso em vigor.</p>
-<h3>Os híbridos têm apoio?</h3>
-<p>No aviso de 2026, o incentivo para carros era só para veículos 100% elétricos.</p>
-<p>Última atualização: dezembro de 2026.</p>
+<h3>Já posso candidatar-me?</h3>
+<p>Ainda não. O calendário e o regulamento estão em preparação, e o programa deverá avançar em 2027.</p>
+<h3>Devo comprar o carro já?</h3>
+<p>Não deves contar com um apoio que ainda não está garantido. Espera pelas regras finais, confirma se és elegível e só depois decide.</p>
+<h3>Um carro que já comprei pode ter apoio?</h3>
+<p>No aviso de 2026, eram elegíveis carros novos adquiridos desde 1 de janeiro de 2025. Para o apoio de 2027, as regras ainda não são conhecidas.</p>
+<p>Última atualização: dezembro de 2026. Consulta sempre <a href="https://www.fundoambiental.pt" rel="noopener">fundoambiental.pt</a>.</p>
 </section>
 <h2>Outras ferramentas</h2><div class="grid"><a class="tool" href="/iva"><strong>Calculadora de IVA</strong><span>Acrescenta ou retira IVA a 23%, 13% ou 6%.</span></a><a class="tool" href="/credito"><strong>Simulador de crédito habitação</strong><span>Calcula a prestação mensal e o total de juros.</span></a><a class="tool" href="/conversor"><strong>Conversor de unidades</strong><span>Comprimento, peso e temperatura.</span></a><a class="tool" href="/percentagens"><strong>Calculadora de percentagens</strong><span>Percentagem de um valor, proporção e variação.</span></a><a class="tool" href="/desconto"><strong>Calculadora de descontos</strong><span>Vê o preço final e quanto poupas numa promoção.</span></a><a class="tool" href="/idade"><strong>Calculadora de idade</strong><span>Idade exata e dias até ao próximo aniversário.</span></a></div></main>
 <footer><div class="w"><a href="/sobre">Sobre</a><a href="/privacidade">Privacidade</a><a href="/contactos">Contactos</a><p>© 2026 TudoCalculado.pt</p></div></footer>
@@ -149,14 +158,23 @@ var nb=new Date(t.getFullYear(),d.getMonth(),d.getDate());if(nb<t)nb.setFullYear
 var dias=Math.round((nb-t)/864e5),tot=Math.round((t-d)/864e5);
 $("ar").innerHTML="<div class='big'><span>Idade</span><span>"+y+" anos</span></div><div><span>Exatamente</span><b>"+y+" anos, "+m+" meses e "+dd+" dias</b></div><div><span>Dias vividos</span><b>"+tot.toLocaleString("pt-PT")+"</b></div><div><span>Próximo aniversário</span><b>"+(dias===0?"hoje!":"daqui a "+dias+" dias")+"</b></div>"}
 $("ad").addEventListener("input",idade);idade();
-function fa(){var p=parseFloat($("fp").value),m=$("fl").value==="m",n=$("fn").checked,a=$("fb").checked,lim=m?55000:38500,e=[];
+function fa(){var f=$("fm").value==="f",p=parseFloat($("fp").value),c=$("fc").value,ab=$("fb").checked,e=[],ap=0;
+var sw=function(s,on){document.querySelectorAll(s).forEach(function(x){x.style.display=on?"":"none"})};sw(".ff",f);sw(".gg",!f);
 if(isNaN(p)||p<=0){$("fr").textContent="Indica o preço do carro.";return}
-if(!n)e.push("O incentivo é para carros novos 100% elétricos (categoria M1).");
+if(f){var i=parseFloat($("fi").value);
+if(c==="o")e.push("O carro não pode ter mais de 5 anos.");
+if(!$("ft").checked&&!(i<11572))e.push("É preciso ter Tarifa Social ou um rendimento anual abaixo de 11 572 €.");
+if(!$("fd").checked)e.push("O carro tem de ser comprado num concessionário.");
+if(p>37500)e.push("O preço ultrapassa o limite de 37 500 €.");
+ap=Math.min(0.8*p/1.23,15000)+(ab?1000:0)}
+else{var lim=$("fl").value==="m"?55000:38500;
+if(c!=="n")e.push("O apoio geral de 2026 era só para carros novos 100% elétricos.");
 if(p>lim)e.push("O preço ultrapassa o limite de "+eur(lim)+".");
-if(!a)e.push("É exigido o abate de um carro a combustão com mais de 10 anos.");
+if(!ab)e.push("Era exigido o abate de um carro a combustão com mais de 10 anos.");
+ap=4000}
 if(e.length){$("fr").innerHTML="<div class='big'><span>Provavelmente não elegível</span></div>"+e.map(function(x){return"<div><span>"+x+"</span></div>"}).join("")+"<div><span>Preço sem apoio</span><b>"+eur(p)+"</b></div>";return}
-$("fr").innerHTML="<div class='big'><span>Apoio estimado</span><span>"+eur(4000)+"</span></div><div><span>Preço do carro</span><b>"+eur(p)+"</b></div><div><span>Custo depois do apoio</span><b>"+eur(p-4000)+"</b></div>"}
-["fp","fl","fn","fb"].forEach(function(i){$(i).addEventListener("input",fa)});fa();
+$("fr").innerHTML="<div class='big'><span>Apoio estimado</span><span>"+eur(ap)+"</span></div><div><span>Preço do carro</span><b>"+eur(p)+"</b></div><div><span>Custo depois do apoio</span><b>"+eur(p-ap)+"</b></div>"}
+["fm","fp","fc","fl","ft","fi","fd","fb"].forEach(function(i){$(i).addEventListener("input",fa)});fa();
 </script>
 </body>
 </html>
