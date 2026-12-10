@@ -68,6 +68,9 @@ nav a:hover,nav a:focus-visible{color:#fff}
 input,select,.res,.ad{border-radius:4px}
 .res .big{font-family:"Source Serif 4",Georgia,serif}
 footer{border-top:1px solid var(--bd)}
+.btn{margin-top:12px;font:inherit;background:var(--ac);color:var(--card);border:0;border-radius:4px;padding:10px 14px;cursor:pointer}
+.chart{margin-top:14px}.chart svg{max-width:440px;color:var(--mut)}.lg{font-size:.85rem;color:var(--mut);display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid var(--bd);border-radius:4px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}.opt:hover,.opt:focus-visible{border-color:var(--ac)}
 </style>
 </head>
 <body>
@@ -81,13 +84,13 @@ footer{border-top:1px solid var(--bd)}
 <label for="ky">Tipo</label><select id="ky"><option value="len">Comprimento</option><option value="mass">Peso</option><option value="temp">Temperatura</option></select>
 <label for="kv">Valor</label><input id="kv" type="number" inputmode="decimal" step="any" value="1">
 <div class="row"><div><label for="kf">De</label><select id="kf"></select></div><div><label for="kt">Para</label><select id="kt"></select></div></div>
-<div class="res" id="kr"></div>
+<div class="res" id="kr"></div><button type="button" class="btn" id="sh">Partilhar simulação</button>
 </div>
 <h2>Unidades mais usadas</h2>
 <p>Em Portugal usamos o sistema métrico, mas ainda encontras polegadas em ecrãs, milhas em contextos internacionais e libras em receitas e produtos importados. Uma polegada tem 2,54 cm, uma milha tem cerca de 1,609 km e uma libra tem cerca de 453,6 g.</p>
 <p>Na temperatura, a conversão não é só uma multiplicação: de Celsius para Fahrenheit multiplica-se por 1,8 e somam-se 32.</p>
 </section>
-<h2>Outras ferramentas</h2><div class="grid"><a class="tool" href="/iva"><strong>Calculadora de IVA</strong><span>Acrescenta ou retira IVA a 23%, 13% ou 6%.</span></a><a class="tool" href="/credito"><strong>Simulador de crédito habitação</strong><span>Calcula a prestação mensal e o total de juros.</span></a><a class="tool" href="/percentagens"><strong>Calculadora de percentagens</strong><span>Percentagem de um valor, proporção e variação.</span></a><a class="tool" href="/desconto"><strong>Calculadora de descontos</strong><span>Vê o preço final e quanto poupas numa promoção.</span></a><a class="tool" href="/idade"><strong>Calculadora de idade</strong><span>Idade exata e dias até ao próximo aniversário.</span></a><a class="tool" href="/fundo-ambiental"><strong>Simulador de apoio a carros elétricos</strong><span>Simula o apoio geral e o novo apoio para famílias com rendimentos baixos.</span></a><a class="tool" href="/juros-compostos"><strong>Simulador de juros compostos</strong><span>Vê quanto uma poupança pode crescer ao longo dos anos.</span></a><a class="tool" href="/amortizacao-credito"><strong>Amortização antecipada do crédito</strong><span>Vê quanto poupas em juros ao amortizar parte do crédito.</span></a><a class="tool" href="/euribor-prestacao"><strong>Prestação com a Euribor a subir</strong><span>Simula quanto muda a prestação do crédito variável.</span></a><a class="tool" href="/orcamento-familiar"><strong>Orçamento familiar</strong><span>Compara as tuas despesas com a regra 50/30/20.</span></a></div></main>
+<h2>Outras ferramentas</h2><div class="grid"><a class="tool" href="/iva"><strong>Calculadora de IVA</strong><span>Acrescenta ou retira IVA a 23%, 13% ou 6%.</span></a><a class="tool" href="/credito"><strong>Simulador de crédito habitação</strong><span>Calcula a prestação mensal e o total de juros.</span></a><a class="tool" href="/percentagens"><strong>Calculadora de percentagens</strong><span>Percentagem de um valor, proporção e variação.</span></a><a class="tool" href="/desconto"><strong>Calculadora de descontos</strong><span>Vê o preço final e quanto poupas numa promoção.</span></a><a class="tool" href="/idade"><strong>Calculadora de idade</strong><span>Idade exata e dias até ao próximo aniversário.</span></a><a class="tool" href="/fundo-ambiental"><strong>Simulador de apoio a carros elétricos</strong><span>Simula o apoio geral e o novo apoio para famílias com rendimentos baixos.</span></a><a class="tool" href="/juros-compostos"><strong>Simulador de juros compostos</strong><span>Vê quanto uma poupança pode crescer ao longo dos anos.</span></a><a class="tool" href="/amortizacao-credito"><strong>Amortização antecipada do crédito</strong><span>Vê quanto poupas em juros ao amortizar parte do crédito.</span></a><a class="tool" href="/euribor-prestacao"><strong>Prestação com a Euribor a subir</strong><span>Simula quanto muda a prestação do crédito variável.</span></a><a class="tool" href="/orcamento-familiar"><strong>Orçamento familiar</strong><span>Compara as tuas despesas com a regra 50/30/20.</span></a><a class="tool" href="/comparador-eletrico-combustao"><strong>Carro elétrico vs combustão</strong><span>Compara o custo total ao fim de alguns anos.</span></a><a class="tool" href="/tenho-direito-apoio"><strong>Tenho direito ao apoio?</strong><span>Responde a poucas perguntas e vê se podes ter apoio para um carro elétrico.</span></a></div></main>
 <footer><div class="w"><a href="/sobre">Sobre</a><a href="/privacidade">Privacidade</a><a href="/contactos">Contactos</a><p>© 2026 TudoCalculado.pt</p></div></footer>
 <script>
 var D=document.createElement("div");D.value="len";var $=function(i){return document.getElementById(i)||D};
@@ -137,6 +140,15 @@ var nb=new Date(t.getFullYear(),d.getMonth(),d.getDate());if(nb<t)nb.setFullYear
 var dias=Math.round((nb-t)/864e5),tot=Math.round((t-d)/864e5);
 $("ar").innerHTML="<div class='big'><span>Idade</span><span>"+y+" anos</span></div><div><span>Exatamente</span><b>"+y+" anos, "+m+" meses e "+dd+" dias</b></div><div><span>Dias vividos</span><b>"+tot.toLocaleString("pt-PT")+"</b></div><div><span>Próximo aniversário</span><b>"+(dias===0?"hoje!":"daqui a "+dias+" dias")+"</b></div>"}
 $("ad").addEventListener("input",idade);idade();
+function bars(id,cats,ser,cols,leg){var el=$(id);if(el===D)return;var W=320,H=170,pl=8,pb=22,n=cats.length,bw=Math.min(30,(W-pl*2)/n*0.7),mx=0,g="",i,t;
+for(i=0;i<n;i++){t=0;ser.forEach(function(s){t+=s[i]});mx=Math.max(mx,t)}
+for(i=0;i<n;i++){var x=pl+(W-pl*2)/n*(i+0.5)-bw/2,y=H-pb;ser.forEach(function(s,k){var h=mx?s[i]/mx*(H-pb-8):0;y-=h;g+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+cols[k]+'"/>'});
+if(n<=12||i%Math.ceil(n/8)===0)g+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="10" fill="currentColor">'+cats[i]+'</text>'}
+el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Gráfico">'+g+'</svg><div class="lg">'+leg.map(function(l,k){return'<span><i style="background:'+cols[k]+'"></i>'+l+'</span>'}).join("")+'</div>'}
+(function(){var b=document.getElementById("sh");if(!b)return;var f=document.querySelectorAll(".box input,.box select"),q=new URLSearchParams(location.search);
+f.forEach(function(e){if(!e.id)return;var v=q.get(e.id);if(v===null)return;if(e.type==="checkbox")e.checked=v==="1";else e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));if(e.tagName==="SELECT")e.dispatchEvent(new Event("change",{bubbles:true}))});
+b.addEventListener("click",function(){var p=new URLSearchParams();f.forEach(function(e){if(e.id)p.set(e.id,e.type==="checkbox"?(e.checked?"1":"0"):e.value)});var u=location.origin+location.pathname+"?"+p.toString();
+if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent="Link copiado!";setTimeout(function(){b.textContent="Partilhar simulação"},2000)})}})})();
 </script>
 </body>
 </html>

@@ -68,6 +68,9 @@ nav a:hover,nav a:focus-visible{color:#fff}
 input,select,.res,.ad{border-radius:4px}
 .res .big{font-family:"Source Serif 4",Georgia,serif}
 footer{border-top:1px solid var(--bd)}
+.btn{margin-top:12px;font:inherit;background:var(--ac);color:var(--card);border:0;border-radius:4px;padding:10px 14px;cursor:pointer}
+.chart{margin-top:14px}.chart svg{max-width:440px;color:var(--mut)}.lg{font-size:.85rem;color:var(--mut);display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid var(--bd);border-radius:4px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}.opt:hover,.opt:focus-visible{border-color:var(--ac)}
 </style>
 </head>
 <body>
@@ -86,7 +89,7 @@ footer{border-top:1px solid var(--bd)}
 <label for="fi">Rendimento anual do agregado (€)</label><input id="fi" type="number" inputmode="decimal" value="9000">
 <label><input id="fd" type="checkbox" checked style="width:auto"> Compro num concessionário</label></div>
 <label><input id="fb" type="checkbox" style="width:auto"> Vou entregar um carro a combustão para abate</label>
-<div class="res" id="fr"></div>
+<div class="res" id="fr"></div><button type="button" class="btn" id="sh">Partilhar simulação</button>
 </div>
 <p><strong>Atenção:</strong> o apoio para famílias foi anunciado pelo Governo, mas as regras finais ainda não foram publicadas e podem mudar. O apoio geral usa as regras do aviso de 2026. Os resultados são indicativos, e a decisão final é sempre da entidade responsável. Este site não é o Fundo Ambiental.</p>
 <h2>Apoio para famílias com rendimentos baixos (anunciado)</h2>
@@ -99,6 +102,7 @@ footer{border-top:1px solid var(--bd)}
 <p>As notícias divergem em alguns pormenores, como o número de carros apoiados, e a forma de calcular o rendimento do agregado ainda não está clara. Confirma tudo no regulamento quando for publicado.</p>
 <h2>Apoio geral a particulares</h2>
 <p>No aviso de junho de 2026, o Fundo Ambiental atribuía até 4&nbsp;000&nbsp;€ por carro 100% elétrico novo, com preço até 38&nbsp;500&nbsp;€ (55&nbsp;000&nbsp;€ com mais de cinco lugares) e abate de um carro a combustão com mais de 10 anos. A verba esgotou poucas horas depois da abertura. Para 2027 está prevista uma dotação de 50 milhões de euros, com regras ainda por publicar.</p>
+<p>Mais pormenores no nosso guia: <a href="/guia-apoio-carro-eletrico">Apoio para carro elétrico em 2027</a>.</p>
 <h2>Perguntas frequentes</h2>
 <h3>Já posso candidatar-me?</h3>
 <p>Ainda não. O calendário e o regulamento estão em preparação, e o programa deverá avançar em 2027.</p>
@@ -108,7 +112,7 @@ footer{border-top:1px solid var(--bd)}
 <p>No aviso de 2026, eram elegíveis carros novos adquiridos desde 1 de janeiro de 2025. Para o apoio de 2027, as regras ainda não são conhecidas.</p>
 <p>Última atualização: dezembro de 2026. Consulta sempre <a href="https://www.fundoambiental.pt" rel="noopener">fundoambiental.pt</a>.</p>
 </section>
-<h2>Outras ferramentas</h2><div class="grid"><a class="tool" href="/iva"><strong>Calculadora de IVA</strong><span>Acrescenta ou retira IVA a 23%, 13% ou 6%.</span></a><a class="tool" href="/credito"><strong>Simulador de crédito habitação</strong><span>Calcula a prestação mensal e o total de juros.</span></a><a class="tool" href="/conversor"><strong>Conversor de unidades</strong><span>Comprimento, peso e temperatura.</span></a><a class="tool" href="/percentagens"><strong>Calculadora de percentagens</strong><span>Percentagem de um valor, proporção e variação.</span></a><a class="tool" href="/desconto"><strong>Calculadora de descontos</strong><span>Vê o preço final e quanto poupas numa promoção.</span></a><a class="tool" href="/idade"><strong>Calculadora de idade</strong><span>Idade exata e dias até ao próximo aniversário.</span></a><a class="tool" href="/juros-compostos"><strong>Simulador de juros compostos</strong><span>Vê quanto uma poupança pode crescer ao longo dos anos.</span></a><a class="tool" href="/amortizacao-credito"><strong>Amortização antecipada do crédito</strong><span>Vê quanto poupas em juros ao amortizar parte do crédito.</span></a><a class="tool" href="/euribor-prestacao"><strong>Prestação com a Euribor a subir</strong><span>Simula quanto muda a prestação do crédito variável.</span></a><a class="tool" href="/orcamento-familiar"><strong>Orçamento familiar</strong><span>Compara as tuas despesas com a regra 50/30/20.</span></a></div></main>
+<h2>Outras ferramentas</h2><div class="grid"><a class="tool" href="/iva"><strong>Calculadora de IVA</strong><span>Acrescenta ou retira IVA a 23%, 13% ou 6%.</span></a><a class="tool" href="/credito"><strong>Simulador de crédito habitação</strong><span>Calcula a prestação mensal e o total de juros.</span></a><a class="tool" href="/conversor"><strong>Conversor de unidades</strong><span>Comprimento, peso e temperatura.</span></a><a class="tool" href="/percentagens"><strong>Calculadora de percentagens</strong><span>Percentagem de um valor, proporção e variação.</span></a><a class="tool" href="/desconto"><strong>Calculadora de descontos</strong><span>Vê o preço final e quanto poupas numa promoção.</span></a><a class="tool" href="/idade"><strong>Calculadora de idade</strong><span>Idade exata e dias até ao próximo aniversário.</span></a><a class="tool" href="/juros-compostos"><strong>Simulador de juros compostos</strong><span>Vê quanto uma poupança pode crescer ao longo dos anos.</span></a><a class="tool" href="/amortizacao-credito"><strong>Amortização antecipada do crédito</strong><span>Vê quanto poupas em juros ao amortizar parte do crédito.</span></a><a class="tool" href="/euribor-prestacao"><strong>Prestação com a Euribor a subir</strong><span>Simula quanto muda a prestação do crédito variável.</span></a><a class="tool" href="/orcamento-familiar"><strong>Orçamento familiar</strong><span>Compara as tuas despesas com a regra 50/30/20.</span></a><a class="tool" href="/comparador-eletrico-combustao"><strong>Carro elétrico vs combustão</strong><span>Compara o custo total ao fim de alguns anos.</span></a><a class="tool" href="/tenho-direito-apoio"><strong>Tenho direito ao apoio?</strong><span>Responde a poucas perguntas e vê se podes ter apoio para um carro elétrico.</span></a></div></main>
 <footer><div class="w"><a href="/sobre">Sobre</a><a href="/privacidade">Privacidade</a><a href="/contactos">Contactos</a><p>© 2026 TudoCalculado.pt</p></div></footer>
 <script>
 var D=document.createElement("div");D.value="len";var $=function(i){return document.getElementById(i)||D};
@@ -175,6 +179,15 @@ ap=4000}
 if(e.length){$("fr").innerHTML="<div class='big'><span>Provavelmente não elegível</span></div>"+e.map(function(x){return"<div><span>"+x+"</span></div>"}).join("")+"<div><span>Preço sem apoio</span><b>"+eur(p)+"</b></div>";return}
 $("fr").innerHTML="<div class='big'><span>Apoio estimado</span><span>"+eur(ap)+"</span></div><div><span>Preço do carro</span><b>"+eur(p)+"</b></div><div><span>Custo depois do apoio</span><b>"+eur(p-ap)+"</b></div>"}
 ["fm","fp","fc","fl","ft","fi","fd","fb"].forEach(function(i){$(i).addEventListener("input",fa)});fa();
+function bars(id,cats,ser,cols,leg){var el=$(id);if(el===D)return;var W=320,H=170,pl=8,pb=22,n=cats.length,bw=Math.min(30,(W-pl*2)/n*0.7),mx=0,g="",i,t;
+for(i=0;i<n;i++){t=0;ser.forEach(function(s){t+=s[i]});mx=Math.max(mx,t)}
+for(i=0;i<n;i++){var x=pl+(W-pl*2)/n*(i+0.5)-bw/2,y=H-pb;ser.forEach(function(s,k){var h=mx?s[i]/mx*(H-pb-8):0;y-=h;g+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+cols[k]+'"/>'});
+if(n<=12||i%Math.ceil(n/8)===0)g+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="10" fill="currentColor">'+cats[i]+'</text>'}
+el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Gráfico">'+g+'</svg><div class="lg">'+leg.map(function(l,k){return'<span><i style="background:'+cols[k]+'"></i>'+l+'</span>'}).join("")+'</div>'}
+(function(){var b=document.getElementById("sh");if(!b)return;var f=document.querySelectorAll(".box input,.box select"),q=new URLSearchParams(location.search);
+f.forEach(function(e){if(!e.id)return;var v=q.get(e.id);if(v===null)return;if(e.type==="checkbox")e.checked=v==="1";else e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));if(e.tagName==="SELECT")e.dispatchEvent(new Event("change",{bubbles:true}))});
+b.addEventListener("click",function(){var p=new URLSearchParams();f.forEach(function(e){if(e.id)p.set(e.id,e.type==="checkbox"?(e.checked?"1":"0"):e.value)});var u=location.origin+location.pathname+"?"+p.toString();
+if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent="Link copiado!";setTimeout(function(){b.textContent="Partilhar simulação"},2000)})}})})();
 </script>
 </body>
 </html>
