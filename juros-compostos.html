@@ -2,6 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#07152b">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Simulador de juros compostos – poupança e depósitos mensais | TudoCalculado.pt</title>
 <meta name="description" content="Simula quanto cresce uma poupança com juros compostos, com capital inicial, depósitos mensais, taxa e prazo.">
@@ -10,72 +11,63 @@
 <meta property="og:description" content="Simula quanto cresce uma poupança com juros compostos, com capital inicial, depósitos mensais, taxa e prazo.">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7989763159459324"
      crossorigin="anonymous"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=Source+Serif+4:wght@400;600;700&display=swap">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f0b429'/%3E%3Cpath d='M8 11h16M8 20.5l5 5 11-9.5' stroke='%230b1f3f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f3f'/%3E%3Cpath d='M8 11h16M8 20.5l5 5 11-9.5' stroke='%232fc4f5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#f2f5f8;--fg:#14202b;--mut:#55636f;--card:#fff;--bd:#d5dde5;--ac:#0a5c8a;--hi:#ffe08a;--hif:#3a2c00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161d;--fg:#e6edf3;--mut:#9aa9b6;--card:#17212b;--bd:#27333f;--ac:#6cc0f0;--hi:#5b4a10;--hif:#ffe9a8}}
-:root[data-theme="dark"]{--bg:#0f161d;--fg:#e6edf3;--mut:#9aa9b6;--card:#17212b;--bd:#27333f;--ac:#6cc0f0;--hi:#5b4a10;--hif:#ffe9a8}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
-.w{max-width:720px;margin:0 auto;padding:0 18px}
-header{border-bottom:1px solid var(--bd);background:var(--card)}
-header .w{display:flex;align-items:baseline;justify-content:space-between;padding-top:14px;padding-bottom:14px;gap:12px;flex-wrap:wrap}
-.logo{font-weight:700;font-size:1.35rem;color:var(--fg);text-decoration:none}
-.logo b{color:var(--ac)}
-nav a{color:var(--mut);text-decoration:none;margin-left:14px;font-size:.95rem}
-nav a:hover,nav a:focus-visible{color:var(--ac);text-decoration:underline}
-h1{font-size:1.9rem;line-height:1.2;margin:28px 0 8px}
-h2{font-size:1.25rem;margin:28px 0 8px}
-p{margin:0 0 12px;max-width:68ch}
-.lead{color:var(--mut)}
-.grid{display:grid;gap:12px;margin:18px 0}
-.tool{display:block;background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:6px;padding:14px 16px;color:inherit;text-decoration:none}
-.tool:hover,.tool:focus-visible{border-color:var(--ac)}
-.tool strong{display:block;font-size:1.1rem}
-.tool span{color:var(--mut);font-size:.95rem}
-.box{background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:16px;margin:16px 0}
-label{display:block;font-weight:500;margin:10px 0 4px;font-size:.95rem}
-input,select{width:100%;font:inherit;padding:10px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg)}
-input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.res{background:var(--hi);color:var(--hif);border-radius:6px;padding:12px 14px;margin-top:14px}
-.res div{display:flex;justify-content:space-between;gap:10px}
-.res .big{font-size:1.5rem;font-weight:700}
-.ad{margin:20px 0;min-height:90px;border:1px dashed var(--bd);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:.8rem}
-.ad::before{content:"Publicidade"}
-section[data-v]{display:none}
-section[data-v].on{display:block}
-footer{border-top:1px solid var(--bd);margin-top:40px;padding:20px 0;color:var(--mut);font-size:.9rem}
-footer a{color:var(--mut);margin-right:14px}
-ul{padding-left:20px;max-width:68ch}
-
-:root{--bg:#f5f6f8;--fg:#101828;--mut:#4a5565;--card:#fff;--bd:#d3d9e2;--ac:#12386b;--hi:#12284c;--hif:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1420;--fg:#e8ecf2;--mut:#9aa6b8;--card:#152033;--bd:#26344a;--ac:#8db4f0;--hi:#1d3a66;--hif:#fff}}
-h1,h2{font-family:"Source Serif 4",Georgia,serif}
-h1{font-weight:600;letter-spacing:-.01em;font-size:2.05rem;margin-top:34px}
-h2{font-weight:600}
-header{background:#0b1f3f;border-bottom:3px solid #f0b429}
-.logo{font-family:"Source Serif 4",Georgia,serif;color:#fff;display:flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:400}
-.logo b{color:#fff;font-weight:700}
-.logo i{font-style:normal;color:#f0b429}
-nav a{color:#c5d0e2}
-nav a:hover,nav a:focus-visible{color:#fff}
-.tool{border-left:1px solid var(--bd);border-top:3px solid var(--ac);border-radius:4px}
-.tool strong{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
-.box{border-top:3px solid var(--ac);border-radius:4px}
-input,select,.res,.ad{border-radius:4px}
-.res .big{font-family:"Source Serif 4",Georgia,serif}
-footer{border-top:1px solid var(--bd)}
-.btn{margin-top:12px;font:inherit;background:var(--ac);color:var(--card);border:0;border-radius:4px;padding:10px 14px;cursor:pointer}
-.chart{margin-top:14px}.chart svg{max-width:440px;color:var(--mut)}.lg{font-size:.85rem;color:var(--mut);display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
-.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid var(--bd);border-radius:4px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}.opt:hover,.opt:focus-visible{border-color:var(--ac)}
+:root{--navy:#07152b;--blue:#168bd2;--cyan:#32c5f4;--ink:#122033;--muted:#607086;--line:#e2e9f1;--bg:#f4f7fb;--card:#fff;--shadow:0 12px 35px rgba(11,31,63,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "DM Sans",system-ui,sans-serif}
+a{color:var(--blue)}button,input{font:inherit}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+main.w{width:min(780px,calc(100% - 40px));margin:auto;padding:8px 0 30px}
+header{position:sticky;top:0;z-index:20;background:rgba(7,21,43,.97);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1)}
+.topbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;font:800 21px Manrope,sans-serif;letter-spacing:-.7px}
+.brand-mark{width:37px;height:37px;border-radius:11px;background:linear-gradient(135deg,#35d0f7,#0877c9);display:grid;place-items:center;color:#061a35;font-weight:900;font-size:23px}
+.brand span span{color:var(--cyan)}
+nav{display:flex;align-items:center;gap:23px}nav a{color:#d5e2f2;text-decoration:none;font-size:14px;font-weight:600}nav a:hover{color:var(--cyan)}
+.nav-cta{padding:10px 15px;border-radius:10px;background:#168bd2;color:#fff}
+h1,h2,h3{font-family:Manrope,"DM Sans",sans-serif;letter-spacing:-.6px;color:var(--navy)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:34px 0 8px;font-weight:800}
+h2{font-size:1.4rem;margin:34px 0 10px;font-weight:800}h3{font-size:1.1rem;margin:20px 0 4px}
+p{margin:0 0 14px;max-width:68ch}.lead{color:var(--muted);font-size:1.08rem}
+ul{padding-left:22px;max-width:68ch}li{margin:4px 0}
+.grid{display:grid;gap:12px;margin:18px 0;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.tool{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;color:inherit;text-decoration:none;box-shadow:var(--shadow)}
+.tool:hover,.tool:focus-visible{border-color:var(--blue)}
+.tool strong{display:block;font-family:Manrope,sans-serif;font-size:1.02rem;color:var(--navy)}
+.tool span{color:var(--muted);font-size:.92rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:var(--shadow)}
+label{display:block;font-weight:600;margin:12px 0 5px;font-size:.95rem}
+input,select{width:100%;padding:11px 12px;border:1px solid #cdd8e5;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:auto}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res{background:linear-gradient(120deg,#07152b,#0b2850);color:#fff;border-radius:12px;padding:15px 17px;margin-top:16px}
+.res div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.res .big{font:800 1.45rem Manrope,sans-serif;color:var(--cyan);padding-bottom:6px}
+.btn{margin-top:14px;font-weight:700;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 16px;cursor:pointer}.btn:hover{background:#0f78b8}
+.chart{margin-top:16px}.chart svg{max-width:460px;color:var(--muted)}
+.lg{font-size:.85rem;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+.opt{display:block;width:100%;text-align:left;margin:9px 0;padding:13px 14px;border:1px solid #cdd8e5;border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}.opt:hover,.opt:focus-visible{border-color:var(--blue)}
+footer{background:#061326;color:#c1d0e2;padding:35px 0 25px;margin-top:30px}
+.footer-inner{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.footer-brand{color:#fff;font:800 19px Manrope}.footer-brand span{color:var(--cyan)}
+footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;text-decoration:none;font-size:13px;margin-right:16px}footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:22px;padding-top:16px;color:#8298b2;font-size:11px}
+@media(max-width:850px){nav{gap:13px}.wrap{width:min(100% - 28px,1160px)}main.w{width:min(100% - 28px,780px)}.topbar{min-height:66px}.brand{font-size:18px}.brand-mark{width:34px;height:34px}nav a:not(.nav-cta){display:none}}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="w"><a class="logo" href="/" aria-label="TudoCalculado.pt"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#f0b429"/><path d="M8 11h16M8 20.5l5 5 11-9.5" stroke="#0b1f3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Tudo<b>Calculado</b><i>.pt</i></span></a>
-<nav><a href="/iva">IVA</a><a href="/credito">Crédito</a><a href="/conversor">Conversor</a></nav></div></header>
+<header>
+ <div class="wrap topbar">
+  <a class="brand" href="/" aria-label="TudoCalculado.pt"><span class="brand-mark">✓</span><span>TudoCalculado<span>.pt</span></span></a>
+  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/#guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
+ </div>
+</header>
 <main class="w">
 <section class="on">
 <h1>Simulador de juros compostos</h1>
@@ -103,8 +95,14 @@ footer{border-top:1px solid var(--bd)}
 <p>Aqui a taxa anual é dividida por 12 para obter a taxa mensal. Com 3% ao ano, a taxa efetiva é um pouco superior, cerca de 3,04%, porque os juros se acumulam mês a mês.</p>
 <p>Este resultado é indicativo e não é aconselhamento financeiro.</p>
 </section>
-<h2>Outras ferramentas</h2><div class="grid"><a class="tool" href="/iva"><strong>Calculadora de IVA</strong><span>Acrescenta ou retira IVA a 23%, 13% ou 6%.</span></a><a class="tool" href="/credito"><strong>Simulador de crédito habitação</strong><span>Calcula a prestação mensal e o total de juros.</span></a><a class="tool" href="/conversor"><strong>Conversor de unidades</strong><span>Comprimento, peso e temperatura.</span></a><a class="tool" href="/percentagens"><strong>Calculadora de percentagens</strong><span>Percentagem de um valor, proporção e variação.</span></a><a class="tool" href="/desconto"><strong>Calculadora de descontos</strong><span>Vê o preço final e quanto poupas numa promoção.</span></a><a class="tool" href="/idade"><strong>Calculadora de idade</strong><span>Idade exata e dias até ao próximo aniversário.</span></a><a class="tool" href="/fundo-ambiental"><strong>Simulador de apoio a carros elétricos</strong><span>Simula o apoio geral e o novo apoio para famílias com rendimentos baixos.</span></a><a class="tool" href="/amortizacao-credito"><strong>Amortização antecipada do crédito</strong><span>Vê quanto poupas em juros ao amortizar parte do crédito.</span></a><a class="tool" href="/euribor-prestacao"><strong>Prestação com a Euribor a subir</strong><span>Simula quanto muda a prestação do crédito variável.</span></a><a class="tool" href="/orcamento-familiar"><strong>Orçamento familiar</strong><span>Compara as tuas despesas com a regra 50/30/20.</span></a><a class="tool" href="/comparador-eletrico-combustao"><strong>Carro elétrico vs combustão</strong><span>Compara o custo total ao fim de alguns anos.</span></a><a class="tool" href="/tenho-direito-apoio"><strong>Tenho direito ao apoio?</strong><span>Responde a poucas perguntas e vê se podes ter apoio para um carro elétrico.</span></a></div></main>
-<footer><div class="w"><a href="/sobre">Sobre</a><a href="/privacidade">Privacidade</a><a href="/contactos">Contactos</a><p>© 2026 TudoCalculado.pt</p></div></footer>
+<h2>Outras ferramentas</h2><div class="grid"><a class="tool" href="/iva"><strong>Calculadora de IVA</strong><span>Acrescenta ou retira IVA a 23%, 13% ou 6%.</span></a><a class="tool" href="/credito"><strong>Simulador de crédito habitação</strong><span>Calcula a prestação mensal e o total de juros.</span></a><a class="tool" href="/conversor"><strong>Conversor de unidades</strong><span>Comprimento, peso e temperatura.</span></a><a class="tool" href="/percentagens"><strong>Calculadora de percentagens</strong><span>Percentagem de um valor, proporção e variação.</span></a><a class="tool" href="/desconto"><strong>Calculadora de descontos</strong><span>Vê o preço final e quanto poupas numa promoção.</span></a><a class="tool" href="/idade"><strong>Calculadora de idade</strong><span>Idade exata e dias até ao próximo aniversário.</span></a><a class="tool" href="/fundo-ambiental"><strong>Simulador de apoio a carros elétricos</strong><span>Simula o apoio geral e o novo apoio para famílias com rendimentos baixos.</span></a><a class="tool" href="/amortizacao-credito"><strong>Amortização antecipada do crédito</strong><span>Vê quanto poupas em juros ao amortizar parte do crédito.</span></a><a class="tool" href="/euribor-prestacao"><strong>Prestação com a Euribor a subir</strong><span>Simula quanto muda a prestação do crédito variável.</span></a><a class="tool" href="/orcamento-familiar"><strong>Orçamento familiar</strong><span>Compara as tuas despesas com a regra 50/30/20.</span></a><a class="tool" href="/comparador-eletrico-combustao"><strong>Carro elétrico vs combustão</strong><span>Compara o custo total ao fim de alguns anos.</span></a><a class="tool" href="/tenho-direito-apoio"><strong>Tenho direito ao apoio?</strong><span>Responde a poucas perguntas e vê se podes ter apoio para um carro elétrico.</span></a><a class="tool" href="/salario-liquido"><strong>Estimativa de salário líquido</strong><span>Estima o líquido a partir do bruto, da retenção e do subsídio de alimentação.</span></a><a class="tool" href="/imi"><strong>Simulador de IMI</strong><span>Estima o IMI anual com o VPT e a taxa do município.</span></a><a class="tool" href="/inflacao"><strong>Calculadora de inflação</strong><span>Vê como a inflação reduz o poder de compra.</span></a><a class="tool" href="/paineis-solares"><strong>Painéis solares: poupança</strong><span>Estima a poupança anual e o retorno do investimento.</span></a><a class="tool" href="/eletricidade"><strong>Consumo de eletricidade</strong><span>Calcula o custo de usar um aparelho.</span></a><a class="tool" href="/combustivel"><strong>Custo de combustível</strong><span>Calcula o custo de uma viagem.</span></a></div></main>
+<footer>
+ <div class="wrap">
+  <div class="footer-inner"><div><div class="footer-brand">TudoCalculado<span>.pt</span></div><p>Ferramentas gratuitas e informação útil para apoiar decisões do dia a dia. Os simuladores apresentam estimativas e não substituem aconselhamento profissional nem informação oficial.</p></div>
+  <div><a href="/sobre">Sobre</a><a href="/contactos">Contactos</a><a href="/privacidade">Privacidade</a><a href="https://www.fundoambiental.pt/" target="_blank" rel="noopener">Fundo Ambiental</a></div></div>
+  <div class="footer-bottom">© 2026 TudoCalculado.pt · Conteúdos informativos em português de Portugal.</div>
+ </div>
+</footer>
 <script>
 var D=document.createElement("div");D.value="len";var $=function(i){return document.getElementById(i)||D};
 var eur=function(n){return n.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})};

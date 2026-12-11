@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#07152b">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora de consumo de eletricidade de um aparelho | TudoCalculado.pt</title>
+<meta name="description" content="Calcula quantos kWh e quanto custa usar um aparelho elétrico, a partir da potência, das horas de uso e do preço do kWh.">
+<link rel="canonical" href="https://tudocalculado.pt/eletricidade">
+<meta property="og:title" content="Calculadora de consumo de eletricidade de um aparelho | TudoCalculado.pt">
+<meta property="og:description" content="Calcula quantos kWh e quanto custa usar um aparelho elétrico, a partir da potência, das horas de uso e do preço do kWh.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7989763159459324"
+     crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f3f'/%3E%3Cpath d='M8 11h16M8 20.5l5 5 11-9.5' stroke='%232fc4f5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#07152b;--blue:#168bd2;--cyan:#32c5f4;--ink:#122033;--muted:#607086;--line:#e2e9f1;--bg:#f4f7fb;--card:#fff;--shadow:0 12px 35px rgba(11,31,63,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "DM Sans",system-ui,sans-serif}
+a{color:var(--blue)}button,input{font:inherit}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+main.w{width:min(780px,calc(100% - 40px));margin:auto;padding:8px 0 30px}
+header{position:sticky;top:0;z-index:20;background:rgba(7,21,43,.97);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1)}
+.topbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;font:800 21px Manrope,sans-serif;letter-spacing:-.7px}
+.brand-mark{width:37px;height:37px;border-radius:11px;background:linear-gradient(135deg,#35d0f7,#0877c9);display:grid;place-items:center;color:#061a35;font-weight:900;font-size:23px}
+.brand span span{color:var(--cyan)}
+nav{display:flex;align-items:center;gap:23px}nav a{color:#d5e2f2;text-decoration:none;font-size:14px;font-weight:600}nav a:hover{color:var(--cyan)}
+.nav-cta{padding:10px 15px;border-radius:10px;background:#168bd2;color:#fff}
+h1,h2,h3{font-family:Manrope,"DM Sans",sans-serif;letter-spacing:-.6px;color:var(--navy)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:34px 0 8px;font-weight:800}
+h2{font-size:1.4rem;margin:34px 0 10px;font-weight:800}h3{font-size:1.1rem;margin:20px 0 4px}
+p{margin:0 0 14px;max-width:68ch}.lead{color:var(--muted);font-size:1.08rem}
+ul{padding-left:22px;max-width:68ch}li{margin:4px 0}
+.grid{display:grid;gap:12px;margin:18px 0;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.tool{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;color:inherit;text-decoration:none;box-shadow:var(--shadow)}
+.tool:hover,.tool:focus-visible{border-color:var(--blue)}
+.tool strong{display:block;font-family:Manrope,sans-serif;font-size:1.02rem;color:var(--navy)}
+.tool span{color:var(--muted);font-size:.92rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:var(--shadow)}
+label{display:block;font-weight:600;margin:12px 0 5px;font-size:.95rem}
+input,select{width:100%;padding:11px 12px;border:1px solid #cdd8e5;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:auto}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res{background:linear-gradient(120deg,#07152b,#0b2850);color:#fff;border-radius:12px;padding:15px 17px;margin-top:16px}
+.res div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.res .big{font:800 1.45rem Manrope,sans-serif;color:var(--cyan);padding-bottom:6px}
+.btn{margin-top:14px;font-weight:700;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 16px;cursor:pointer}.btn:hover{background:#0f78b8}
+.chart{margin-top:16px}.chart svg{max-width:460px;color:var(--muted)}
+.lg{font-size:.85rem;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+.opt{display:block;width:100%;text-align:left;margin:9px 0;padding:13px 14px;border:1px solid #cdd8e5;border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}.opt:hover,.opt:focus-visible{border-color:var(--blue)}
+footer{background:#061326;color:#c1d0e2;padding:35px 0 25px;margin-top:30px}
+.footer-inner{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.footer-brand{color:#fff;font:800 19px Manrope}.footer-brand span{color:var(--cyan)}
+footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;text-decoration:none;font-size:13px;margin-right:16px}footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:22px;padding-top:16px;color:#8298b2;font-size:11px}
+@media(max-width:850px){nav{gap:13px}.wrap{width:min(100% - 28px,1160px)}main.w{width:min(100% - 28px,780px)}.topbar{min-height:66px}.brand{font-size:18px}.brand-mark{width:34px;height:34px}nav a:not(.nav-cta){display:none}}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap topbar">
+  <a class="brand" href="/" aria-label="TudoCalculado.pt"><span class="brand-mark">✓</span><span>TudoCalculado<span>.pt</span></span></a>
+  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/#guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
+ </div>
+</header>
+<main class="w">
+<section class="on">
+<h1>Consumo de eletricidade de um aparelho</h1>
+<p class="lead">Descobre quanto custa usar um aparelho elétrico.</p>
+<div class="box"><div class="row"><div><label for="elP">Potência do aparelho (W)</label><input id="elP" type="number" inputmode="decimal" step="any" value="1500"></div><div><label for="elH">Horas de uso por dia</label><input id="elH" type="number" inputmode="decimal" step="any" value="2"></div></div><div class="row"><div><label for="elD">Dias de uso</label><input id="elD" type="number" inputmode="decimal" step="any" value="30"></div><div><label for="elE">Preço do kWh (€)</label><input id="elE" type="number" inputmode="decimal" step="any" value="0.20"></div></div><div class="res" id="elR"></div><button type="button" class="btn" id="sh">Partilhar simulação</button></div>
+<p><strong>Atenção:</strong> o preço do kWh é um exemplo. Usa o da tua fatura.</p>
+<h2>Como funciona</h2>
+<p>O consumo em kWh é a potência em quilowatts (watts a dividir por 1&nbsp;000) multiplicada pelas horas de uso. O custo é esse consumo multiplicado pelo preço do kWh.</p>
+<h2>Exemplo</h2>
+<p>Um aquecedor de 1&nbsp;500 W usado 2 horas por dia durante 30 dias consome 90 kWh. A 0,20&nbsp;€/kWh, custa <strong>18,00 €</strong>.</p>
+<h2>Onde vejo a potência e o preço</h2>
+<ul><li>A <strong>potência</strong> está na etiqueta do aparelho, em watts (W).</li><li>O <strong>preço do kWh</strong> está na fatura de eletricidade, e inclui normalmente a energia e os impostos que pagas por kWh.</li></ul>
+<h2>O que não está incluído</h2>
+<p>A potência contratada e outros custos fixos da fatura. Alguns aparelhos, como frigoríficos, não funcionam sempre à potência máxima.</p>
+<h2>Perguntas frequentes</h2>
+<h3>Como poupo eletricidade?</h3><p>Usa esta calculadora para encontrar os aparelhos que mais pesam e reduz o tempo de uso ou troca-os por modelos mais eficientes.</p>
+<p>Este resultado é indicativo.</p>
+</section>
+<h2>Outras ferramentas</h2><div class="grid"><a class="tool" href="/iva"><strong>Calculadora de IVA</strong><span>Acrescenta ou retira IVA a 23%, 13% ou 6%.</span></a><a class="tool" href="/credito"><strong>Simulador de crédito habitação</strong><span>Calcula a prestação mensal e o total de juros.</span></a><a class="tool" href="/conversor"><strong>Conversor de unidades</strong><span>Comprimento, peso e temperatura.</span></a><a class="tool" href="/percentagens"><strong>Calculadora de percentagens</strong><span>Percentagem de um valor, proporção e variação.</span></a><a class="tool" href="/desconto"><strong>Calculadora de descontos</strong><span>Vê o preço final e quanto poupas numa promoção.</span></a><a class="tool" href="/idade"><strong>Calculadora de idade</strong><span>Idade exata e dias até ao próximo aniversário.</span></a><a class="tool" href="/fundo-ambiental"><strong>Simulador de apoio a carros elétricos</strong><span>Simula o apoio geral e o novo apoio para famílias com rendimentos baixos.</span></a><a class="tool" href="/juros-compostos"><strong>Simulador de juros compostos</strong><span>Vê quanto uma poupança pode crescer ao longo dos anos.</span></a><a class="tool" href="/amortizacao-credito"><strong>Amortização antecipada do crédito</strong><span>Vê quanto poupas em juros ao amortizar parte do crédito.</span></a><a class="tool" href="/euribor-prestacao"><strong>Prestação com a Euribor a subir</strong><span>Simula quanto muda a prestação do crédito variável.</span></a><a class="tool" href="/orcamento-familiar"><strong>Orçamento familiar</strong><span>Compara as tuas despesas com a regra 50/30/20.</span></a><a class="tool" href="/comparador-eletrico-combustao"><strong>Carro elétrico vs combustão</strong><span>Compara o custo total ao fim de alguns anos.</span></a><a class="tool" href="/tenho-direito-apoio"><strong>Tenho direito ao apoio?</strong><span>Responde a poucas perguntas e vê se podes ter apoio para um carro elétrico.</span></a><a class="tool" href="/salario-liquido"><strong>Estimativa de salário líquido</strong><span>Estima o líquido a partir do bruto, da retenção e do subsídio de alimentação.</span></a><a class="tool" href="/imi"><strong>Simulador de IMI</strong><span>Estima o IMI anual com o VPT e a taxa do município.</span></a><a class="tool" href="/inflacao"><strong>Calculadora de inflação</strong><span>Vê como a inflação reduz o poder de compra.</span></a><a class="tool" href="/paineis-solares"><strong>Painéis solares: poupança</strong><span>Estima a poupança anual e o retorno do investimento.</span></a><a class="tool" href="/combustivel"><strong>Custo de combustível</strong><span>Calcula o custo de uma viagem.</span></a></div></main>
+<footer>
+ <div class="wrap">
+  <div class="footer-inner"><div><div class="footer-brand">TudoCalculado<span>.pt</span></div><p>Ferramentas gratuitas e informação útil para apoiar decisões do dia a dia. Os simuladores apresentam estimativas e não substituem aconselhamento profissional nem informação oficial.</p></div>
+  <div><a href="/sobre">Sobre</a><a href="/contactos">Contactos</a><a href="/privacidade">Privacidade</a><a href="https://www.fundoambiental.pt/" target="_blank" rel="noopener">Fundo Ambiental</a></div></div>
+  <div class="footer-bottom">© 2026 TudoCalculado.pt · Conteúdos informativos em português de Portugal.</div>
+ </div>
+</footer>
+<script>
+var D=document.createElement("div");D.value="len";var $=function(i){return document.getElementById(i)||D};
+var eur=function(n){return n.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})};
+
+
+function iva(){var v=parseFloat($("iv").value)||0,t=parseFloat($("it").value)/100,c=$("im").value==="c";
+var b=c?v/(1+t):v,tot=c?v:v*(1+t);
+$("ir").innerHTML="<div><span>Valor sem IVA</span><b>"+eur(b)+"</b></div><div><span>IVA</span><b>"+eur(tot-b)+"</b></div><div class='big'><span>Total</span><span>"+eur(tot)+"</span></div>"}
+["iv","it","im"].forEach(function(i){$(i).addEventListener("input",iva)});iva();
+
+function cred(){var P=parseFloat($("cc").value)||0,a=(parseFloat($("ct").value)||0)/1200,n=Math.round((parseFloat($("ca").value)||0)*12);
+if(P<=0||n<=0){$("cr").textContent="Preenche o montante e o prazo.";return}
+var m=a===0?P/n:P*a/(1-Math.pow(1+a,-n)),tot=m*n;
+$("cr").innerHTML="<div class='big'><span>Prestação mensal</span><span>"+eur(m)+"</span></div><div><span>Total a pagar</span><b>"+eur(tot)+"</b></div><div><span>Total de juros</span><b>"+eur(tot-P)+"</b></div>"}
+["cc","ct","ca"].forEach(function(i){$(i).addEventListener("input",cred)});cred();
+
+var U={len:{"Metro":1,"Quilómetro":1000,"Centímetro":.01,"Milímetro":.001,"Milha":1609.344,"Polegada":.0254,"Pé":.3048},
+mass:{"Quilograma":1,"Grama":.001,"Tonelada":1000,"Libra":.45359237,"Onça":.028349523},temp:{"Celsius":0,"Fahrenheit":0,"Kelvin":0}};
+function fill(){var k=U[$("ky").value],o=Object.keys(k).map(function(x){return"<option>"+x+"</option>"}).join("");
+$("kf").innerHTML=o;$("kt").innerHTML=o;$("kt").selectedIndex=1;conv()}
+function conv(){var t=$("ky").value,v=parseFloat($("kv").value),f=$("kf").value,to=$("kt").value,r;
+if(isNaN(v)){$("kr").textContent="Indica um valor.";return}
+if(t==="temp"){var c=f==="Celsius"?v:f==="Fahrenheit"?(v-32)/1.8:v-273.15;r=to==="Celsius"?c:to==="Fahrenheit"?c*1.8+32:c+273.15}
+else r=v*U[t][f]/U[t][to];
+$("kr").innerHTML="<div class='big'><span>Resultado</span><span>"+r.toLocaleString("pt-PT",{maximumFractionDigits:6})+" "+to.toLowerCase()+"</span></div>"}
+$("ky").addEventListener("change",fill);["kv","kf","kt"].forEach(function(i){$(i).addEventListener("input",conv)});fill();
+var num=function(x){return isFinite(x)?x.toLocaleString("pt-PT",{maximumFractionDigits:2}):"–"};
+function perc(){var a=parseFloat($("pa").value),b=parseFloat($("pb").value);
+if(isNaN(a)||isNaN(b)){$("pr").textContent="Preenche os dois valores.";return}
+$("pr").innerHTML="<div><span>"+num(a)+"% de "+num(b)+"</span><b>"+num(a*b/100)+"</b></div><div><span>"+num(a)+" é que % de "+num(b)+"</span><b>"+num(a/b*100)+"%</b></div><div><span>Variação de "+num(a)+" para "+num(b)+"</span><b>"+num((b-a)/a*100)+"%</b></div>"}
+["pa","pb"].forEach(function(i){$(i).addEventListener("input",perc)});perc();
+
+function desc(){var p=parseFloat($("dp").value),d=parseFloat($("dc").value);
+if(isNaN(p)||isNaN(d)){$("dr").textContent="Preenche o preço e o desconto.";return}
+var f=p*(1-d/100);
+$("dr").innerHTML="<div class='big'><span>Preço final</span><span>"+eur(f)+"</span></div><div><span>Poupas</span><b>"+eur(p-f)+"</b></div>"}
+["dp","dc"].forEach(function(i){$(i).addEventListener("input",desc)});desc();
+
+function idade(){var v=$("ad").value,d=new Date(v+"T00:00:00"),n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+if(!v||isNaN(d)){$("ar").textContent="Indica uma data de nascimento.";return}
+if(d>t){$("ar").textContent="A data não pode ser no futuro.";return}
+var y=t.getFullYear()-d.getFullYear(),m=t.getMonth()-d.getMonth(),dd=t.getDate()-d.getDate();
+if(dd<0){m--;dd+=new Date(t.getFullYear(),t.getMonth(),0).getDate()}
+if(m<0){y--;m+=12}
+var nb=new Date(t.getFullYear(),d.getMonth(),d.getDate());if(nb<t)nb.setFullYear(t.getFullYear()+1);
+var dias=Math.round((nb-t)/864e5),tot=Math.round((t-d)/864e5);
+$("ar").innerHTML="<div class='big'><span>Idade</span><span>"+y+" anos</span></div><div><span>Exatamente</span><b>"+y+" anos, "+m+" meses e "+dd+" dias</b></div><div><span>Dias vividos</span><b>"+tot.toLocaleString("pt-PT")+"</b></div><div><span>Próximo aniversário</span><b>"+(dias===0?"hoje!":"daqui a "+dias+" dias")+"</b></div>"}
+$("ad").addEventListener("input",idade);idade();
+function el(){var g=function(i){return parseFloat($(i).value)||0},k=g("elP")/1000*g("elH")*g("elD"),c=k*g("elE");
+if(k<=0){$("elR").textContent="Indica a potência, as horas e os dias.";return}
+$("elR").innerHTML="<div class='big'><span>Custo estimado</span><span>"+eur(c)+"</span></div><div><span>Consumo</span><b>"+k.toLocaleString("pt-PT",{maximumFractionDigits:2})+" kWh</b></div><div><span>Custo por dia</span><b>"+eur(c/Math.max(g("elD"),1))+"</b></div>"}
+["elP","elH","elD","elE"].forEach(function(i){$(i).addEventListener("input",el)});el();
+function bars(id,cats,ser,cols,leg){var el=$(id);if(el===D)return;var W=320,H=170,pl=8,pb=22,n=cats.length,bw=Math.min(30,(W-pl*2)/n*0.7),mx=0,g="",i,t;
+for(i=0;i<n;i++){t=0;ser.forEach(function(s){t+=s[i]});mx=Math.max(mx,t)}
+for(i=0;i<n;i++){var x=pl+(W-pl*2)/n*(i+0.5)-bw/2,y=H-pb;ser.forEach(function(s,k){var h=mx?s[i]/mx*(H-pb-8):0;y-=h;g+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+cols[k]+'"/>'});
+if(n<=12||i%Math.ceil(n/8)===0)g+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="10" fill="currentColor">'+cats[i]+'</text>'}
+el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Gráfico">'+g+'</svg><div class="lg">'+leg.map(function(l,k){return'<span><i style="background:'+cols[k]+'"></i>'+l+'</span>'}).join("")+'</div>'}
+(function(){var b=document.getElementById("sh");if(!b)return;var f=document.querySelectorAll(".box input,.box select"),q=new URLSearchParams(location.search);
+f.forEach(function(e){if(!e.id)return;var v=q.get(e.id);if(v===null)return;if(e.type==="checkbox")e.checked=v==="1";else e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));if(e.tagName==="SELECT")e.dispatchEvent(new Event("change",{bubbles:true}))});
+b.addEventListener("click",function(){var p=new URLSearchParams();f.forEach(function(e){if(e.id)p.set(e.id,e.type==="checkbox"?(e.checked?"1":"0"):e.value)});var u=location.origin+location.pathname+"?"+p.toString();
+if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent="Link copiado!";setTimeout(function(){b.textContent="Partilhar simulação"},2000)})}})})();
+</script>
+</body>
+</html>
