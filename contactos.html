@@ -5,10 +5,10 @@
 <meta name="theme-color" content="#07152b">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Contactos | TudoCalculado.pt</title>
-<meta name="description" content="Contactos do TudoCalculado.pt.">
+<meta name="description" content="Contactos do TudoCalculado.pt: reporta erros, taxas desatualizadas ou sugere novas calculadoras e simuladores.">
 <link rel="canonical" href="https://tudocalculado.pt/contactos">
 <meta property="og:title" content="Contactos | TudoCalculado.pt">
-<meta property="og:description" content="Contactos do TudoCalculado.pt.">
+<meta property="og:description" content="Contactos do TudoCalculado.pt: reporta erros, taxas desatualizadas ou sugere novas calculadoras e simuladores.">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7989763159459324"
      crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,70 +65,29 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <header>
  <div class="wrap topbar">
   <a class="brand" href="/" aria-label="TudoCalculado.pt"><span class="brand-mark">✓</span><span>TudoCalculado<span>.pt</span></span></a>
-  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/radar-de-apoios">Radar de Apoios</a><a href="/#guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
+  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/#guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
  </div>
 </header>
 <main class="w">
 <section class="on">
 <h1>Contactos</h1>
-<p>Sugestões de novas ferramentas ou erros encontrados? Escreve-nos para <a href="mailto:fashion.fashionforyou@gmail.com">fashion.fashionforyou@gmail.com</a>.</p>
+<p class="lead">Encontraste um erro numa calculadora, uma taxa desatualizada ou tens uma sugestão de nova ferramenta? Escreve-nos — as correções e sugestões dos visitantes são a forma mais rápida de melhorar o site.</p>
+<p><strong>Email:</strong> <a href="mailto:contacto@tudocalculado.pt">contacto@tudocalculado.pt</a></p>
+<p>Para nos ajudar a corrigir depressa, indica, se puderes:</p>
+<ul>
+<li>a página ou ferramenta em causa (cola o endereço);</li>
+<li>os valores que introduziste e o resultado que obtiveste;</li>
+<li>o resultado que esperavas, e a fonte onde o confirmaste, se tiveres.</li>
+</ul>
+<p>Respondemos assim que possível. Não prestamos aconselhamento financeiro ou fiscal individual por email; para a tua situação concreta, confirma com a entidade competente ou com um profissional qualificado.</p>
 </section>
 </main>
 <footer>
  <div class="wrap">
   <div class="footer-inner"><div><div class="footer-brand">TudoCalculado<span>.pt</span></div><p>Ferramentas gratuitas e informação útil para apoiar decisões do dia a dia. Os simuladores apresentam estimativas e não substituem aconselhamento profissional nem informação oficial.</p></div>
-  <div><a href="/sobre">Sobre</a><a href="/contactos">Contactos</a><a href="/privacidade">Privacidade</a><a href="https://www.fundoambiental.pt/" target="_blank" rel="noopener">Fundo Ambiental</a></div></div>
+  <div><a href="/sobre">Sobre</a><a href="/contactos">Contactos</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="https://www.fundoambiental.pt/" target="_blank" rel="noopener">Fundo Ambiental</a></div></div>
   <div class="footer-bottom">© 2026 TudoCalculado.pt · Conteúdos informativos em português de Portugal.</div>
  </div>
 </footer>
-<script>
-var D=document.createElement("div");D.value="len";var $=function(i){return document.getElementById(i)||D};
-var eur=function(n){return n.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})};
-
-
-function iva(){var v=parseFloat($("iv").value)||0,t=parseFloat($("it").value)/100,c=$("im").value==="c";
-var b=c?v/(1+t):v,tot=c?v:v*(1+t);
-$("ir").innerHTML="<div><span>Valor sem IVA</span><b>"+eur(b)+"</b></div><div><span>IVA</span><b>"+eur(tot-b)+"</b></div><div class='big'><span>Total</span><span>"+eur(tot)+"</span></div>"}
-["iv","it","im"].forEach(function(i){$(i).addEventListener("input",iva)});iva();
-
-function cred(){var P=parseFloat($("cc").value)||0,a=(parseFloat($("ct").value)||0)/1200,n=Math.round((parseFloat($("ca").value)||0)*12);
-if(P<=0||n<=0){$("cr").textContent="Preenche o montante e o prazo.";return}
-var m=a===0?P/n:P*a/(1-Math.pow(1+a,-n)),tot=m*n;
-$("cr").innerHTML="<div class='big'><span>Prestação mensal</span><span>"+eur(m)+"</span></div><div><span>Total a pagar</span><b>"+eur(tot)+"</b></div><div><span>Total de juros</span><b>"+eur(tot-P)+"</b></div>"}
-["cc","ct","ca"].forEach(function(i){$(i).addEventListener("input",cred)});cred();
-
-var U={len:{"Metro":1,"Quilómetro":1000,"Centímetro":.01,"Milímetro":.001,"Milha":1609.344,"Polegada":.0254,"Pé":.3048},
-mass:{"Quilograma":1,"Grama":.001,"Tonelada":1000,"Libra":.45359237,"Onça":.028349523},temp:{"Celsius":0,"Fahrenheit":0,"Kelvin":0}};
-function fill(){var k=U[$("ky").value],o=Object.keys(k).map(function(x){return"<option>"+x+"</option>"}).join("");
-$("kf").innerHTML=o;$("kt").innerHTML=o;$("kt").selectedIndex=1;conv()}
-function conv(){var t=$("ky").value,v=parseFloat($("kv").value),f=$("kf").value,to=$("kt").value,r;
-if(isNaN(v)){$("kr").textContent="Indica um valor.";return}
-if(t==="temp"){var c=f==="Celsius"?v:f==="Fahrenheit"?(v-32)/1.8:v-273.15;r=to==="Celsius"?c:to==="Fahrenheit"?c*1.8+32:c+273.15}
-else r=v*U[t][f]/U[t][to];
-$("kr").innerHTML="<div class='big'><span>Resultado</span><span>"+r.toLocaleString("pt-PT",{maximumFractionDigits:6})+" "+to.toLowerCase()+"</span></div>"}
-$("ky").addEventListener("change",fill);["kv","kf","kt"].forEach(function(i){$(i).addEventListener("input",conv)});fill();
-var num=function(x){return isFinite(x)?x.toLocaleString("pt-PT",{maximumFractionDigits:2}):"–"};
-function perc(){var a=parseFloat($("pa").value),b=parseFloat($("pb").value);
-if(isNaN(a)||isNaN(b)){$("pr").textContent="Preenche os dois valores.";return}
-$("pr").innerHTML="<div><span>"+num(a)+"% de "+num(b)+"</span><b>"+num(a*b/100)+"</b></div><div><span>"+num(a)+" é que % de "+num(b)+"</span><b>"+num(a/b*100)+"%</b></div><div><span>Variação de "+num(a)+" para "+num(b)+"</span><b>"+num((b-a)/a*100)+"%</b></div>"}
-["pa","pb"].forEach(function(i){$(i).addEventListener("input",perc)});perc();
-
-function desc(){var p=parseFloat($("dp").value),d=parseFloat($("dc").value);
-if(isNaN(p)||isNaN(d)){$("dr").textContent="Preenche o preço e o desconto.";return}
-var f=p*(1-d/100);
-$("dr").innerHTML="<div class='big'><span>Preço final</span><span>"+eur(f)+"</span></div><div><span>Poupas</span><b>"+eur(p-f)+"</b></div>"}
-["dp","dc"].forEach(function(i){$(i).addEventListener("input",desc)});desc();
-
-function idade(){var v=$("ad").value,d=new Date(v+"T00:00:00"),n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
-if(!v||isNaN(d)){$("ar").textContent="Indica uma data de nascimento.";return}
-if(d>t){$("ar").textContent="A data não pode ser no futuro.";return}
-var y=t.getFullYear()-d.getFullYear(),m=t.getMonth()-d.getMonth(),dd=t.getDate()-d.getDate();
-if(dd<0){m--;dd+=new Date(t.getFullYear(),t.getMonth(),0).getDate()}
-if(m<0){y--;m+=12}
-var nb=new Date(t.getFullYear(),d.getMonth(),d.getDate());if(nb<t)nb.setFullYear(t.getFullYear()+1);
-var dias=Math.round((nb-t)/864e5),tot=Math.round((t-d)/864e5);
-$("ar").innerHTML="<div class='big'><span>Idade</span><span>"+y+" anos</span></div><div><span>Exatamente</span><b>"+y+" anos, "+m+" meses e "+dd+" dias</b></div><div><span>Dias vividos</span><b>"+tot.toLocaleString("pt-PT")+"</b></div><div><span>Próximo aniversário</span><b>"+(dias===0?"hoje!":"daqui a "+dias+" dias")+"</b></div>"}
-$("ad").addEventListener("input",idade);idade();
-</script>
 </body>
 </html>
