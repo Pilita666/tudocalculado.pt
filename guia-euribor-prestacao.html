@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5224LVV2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="theme-color" content="#07152b">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Euribor e prestação da casa: como se calcula e o que muda | TudoCalculado.pt</title>
+<meta name="description" content="Guia da Euribor e da prestação do crédito habitação: TAN = Euribor + spread, exemplos calculados com 150 000 € a 30 anos, revisão da taxa e amortização antecipada.">
+<link rel="canonical" href="https://tudocalculado.pt/guia-euribor-prestacao">
+<meta property="og:title" content="Euribor e prestação da casa: como se calcula e o que muda | TudoCalculado.pt">
+<meta property="og:description" content="Guia da Euribor e da prestação do crédito habitação: TAN = Euribor + spread, exemplos calculados com 150 000 € a 30 anos, revisão da taxa e amortização antecipada.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7989763159459324"
+     crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f3f'/%3E%3Cpath d='M8 11h16M8 20.5l5 5 11-9.5' stroke='%232fc4f5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#07152b;--blue:#168bd2;--cyan:#32c5f4;--ink:#122033;--muted:#607086;--line:#e2e9f1;--bg:#f4f7fb;--card:#fff;--shadow:0 12px 35px rgba(11,31,63,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "DM Sans",system-ui,sans-serif}
+a{color:var(--blue)}button,input{font:inherit}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+main.w{width:min(780px,calc(100% - 40px));margin:auto;padding:8px 0 30px}
+header{position:sticky;top:0;z-index:20;background:rgba(7,21,43,.97);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1)}
+.topbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;font:800 21px Manrope,sans-serif;letter-spacing:-.7px}
+.brand-mark{width:37px;height:37px;border-radius:11px;background:linear-gradient(135deg,#35d0f7,#0877c9);display:grid;place-items:center;color:#061a35;font-weight:900;font-size:23px}
+.brand span span{color:var(--cyan)}
+nav{display:flex;align-items:center;gap:23px}nav a{color:#d5e2f2;text-decoration:none;font-size:14px;font-weight:600}nav a:hover{color:var(--cyan)}
+.nav-cta{padding:10px 15px;border-radius:10px;background:#168bd2;color:#fff}
+h1,h2,h3{font-family:Manrope,"DM Sans",sans-serif;letter-spacing:-.6px;color:var(--navy)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:34px 0 8px;font-weight:800}
+h2{font-size:1.4rem;margin:34px 0 10px;font-weight:800}h3{font-size:1.1rem;margin:20px 0 4px}
+p{margin:0 0 14px;max-width:68ch}.lead{color:var(--muted);font-size:1.08rem}
+ul{padding-left:22px;max-width:68ch}li{margin:4px 0}
+.grid{display:grid;gap:12px;margin:18px 0;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.tool{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;color:inherit;text-decoration:none;box-shadow:var(--shadow)}
+.tool:hover,.tool:focus-visible{border-color:var(--blue)}
+.tool strong{display:block;font-family:Manrope,sans-serif;font-size:1.02rem;color:var(--navy)}
+.tool span{color:var(--muted);font-size:.92rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:var(--shadow)}
+label{display:block;font-weight:600;margin:12px 0 5px;font-size:.95rem}
+input,select{width:100%;padding:11px 12px;border:1px solid #cdd8e5;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:auto}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res{background:linear-gradient(120deg,#07152b,#0b2850);color:#fff;border-radius:12px;padding:15px 17px;margin-top:16px}
+.res div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.res .big{font:800 1.45rem Manrope,sans-serif;color:var(--cyan);padding-bottom:6px}
+.btn{margin-top:14px;font-weight:700;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 16px;cursor:pointer}.btn:hover{background:#0f78b8}
+.chart{margin-top:16px}.chart svg{max-width:460px;color:var(--muted)}
+.lg{font-size:.85rem;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+.opt{display:block;width:100%;text-align:left;margin:9px 0;padding:13px 14px;border:1px solid #cdd8e5;border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}.opt:hover,.opt:focus-visible{border-color:var(--blue)}
+footer{background:#061326;color:#c1d0e2;padding:35px 0 25px;margin-top:30px}
+.footer-inner{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.footer-brand{color:#fff;font:800 19px Manrope}.footer-brand span{color:var(--cyan)}
+footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;text-decoration:none;font-size:13px;margin-right:16px}footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:22px;padding-top:16px;color:#8298b2;font-size:11px}
+@media(max-width:850px){nav{gap:13px}.wrap{width:min(100% - 28px,1160px)}main.w{width:min(100% - 28px,780px)}.topbar{min-height:66px}.brand{font-size:18px}.brand-mark{width:34px;height:34px}nav a:not(.nav-cta){display:none}}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap topbar">
+  <a class="brand" href="/" aria-label="TudoCalculado.pt"><span class="brand-mark">✓</span><span>TudoCalculado<span>.pt</span></span></a>
+  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/radar-de-apoios">Radar de Apoios</a><a href="/#guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
+ </div>
+</header>
+<main class="w">
+<section class="on">
+<h1>Euribor e prestação da casa: como se calcula</h1>
+<p class="lead">A prestação muda porque a Euribor muda. Percebe a fórmula, vê exemplos em euros e sabe quando a tua taxa é revista.</p>
+<p><em>Última atualização: dezembro de 2026.</em></p>
+<h2>O que é a Euribor</h2>
+<p>A Euribor (Euro Interbank Offered Rate) é a taxa de juro de referência do mercado interbancário da zona euro, publicada nos dias úteis pelo European Money Markets Institute (EMMI). Nos contratos de crédito habitação em Portugal, os prazos mais usados são a Euribor a 3, 6 e 12 meses. O Banco de Portugal divulga as médias mensais oficiais, e é a média do mês de referência prevista no teu contrato que entra no cálculo — não o valor de um dia isolado.</p>
+<h2>A fórmula: TAN = Euribor + spread</h2>
+<p>Num empréstimo de taxa variável, a taxa que pagas chama-se TAN (taxa anual nominal) e resulta da soma de duas parcelas:</p>
+<ul>
+<li><strong>Euribor</strong> do prazo escolhido no contrato (3, 6 ou 12 meses), revista periodicamente;</li>
+<li><strong>Spread</strong>: a margem do banco, fixada no contrato e que só muda por renegociação ou por condições associadas (por exemplo, produtos contratados).</li>
+</ul>
+<p>Exemplo: Euribor a 6 meses de 2,5% e spread de 0,8% dão uma TAN de 3,3%. Se a Euribor descer para 2,0%, a TAN passa a 2,8% na revisão seguinte. A TAEG, que vês na ficha de informação normalizada europeia (FINE), é outra coisa: inclui seguros, comissões e outros encargos, e serve para comparar propostas entre bancos.</p>
+<h2>Exemplo calculado: quanto vale 0,5 pontos na prestação</h2>
+<p>Empréstimo de 150&nbsp;000&nbsp;€, prazo de 30 anos (360 prestações mensais), sem seguros nem comissões, apenas capital e juros:</p>
+<ul>
+<li>TAN de 4,0%: prestação de <strong>716,12&nbsp;€</strong> por mês;</li>
+<li>TAN de 3,5%: prestação de <strong>673,57&nbsp;€</strong> por mês;</li>
+<li>TAN de 3,0%: prestação de <strong>632,41&nbsp;€</strong> por mês.</li>
+</ul>
+<p>Neste exemplo, cada descida de 0,5 pontos percentuais na TAN baixa a prestação em cerca de 41 a 43&nbsp;€ por mês — perto de 500&nbsp;€ por ano. Quanto maior for o capital em dívida e o prazo restante, maior é o impacto em euros da mesma variação da Euribor. Simula o teu caso na nossa <a href="/euribor-prestacao">calculadora de Euribor e prestação</a> e no <a href="/credito">simulador de crédito habitação</a>.</p>
+<h2>Quando é que a tua prestação muda</h2>
+<p>A taxa é revista no fim de cada período do prazo da Euribor contratado: quem tem Euribor a 6 meses vê a TAN atualizada de seis em seis meses, com base na média mensal definida no contrato (em regra, a do mês anterior à revisão). Por isso, uma descida da Euribor hoje pode só chegar à tua prestação meses depois. O banco tem de te comunicar a nova taxa e a nova prestação; confirma sempre no extrato ou na app a data da próxima revisão.</p>
+<h2>Taxa variável, fixa ou mista</h2>
+<p>Na taxa variável, acompanhas a Euribor para cima e para baixo. Na taxa fixa, a prestação não muda durante o período contratado, o que dá previsibilidade mas, em regra, parte de uma taxa mais alta. Na taxa mista, há um período inicial fixo e depois passa a variável. Não há uma opção melhor para todos: depende do prazo que falta, da tua margem no orçamento e do risco que aceitas. Compara sempre a TAEG e o montante total imputado ao consumidor (MTIC) das propostas.</p>
+<h2>Amortizar quando a Euribor desce: vale a pena?</h2>
+<p>Amortizar antecipadamente reduz o capital em dívida e, com ele, os juros futuros. Exemplo com os números acima (150&nbsp;000&nbsp;€, 30 anos, TAN de 3,5%): amortizar 5&nbsp;000&nbsp;€ logo no início, mantendo o valor da prestação, encurta o empréstimo em cerca de 20 meses e poupa aproximadamente 8&nbsp;900&nbsp;€ em juros ao longo do prazo. Se preferires manter o prazo e baixar a prestação, a poupança em juros é menor, mas ganhas folga mensal. Atenção às comissões de amortização previstas no contrato e às regras legais em vigor para habitação própria e permanente — confirma no teu contrato e, se precisares, junto do Banco de Portugal. Vê também o nosso <a href="/guia-amortizar-credito-habitacao">guia de amortização do crédito habitação</a> e a <a href="/amortizacao-credito">calculadora de amortização</a>.</p>
+<h2>Erros comuns</h2>
+<ul>
+<li><strong>Olhar para a Euribor diária:</strong> o que conta é a média mensal de referência do contrato.</li>
+<li><strong>Confundir TAN com TAEG:</strong> a prestação calcula-se com a TAN; a TAEG serve para comparar o custo total.</li>
+<li><strong>Esquecer os seguros:</strong> vida e multirriscos somam-se à prestação e podem subir com a idade, mesmo com a Euribor a descer.</li>
+<li><strong>Não renegociar o spread:</strong> o spread não baixa sozinho; podes pedir revisão ao banco ou transferir o crédito, comparando custos.</li>
+</ul>
+<h2>Perguntas frequentes</h2>
+<h3>A Euribor pode ficar negativa?</h3>
+<p>Pode, como já aconteceu no passado. Nesse caso, a TAN é a soma da Euribor negativa com o spread; a lei portuguesa impede que o banco cobre juros negativos a favor do cliente, mas a Euribor negativa tem de ser refletida no cálculo até ao limite previsto.</p>
+<h3>Qual o prazo de Euribor mais vantajoso: 3, 6 ou 12 meses?</h3>
+<p>Depende do momento: prazos mais curtos reagem mais depressa às subidas e às descidas; prazos mais longos dão mais tempo de prestação estável. Compara a média atual de cada prazo no Banco de Portugal antes de decidir.</p>
+<h3>A prestação desceu mas pago o mesmo. Porquê?</h3>
+<p>Verifica a data da revisão, o mês de média usado e se houve alteração nos seguros ou em produtos associados ao spread. Se algo não bater certo, pede ao banco a memória de cálculo.</p>
+<p>Este guia é informativo e não substitui a informação oficial nem aconselhamento financeiro. Fontes: Banco de Portugal (médias da Euribor e portal do cliente bancário) e EMMI (publicação da Euribor). Os exemplos são cálculos ilustrativos, sem seguros nem comissões.</p>
+</section>
+<h2>Ferramentas</h2><div class="grid"><a class="tool" href="/euribor-prestacao"><strong>Euribor e prestação</strong><span>Estima a nova prestação quando a Euribor muda.</span></a><a class="tool" href="/credito"><strong>Simulador de crédito habitação</strong><span>Prestação, juros totais e custo do empréstimo.</span></a><a class="tool" href="/amortizacao-credito"><strong>Calculadora de amortização</strong><span>Quanto poupas ao amortizar antecipadamente.</span></a><a class="tool" href="/juros-compostos"><strong>Simulador de juros compostos</strong><span>Vê quanto uma poupança pode crescer ao longo dos anos.</span></a><a class="tool" href="/orcamento-familiar"><strong>Orçamento familiar</strong><span>Compara as tuas despesas com a regra 50/30/20.</span></a><a class="tool" href="/eletricidade"><strong>Simulador de eletricidade</strong><span>Compara tarifas e estima a fatura mensal.</span></a></div></main>
+<footer>
+ <div class="wrap">
+  <div class="footer-inner"><div><div class="footer-brand">TudoCalculado<span>.pt</span></div><p>Ferramentas gratuitas e informação útil para apoiar decisões do dia a dia. Os simuladores apresentam estimativas e não substituem aconselhamento profissional nem informação oficial.</p></div>
+  <div><a href="/sobre">Sobre</a><a href="/contactos">Contactos</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="https://www.fundoambiental.pt/" target="_blank" rel="noopener">Fundo Ambiental</a></div></div>
+  <div class="footer-bottom">© 2026 TudoCalculado.pt · Conteúdos informativos em português de Portugal.</div>
+ </div>
+</footer>
+</body>
+</html>
