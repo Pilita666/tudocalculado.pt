@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preço do Bolo: calculadora para pasteleiras | TudoCalculado.pt</title>
+<meta name="description" content="Calculadora gratuita e instalável para saberes quanto cobrar por um bolo: ingredientes, energia, horas de trabalho, embalagem e lucro.">
+<link rel="canonical" href="https://tudocalculado.pt/preco-do-bolo/">
+<meta property="og:title" content="Preço do Bolo: calculadora para pasteleiras">
+<meta property="og:description" content="Ingredientes, energia, horas e lucro — o preço sugerido do teu bolo em segundos. Grátis e instalável no telemóvel.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-5224LVV2"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','GTM-5224LVV2');</script>
+<meta name="theme-color" content="#5b2340">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<style>
+:root{--bg:#fbf3f6;--card:#fff;--ink:#33121f;--line:#d9bcc8;--brand:#5b2340;--on:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1d0f16;--card:#2b1822;--ink:#f6e6ec;--line:#5c3b4b;--brand:#f0a8c2;--on:#2b0f1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:16px 16px 140px}
+h1{font:700 1.8rem Georgia,serif;margin:.3em 0}
+h2{font:700 1.15rem Georgia,serif;margin:1.4em 0 .5em}
+label{display:block;font-size:.9rem;margin-bottom:8px}
+input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:1rem}
+.ing{border-left:4px solid var(--brand);padding-left:10px;margin-bottom:16px}
+.tres{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:end}
+button{padding:11px 14px;border-radius:8px;border:1px solid var(--brand);background:none;color:var(--brand);font-size:1rem}
+button.x{border:0;padding:4px 0;font-size:.85rem;text-decoration:underline}
+footer{position:fixed;bottom:0;left:0;right:0;background:var(--brand);color:var(--on);padding:12px 16px calc(12px + env(safe-area-inset-bottom));text-align:center}
+#preco{font:700 2.2rem Georgia,serif}
+#instalar{background:var(--brand);color:var(--on);width:100%}
+</style>
+</head>
+<body>
+<main>
+<p style="margin:0"><a href="/" style="color:var(--brand)">← TudoCalculado.pt</a></p>
+<h1>Preço do Bolo</h1>
+<p>Quanto cobrar por um bolo feito em casa? Junta os ingredientes, as tuas horas e a margem — a conta fica guardada neste telemóvel e a app pode ser instalada para usar sem internet.</p>
+<button id="instalar" hidden>Instalar no telemóvel</button>
+<label>Nome do bolo<input id="nome" placeholder="Ex.: bolo de chocolate"></label>
+<h2>Ingredientes</h2>
+<p>Usa a mesma unidade na embalagem e na receita (g, ml ou unidades).</p>
+<div id="lista"></div>
+<button id="add">Adicionar ingrediente</button>
+<h2>Trabalho e despesas</h2>
+<label>Horas de trabalho<input id="horas" inputmode="decimal" placeholder="Ex.: 2,5"></label>
+<label>Valor por hora (€)<input id="hora" inputmode="decimal" value="7"></label>
+<label>Embalagem e decoração (€)<input id="emb" inputmode="decimal" placeholder="Ex.: 2"></label>
+<label>Gás, luz e água (% sobre os ingredientes)<input id="luz" inputmode="decimal" value="10"></label>
+<label>Lucro sobre o custo (%)<input id="lucro" inputmode="decimal" value="30"></label>
+<button id="limpar">Limpar tudo</button>
+
+<section style="margin-top:32px;border:2px solid var(--brand);border-radius:14px;padding:18px;background:var(--card)">
+<h2 style="margin-top:0">Versão completa — guardar receitas e encomendas</h2>
+<p>Esta calculadora é <strong>grátis</strong> e fica assim. Estamos a preparar uma versão completa para quem vende bolos todas as semanas:</p>
+<ul>
+<li>Guardar receitas e reutilizar ingredientes sem escrever tudo outra vez</li>
+<li>Guardar encomendas, clientes e datas de entrega</li>
+<li>Histórico de preços e margem de cada bolo</li>
+</ul>
+<p><strong>Queres ser avisada quando sair?</strong> Entra na lista de espera — sem pagar nada agora.</p>
+<p><a href="mailto:contacto@tudocalculado.pt?subject=Lista%20de%20espera%20%E2%80%94%20Pre%C3%A7o%20do%20Bolo%20vers%C3%A3o%20completa&body=Ol%C3%A1%2C%20quero%20entrar%20na%20lista%20de%20espera%20da%20vers%C3%A3o%20completa%20do%20Pre%C3%A7o%20do%20Bolo%20(guardar%20receitas%20e%20encomendas)." style="display:block;text-align:center;background:var(--brand);color:var(--on);padding:13px;border-radius:10px;text-decoration:none;font-weight:700">Entrar na lista de espera</a></p>
+<p style="font-size:.85rem;margin-bottom:0">Ou escreve para contacto@tudocalculado.pt. Só usamos o email para avisar do lançamento.</p>
+</section>
+<p style="margin-top:24px;font-size:.9rem">Queres a folha de cálculo completa? Vê o <a href="/kit-pasteleiras" style="color:var(--brand)">Kit para Pasteleiras Caseiras gratuito</a>.</p>
+</main>
+<footer aria-live="polite">Preço sugerido<div id="preco">0,00 €</div><div id="custo"></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
