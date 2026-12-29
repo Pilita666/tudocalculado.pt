@@ -72,14 +72,14 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TudoCalculado">
-<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta property="og:url" content="https://tudocalculado.pt/kit-pasteleiras">
 <meta property="og:site_name" content="TudoCalculado.pt">
 <meta property="og:locale" content="pt_PT">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://tudocalculado.pt/icons/icon-512.png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="TudoCalculado.pt — calculadoras, simuladores e guias úteis">
 <meta name="twitter:image" content="https://tudocalculado.pt/icons/icon-512.png">
 <meta property="og:type" content="article">
@@ -202,6 +202,7 @@ document.getElementById('dl-kit').addEventListener('click',function(){
 </div>
 <p>Estamos a desenvolver estas funcionalidades em duas frentes que se complementam: a <strong>folha de cálculo completa</strong> e a <strong>versão completa da app <a href="/preco-do-bolo/">Preço do Bolo</a></strong> (a calculadora gratuita continua gratuita). O formato final de venda ainda está por decidir — quem estiver na lista de espera fica a saber primeiro.</p>
 <p>Para sermos claros sobre o estado das coisas: o que existe hoje, e podes usar já sem pagar nem te registares, é a amostra gratuita desta página e a calculadora <a href="/preco-do-bolo/">Preço do Bolo</a>. A versão completa é um produto em desenvolvimento, construído a partir do que as pasteleiras que usam a amostra nos dizem que lhes faz falta — por isso, ao entrares na lista de espera, podes dizer-nos qual a funcionalidade que mais precisas. Não prometemos uma data nem um conjunto fechado de funcionalidades: preferimos lançar quando estiver realmente útil a anunciar prazos que depois falham. Quem estiver na lista de espera é avisado antes de qualquer venda, com o preço e o formato finais, e decide então, sem compromisso.</p>
+
 <div class="box">
 <h3 style="margin-top:0">Preço</h3>
 <p><strong>Ainda não definimos o preço, porque a versão completa ainda não está à venda.</strong> Não há nada para pagar agora — nem ao entrar na lista de espera, que é gratuita e sem compromisso de compra. Quando o produto estiver pronto e o preço estiver definido, a lista de espera é avisada antes de qualquer venda pública, para poderes decidir com calma se te compensa.</p>
@@ -258,17 +259,28 @@ document.getElementById('kitBtn').addEventListener('click',function(){
 <span><strong>TudoCalculado no teu telemóvel</strong><br><small style="color:#bcd7ea">Instala a app grátis, sem Play Store.</small></span>
 <span style="display:flex;gap:8px"><button id="pwa-install-btn" style="background:#32c5f4;color:#061a35;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer">Instalar app</button><button id="pwa-install-close" aria-label="Fechar" style="background:transparent;color:#bcd7ea;border:0;font-size:18px;cursor:pointer">✕</button></span></div>
 <script>
-(function(){var deferred=null,box=document.getElementById('pwa-install');
-function dismissed(){try{return !!localStorage.getItem('pwa-dismissed');}catch(e){return false;}}
-function installed(){return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;}
-function hide(){box.style.display='none';}
-function dismiss(){hide();try{localStorage.setItem('pwa-dismissed','1');}catch(e){}}
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(!dismissed()&&!installed()){box.style.display='flex';}});
-document.getElementById('pwa-install-btn').addEventListener('click',function(){if(!deferred){dismiss();return;}deferred.prompt();deferred.userChoice.then(function(){deferred=null;dismiss();});});
-document.getElementById('pwa-install-close').addEventListener('click',dismiss);
+(function(){var deferred=null,box=document.getElementById('pwa-install');if(!box)return;
+var btn=document.getElementById('pwa-install-btn'),close=document.getElementById('pwa-install-close'),txt=box.querySelector('span');
+function dismissed(){try{return !!localStorage.getItem('pwa-dismissed')}catch(e){return false}}
+function installed(){return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true}
+function hide(){box.style.display='none'}
+function dismiss(){hide();try{localStorage.setItem('pwa-dismissed','1')}catch(e){}}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+var interacted=false,shown=false;
+function maybeShow(){if(shown||dismissed()||installed()||!interacted)return;
+ var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&/safari/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);
+ if(deferred){shown=true;box.style.display='flex'}
+ else if(ios){shown=true;txt.innerHTML='<strong>TudoCalculado no teu telemóvel</strong><br><small style="color:#bcd7ea">No Safari: toca em Partilhar e depois em «Adicionar ao ecrã principal».</small>';btn.textContent='Percebi';box.style.display='flex'}}
+function interact(){interacted=true;maybeShow()}
+window.addEventListener('scroll',interact,{passive:true,once:true});
+document.addEventListener('click',interact,{once:true});
+setTimeout(interact,25000);
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;maybeShow()});
+btn.addEventListener('click',function(){if(!deferred){dismiss();return}deferred.prompt();deferred.userChoice.then(function(){deferred=null;dismiss()})});
+close.addEventListener('click',dismiss);
 window.addEventListener('appinstalled',dismiss);
-if(dismissed()||installed()){hide();}})();
+box.setAttribute('role','region');box.setAttribute('aria-label','Instalar o TudoCalculado como app');
+if(dismissed()||installed())hide()})();
 </script>
 </body>
 </html>

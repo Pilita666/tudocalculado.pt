@@ -1,7 +1,7 @@
 {
   "name": "TudoCalculado.pt — Faz as contas. Fica informado.",
   "short_name": "TudoCalculado",
-  "description": "Calculadoras e simuladores gratuitos para Portugal: salário líquido, crédito, eletricidade, IVA e apoios.",
+  "description": "Calculadoras e simuladores gratuitos para Portugal: salário líquido, IRS, compra de casa, prazos e apoios.",
   "lang": "pt-PT",
   "start_url": "./index.html",
   "scope": "./",
@@ -10,8 +10,24 @@
   "background_color": "#07152b",
   "theme_color": "#07152b",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
-  ]
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./index.html"
 }
