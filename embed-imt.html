@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de IMT e Imposto do Selo 2026 — versão incorporável | TudoCalculado.pt</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://tudocalculado.pt/imt">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--navy:#07152b;--blue:#168bd2;--cyan:#32c5f4;--ink:#122033;--muted:#607086;--line:#e2e9f1;--bg:#f4f7fb;--card:#fff;--shadow:0 12px 35px rgba(11,31,63,.08)}
+*{box-sizing:border-box}body{margin:0;background:transparent;color:var(--ink);font:400 16px/1.6 "DM Sans",system-ui,sans-serif;padding:10px}
+a{color:var(--blue)}button,input,select{font:inherit}h1{font:800 20px Manrope,system-ui,sans-serif;color:var(--navy);margin:4px 0 2px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.92rem}
+input,select{width:100%;padding:10px 11px;border:1px solid #cdd8e5;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:auto}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.res{background:linear-gradient(120deg,#07152b,#0b2850);color:#fff;border-radius:12px;padding:13px 15px;margin-top:14px}
+.res div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.res .big{font:800 1.3rem Manrope,sans-serif;color:var(--cyan);padding-bottom:6px}
+.btn{display:none}.credit{font-size:.82rem;color:var(--muted);margin-top:10px;text-align:right}.credit a{font-weight:700;text-decoration:none}
+.chart{margin-top:12px}.chart svg{max-width:460px;color:var(--muted)}.lg{font-size:.82rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}</style>
+</head>
+<body>
+<h1>Simulador de IMT e Imposto do Selo 2026</h1>
+<p class="sub">Calculadora gratuita, sem registo. Os valores ficam no teu navegador.</p>
+<div class="box">
+<div class="row"><div><label for="imtP">Preço de compra (€)</label><input id="imtP" type="number" inputmode="decimal" step="any" min="0" value="200000"></div>
+<div><label for="imtV">Valor patrimonial tributário – VPT (€, opcional)</label><input id="imtV" type="number" inputmode="decimal" step="any" min="0" value="0"></div></div>
+<div class="row"><div><label for="imtTipo">Destino da casa</label><select id="imtTipo"><option value="propria" selected>Habitação própria e permanente</option><option value="secundaria">Habitação secundária / não permanente</option></select></div>
+<div><label for="imtReg">Localização</label><select id="imtReg"><option value="continente" selected>Continente</option><option value="regioes">Açores ou Madeira</option></select></div></div>
+<label style="font-weight:500"><input id="imtJovem" type="checkbox"> Isenção jovem: tenho até 35 anos, é a primeira casa para habitação própria e permanente e cumpro os restantes requisitos</label>
+<p style="color:var(--muted);font-size:.88rem">Tabelas oficiais de 2026, para residente fiscal em Portugal. Lê o <a target="_top" href="https://tudocalculado.pt/guia-imt-jovem">guia da isenção jovem</a>.</p><div class="res" id="imtR"></div>
+</div>
+<p class="credit">por <a href="https://tudocalculado.pt/imt" target="_top">TudoCalculado.pt</a></p>
+<script>
+var D=document.createElement("div");var $=function(i){return document.getElementById(i)||D};var eur=function(n){return n.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})};
+var IMTTAB={
+continente:{propria:[[106346,0,0],[145470,2,2126.92],[198347,5,6491.02],[330539,7,10457.96],[660982,8,13763.35],[1150853,6,0],[null,7.5,0]],
+secundaria:[[106346,1,0],[145470,2,1063.46],[198347,5,5427.56],[330539,7,9394.50],[633931,8,12699.89],[1150853,6,0],[null,7.5,0]],
+jovem:[[330539,0,0],[660982,8,26443.12],[1150853,6,0],[null,7.5,0]],dedSeloJovem:2644.31},
+regioes:{propria:[[132933,0,0],[181838,2,2658.66],[247934,5,8113.80],[413174,7,13072.48],[826228,8,17204.22],[1438566,6,0],[null,7.5,0]],
+secundaria:[[132933,1,0],[181838,2,1329.33],[247934,5,6784.47],[413174,7,11743.15],[792414,8,15874.89],[1438566,6,0],[null,7.5,0]],
+jovem:[[413174,0,0],[826228,8,33053.92],[1438566,6,0],[null,7.5,0]],dedSeloJovem:3305.39}};
+function calcIMT(reg,tipo,jovem,valor){
+ var t=IMTTAB[reg],rows=(jovem&&tipo==="propria")?t.jovem:t[tipo],imt=0,taxa=0;
+ for(var i=0;i<rows.length;i++){var r=rows[i];
+  if(r[0]===null||valor<=r[0]){taxa=r[1];imt=Math.max(0,valor*r[1]/100-r[2]);break}}
+ var selo=valor*0.008;
+ var limiteParcial=reg==="continente"?660982:826228;
+ if(jovem&&tipo==="propria"&&valor<=limiteParcial)selo=Math.max(0,selo-t.dedSeloJovem);
+ return {imt:imt,selo:selo,total:imt+selo,taxa:taxa};}
+function imt(){var p=parseFloat($("imtP").value)||0,v=parseFloat($("imtV").value)||0;
+ var valor=Math.max(p,v),tipo=$("imtTipo").value,reg=$("imtReg").value,jovem=$("imtJovem").checked;
+ if(valor<=0){$("imtR").textContent="Indica o preço de compra.";return}
+ if(jovem&&tipo!=="propria"){$("imtR").innerHTML="<div>A isenção jovem só se aplica a habitação própria e permanente. Muda o destino da casa ou desmarca a isenção.</div>";return}
+ var r=calcIMT(reg,tipo,jovem,valor);
+ $("imtR").innerHTML="<div class='big'><span>Total de impostos</span><span>"+eur(r.total)+"</span></div>"
+ +"<div><span>IMT (taxa de "+r.taxa.toLocaleString("pt-PT")+"%)</span><b>"+eur(r.imt)+"</b></div>"
+ +"<div><span>Imposto do Selo (0,8%)</span><b>"+eur(r.selo)+"</b></div>"
+ +"<div><span>Valor tributável (maior entre preço e VPT)</span><b>"+eur(valor)+"</b></div>"
+ +(jovem?"<div><span>Com isenção jovem aplicada</span><b>sim</b></div>":"");}
+["imtP","imtV","imtTipo","imtReg","imtJovem"].forEach(function(i){$(i).addEventListener("input",imt);$(i).addEventListener("change",imt)});imt();
+</script>
+</body>
+</html>

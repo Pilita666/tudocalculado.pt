@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de recibos verdes 2026 — versão incorporável | TudoCalculado.pt</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://tudocalculado.pt/recibos-verdes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--navy:#07152b;--blue:#168bd2;--cyan:#32c5f4;--ink:#122033;--muted:#607086;--line:#e2e9f1;--bg:#f4f7fb;--card:#fff;--shadow:0 12px 35px rgba(11,31,63,.08)}
+*{box-sizing:border-box}body{margin:0;background:transparent;color:var(--ink);font:400 16px/1.6 "DM Sans",system-ui,sans-serif;padding:10px}
+a{color:var(--blue)}button,input,select{font:inherit}h1{font:800 20px Manrope,system-ui,sans-serif;color:var(--navy);margin:4px 0 2px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.92rem}
+input,select{width:100%;padding:10px 11px;border:1px solid #cdd8e5;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:auto}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.res{background:linear-gradient(120deg,#07152b,#0b2850);color:#fff;border-radius:12px;padding:13px 15px;margin-top:14px}
+.res div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.res .big{font:800 1.3rem Manrope,sans-serif;color:var(--cyan);padding-bottom:6px}
+.btn{display:none}.credit{font-size:.82rem;color:var(--muted);margin-top:10px;text-align:right}.credit a{font-weight:700;text-decoration:none}
+.chart{margin-top:12px}.chart svg{max-width:460px;color:var(--muted)}.lg{font-size:.82rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}</style>
+</head>
+<body>
+<h1>Calculadora de recibos verdes 2026</h1>
+<p class="sub">Calculadora gratuita, sem registo. Os valores ficam no teu navegador.</p>
+<div class="box">
+<div class="row"><div><label for="rvFat">Faturação mensal sem IVA (€)</label><input id="rvFat" type="number" inputmode="decimal" step="any" min="0" value="2000"></div>
+<div><label for="rvTipo">Tipo de atividade</label><select id="rvTipo"><option value="prof" selected>Profissão da tabela do art. 151.º (consultor, programador, designer…)</option><option value="serv">Outras prestações de serviços</option><option value="vendas">Vendas, restauração, hotelaria e similares</option></select></div></div>
+<div class="row"><div><label for="rvIva">Regime de IVA</label><select id="rvIva"><option value="23" selected>Normal – 23%</option><option value="13">Normal – 13%</option><option value="6">Normal – 6%</option><option value="0">Isento (art. 53.º, até 15 000 €/ano)</option></select></div>
+<div><label for="rvRet">Retenção de IRS no recibo</label><select id="rvRet"><option value="sim" selected>Sim, o cliente retém</option><option value="nao">Não (dispensa ou cliente sem contabilidade organizada)</option></select></div></div>
+<div class="row"><div><label for="rvSS">Segurança Social</label><select id="rvSS"><option value="normal" selected>Regime normal</option><option value="isento12">Primeiros 12 meses de atividade (isento)</option><option value="acumula">Acumulo com trabalho por conta de outrem</option></select></div>
+<div><label for="rvAno">Ano de atividade (coeficiente de IRS)</label><select id="rvAno"><option value="1">1.º ano (coeficiente reduzido 50%)</option><option value="2">2.º ano (coeficiente reduzido 25%)</option><option value="3" selected>3.º ano ou seguintes</option></select></div></div>
+<p style="color:var(--muted);font-size:.88rem">A retenção de IRS é um adiantamento por conta do imposto anual. Passo a passo no <a target="_top" href="https://tudocalculado.pt/guia-recibos-verdes">guia de recibos verdes</a>.</p><div class="res" id="rvR"></div>
+</div>
+<p class="credit">por <a href="https://tudocalculado.pt/recibos-verdes" target="_top">TudoCalculado.pt</a></p>
+<script>
+var D=document.createElement("div");var $=function(i){return document.getElementById(i)||D};var eur=function(n){return n.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})};
+var RVTIPOS={prof:{coef:0.75,ret:0.23,ss:0.70},serv:{coef:0.35,ret:0.115,ss:0.70},vendas:{coef:0.15,ret:0,ss:0.20}};
+function calcRV(fat,tipo,ivaTaxa,comRet,ssSit,ano){
+ var t=RVTIPOS[tipo],iva=fat*ivaTaxa/100;
+ var ret=comRet?fat*t.ret:0;
+ var recebes=fat+iva-ret;
+ var baseSS=Math.min(fat*t.ss,12*537.13);
+ var ss=0;
+ if(ssSit==="normal")ss=fat>0?Math.max(20,baseSS*0.214):20;
+ else if(ssSit==="acumula"&&baseSS>=4*537.13)ss=(baseSS-4*537.13)*0.214;
+ var coef=t.coef*(ano===1?0.5:ano===2?0.75:1);
+ return {iva:iva,ret:ret,recebes:recebes,ss:ss,liquido:recebes-iva-ss,
+  tributavelAnual:fat*12*coef,retAnual:ret*12,coef:coef};}
+function rv(){var fat=parseFloat($("rvFat").value)||0;
+ if(fat<=0){$("rvR").textContent="Indica a faturação mensal.";return}
+ var ivaTaxa=parseFloat($("rvIva").value),comRet=$("rvRet").value==="sim";
+ var r=calcRV(fat,$("rvTipo").value,ivaTaxa,comRet,$("rvSS").value,parseInt($("rvAno").value,10));
+ var avisos="";
+ if(ivaTaxa===0&&fat*12>15000)avisos+="<div><span>Aviso</span><b>com esta faturação anual passas os 15 000 € da isenção de IVA</b></div>";
+ if(!comRet&&fat*12>=15000&&$("rvTipo").value!=="vendas")avisos+="<div><span>Aviso</span><b>a dispensa de retenção exige prever menos de 15 000 €/ano</b></div>";
+ $("rvR").innerHTML="<div class='big'><span>Fica-te por mês (antes do IRS anual)</span><span>"+eur(r.liquido)+"</span></div>"
+ +"<div><span>Fatura com IVA</span><b>"+eur(fat+r.iva)+"</b></div>"
+ +"<div><span>Recebes do cliente (após retenção)</span><b>"+eur(r.recebes)+"</b></div>"
+ +"<div><span>Retenção de IRS (adiantamento)</span><b>"+eur(r.ret)+"</b></div>"
+ +"<div><span>IVA a entregar ao Estado</span><b>"+eur(r.iva)+"</b></div>"
+ +"<div><span>Segurança Social mensal estimada</span><b>"+eur(r.ss)+"</b></div>"
+ +"<div><span>Rendimento tributável anual estimado (coeficiente "+r.coef.toLocaleString("pt-PT")+ ")</span><b>"+eur(r.tributavelAnual)+"</b></div>"
+ +avisos;}
+["rvFat","rvTipo","rvIva","rvRet","rvSS","rvAno"].forEach(function(i){$(i).addEventListener("input",rv);$(i).addEventListener("change",rv)});rv();
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de crédito habitação — versão incorporável | TudoCalculado.pt</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://tudocalculado.pt/credito">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--navy:#07152b;--blue:#168bd2;--cyan:#32c5f4;--ink:#122033;--muted:#607086;--line:#e2e9f1;--bg:#f4f7fb;--card:#fff;--shadow:0 12px 35px rgba(11,31,63,.08)}
+*{box-sizing:border-box}body{margin:0;background:transparent;color:var(--ink);font:400 16px/1.6 "DM Sans",system-ui,sans-serif;padding:10px}
+a{color:var(--blue)}button,input,select{font:inherit}h1{font:800 20px Manrope,system-ui,sans-serif;color:var(--navy);margin:4px 0 2px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.92rem}
+input,select{width:100%;padding:10px 11px;border:1px solid #cdd8e5;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:auto}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.res{background:linear-gradient(120deg,#07152b,#0b2850);color:#fff;border-radius:12px;padding:13px 15px;margin-top:14px}
+.res div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.res .big{font:800 1.3rem Manrope,sans-serif;color:var(--cyan);padding-bottom:6px}
+.btn{display:none}.credit{font-size:.82rem;color:var(--muted);margin-top:10px;text-align:right}.credit a{font-weight:700;text-decoration:none}
+.chart{margin-top:12px}.chart svg{max-width:460px;color:var(--muted)}.lg{font-size:.82rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}</style>
+</head>
+<body>
+<h1>Simulador de crédito habitação</h1>
+<p class="sub">Calculadora gratuita, sem registo. Os valores ficam no teu navegador.</p>
+<div class="box">
+<label for="ec">Montante a financiar / capital em dívida (€)</label><input id="ec" type="number" inputmode="decimal" step="any" min="0" value="150000">
+<div class="row"><div><label for="ey">Prazo (anos)</label><input id="ey" type="number" inputmode="decimal" step="any" min="0" value="30"></div>
+<div><label for="ee">Euribor (%)</label><input id="ee" type="number" inputmode="decimal" step="any" value="2.5"></div></div>
+<div class="row"><div><label for="es">Spread (%)</label><input id="es" type="number" inputmode="decimal" step="any" value="1"></div>
+<div><label for="ed">Se a Euribor variar (pontos percentuais)</label><input id="ed" type="number" inputmode="decimal" step="any" value="1"></div></div>
+<p style="color:var(--muted);font-size:.88rem">Estimativa só de capital e juros, sem seguros nem comissões. Para taxa fixa, usa a Euribor a 0 e põe a taxa total no spread. Cenários em <a target="_top" href="https://tudocalculado.pt/euribor-prestacao">prestação com a Euribor</a>.</p>
+<div class="res" id="er" aria-live="polite"></div>
+</div>
+<p class="credit">por <a href="https://tudocalculado.pt/credito" target="_top">TudoCalculado.pt</a></p>
+<script>
+var D=document.createElement("div");var $=function(i){return document.getElementById(i)||D};var eur=function(n){return n.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})};
+function pm(P,a,n){var r=a/1200;return r===0?P/n:P*r/(1-Math.pow(1+r,-n))}
+function pct(n){return n.toLocaleString("pt-PT",{maximumFractionDigits:2})+"%"}
+function ch(){var C=parseFloat($("ec").value)||0,n=Math.round((parseFloat($("ey").value)||0)*12),s=parseFloat($("es").value)||0,e=parseFloat($("ee").value)||0,d=parseFloat($("ed").value)||0;
+if(C<=0||n<=0){$("er").textContent="Preenche o montante e o prazo.";return}
+var tan=Math.max(0,e+s),tanNova=Math.max(0,e+d+s),m0=pm(C,tan,n),m1=pm(C,tanNova,n),tot=m0*n;
+$("er").innerHTML="<div class='big'><span>Prestação mensal (TAN "+pct(tan)+")</span><span>"+eur(m0)+"</span></div>"
++"<div><span>TAN = Euribor "+pct(e)+" + spread "+pct(s)+"</span><b>"+pct(tan)+"</b></div>"
++"<div><span>Total a pagar (capital e juros)</span><b>"+eur(tot)+"</b></div>"
++"<div><span>Total de juros</span><b>"+eur(tot-C)+"</b></div>"
++"<div><span>Nova prestação se a Euribor variar "+pct(d)+" (TAN "+pct(tanNova)+")</span><b>"+eur(m1)+"</b></div>"
++"<div><span>Diferença por mês</span><b>"+eur(m1-m0)+"</b></div>"
++"<div><span>Diferença por ano</span><b>"+eur((m1-m0)*12)+"</b></div>"}
+["ec","ey","es","ee","ed"].forEach(function(i){$(i).addEventListener("input",ch);$(i).addEventListener("change",ch)});ch();
+</script>
+</body>
+</html>
