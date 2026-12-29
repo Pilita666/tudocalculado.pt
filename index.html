@@ -50,14 +50,16 @@ footer{background:#061326;color:#c1d0e2;padding:35px 0 25px}.footer-inner{displa
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TudoCalculado">
 <link rel="apple-touch-icon" href="icons/icon.svg">
+<meta property="og:url" content="https://tudocalculado.pt/">
+<meta property="og:site_name" content="TudoCalculado.pt">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary">
 </head>
 <body>
 <header>
  <div class="wrap topbar">
   <a class="brand" href="/" aria-label="TudoCalculado.pt"><span class="brand-mark">✓</span><span>TudoCalculado<span>.pt</span></span></a>
-  <nav aria-label="Navegação principal">
-   <a href="#ferramentas">Calculadoras</a><a href="#noticias">Novidades</a><a href="/radar-de-apoios">Radar de Apoios</a><a href="#guias">Guias</a><a class="nav-cta" href="#ferramentas">Explorar ferramentas</a>
-  </nav>
+  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/radar-de-apoios">Radar de Apoios</a><a href="/guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
  </div>
 </header>
 <section class="hero">
@@ -83,18 +85,19 @@ footer{background:#061326;color:#c1d0e2;padding:35px 0 25px}.footer-inner{displa
  <section aria-labelledby="shortcuts">
   <div class="section-head"><div><h2 id="shortcuts">Por onde queres começar?</h2><p>Acede rapidamente às áreas mais procuradas.</p></div><a class="text-link" href="#ferramentas">Ver todas as ferramentas →</a></div>
   <div class="quick-grid">
-   <a class="quick" href="/credito"><span class="ico">⌂</span><strong>Casa e crédito</strong><small>Prestação, Euribor e amortização.</small></a>
-   <a class="quick" href="/iva"><span class="ico">％</span><strong>Impostos e finanças</strong><small>IVA, juros, poupança e orçamento.</small></a>
-   <a class="quick" href="/desconto"><span class="ico">％</span><strong>Compras e descontos</strong><small>Descobre o preço final e o que poupas.</small></a>
-   <a class="quick" href="/fundo-ambiental"><span class="ico">♧</span><strong>Energia e mobilidade</strong><small>Apoios, carros elétricos e custos.</small></a>
+   <a class="quick" href="/casa-e-credito"><span class="ico">⌂</span><strong>Casa e crédito</strong><small>Prestação, Euribor, amortização, IMT e IMI: as contas da casa num só sítio.</small></a>
+   <a class="quick" href="/impostos-e-financas"><span class="ico">％</span><strong>Impostos e finanças</strong><small>IVA, juros, inflação, orçamento e as contas do dia a dia.</small></a>
+   <a class="quick" href="/trabalho-e-salario"><span class="ico">€</span><strong>Trabalho e salário</strong><small>Salário líquido, recibos verdes, subsídio de desemprego e ferramentas de trabalho.</small></a>
+   <a class="quick" href="/energia-e-mobilidade"><span class="ico">⚡</span><strong>Energia e mobilidade</strong><small>Eletricidade, painéis solares, combustível e carros elétricos.</small></a>
+   <a class="quick" href="/apoios"><span class="ico">♧</span><strong>Apoios</strong><small>Radar de Apoios, Fundo Ambiental e testes de elegibilidade.</small></a>
   </div>
  </section>
 
  <section class="tools-section" id="ferramentas">
-  <div class="section-head"><div><h2>Todas as calculadoras</h2><p>Ferramentas simples para decisões mais informadas.</p></div><span class="text-link" id="toolCount">20 ferramentas</span></div>
+  <div class="section-head"><div><h2>Todas as calculadoras</h2><p>Ferramentas simples para decisões mais informadas.</p></div><span class="text-link" id="toolCount">26 ferramentas</span></div>
   <div class="tool-grid" id="toolGrid">
    <a class="tool" href="/preco-do-bolo/" data-search="preço bolo pasteleira cake design encomenda cobrar ingredientes lucro margem"><span class="ico">🎂</span><span><strong>Preço do Bolo</strong><small>Calcula quanto cobrar: ingredientes, horas e lucro. App instalável.</small></span></a>
-   <a class="tool" href="/iva" data-search="iva imposto taxa imposto acrescentar retirar"><span class="ico">％</span><span><strong>Calculadora de IVA</strong><small>Acrescenta ou retira IVA a 23%, 13% ou 6%.</small></span></a>
+   <a class="tool" href="/iva" data-search="iva imposto taxa acrescentar retirar"><span class="ico">％</span><span><strong>Calculadora de IVA</strong><small>Acrescenta ou retira IVA a 23%, 13% ou 6%.</small></span></a>
    <a class="tool" href="/credito" data-search="crédito habitação casa empréstimo prestação juros"><span class="ico">⌂</span><span><strong>Simulador de crédito habitação</strong><small>Calcula a prestação mensal e o total de juros.</small></span></a>
    <a class="tool" href="/euribor-prestacao" data-search="euribor taxa variável prestação casa"><span class="ico">↗</span><span><strong>Simulador Euribor</strong><small>Compara cenários de subida ou descida da taxa.</small></span></a>
    <a class="tool" href="/amortizacao-credito" data-search="amortização antecipada crédito habitação poupar juros"><span class="ico">€</span><span><strong>Amortização de crédito</strong><small>Estima o impacto de amortizar parte do empréstimo.</small></span></a>
@@ -107,12 +110,18 @@ footer{background:#061326;color:#c1d0e2;padding:35px 0 25px}.footer-inner{displa
    <a class="tool" href="/comparador-eletrico-combustao" data-search="carro elétrico combustão comparar custo combustível"><span class="ico">⚡</span><span><strong>Elétrico vs. combustão</strong><small>Compara custos de utilização ao longo dos anos.</small></span></a>
    <a class="tool" href="/conversor" data-search="conversor unidades comprimento peso temperatura"><span class="ico">⇄</span><span><strong>Conversor de unidades</strong><small>Converte comprimento, peso e temperatura.</small></span></a>
    <a class="tool" href="/idade" data-search="calculadora idade aniversário data nascimento"><span class="ico">◷</span><span><strong>Calculadora de idade</strong><small>Calcula a idade exata e o próximo aniversário.</small></span></a>
-   <a class="tool" href="/salario-liquido" data-search="salário líquido bruto vencimento descontos segurança social irs remuneração"><span class="ico">€</span><span><strong>Salário líquido</strong><small>Estima o valor após Segurança Social e retenção de IRS.</small></span></a>
+   <a class="tool" href="/salario-liquido" data-search="salário líquido bruto vencimento descontos segurança social irs retenção remuneração tabelas"><span class="ico">€</span><span><strong>Salário líquido 2026</strong><small>Do bruto ao líquido com as tabelas oficiais de retenção de IRS.</small></span></a>
    <a class="tool" href="/eletricidade" data-search="eletricidade energia consumo kwh custo fatura potência"><span class="ico">⚡</span><span><strong>Consumo de eletricidade</strong><small>Calcula o custo de equipamentos e consumos em kWh.</small></span></a>
    <a class="tool" href="/paineis-solares" data-search="painéis solares fotovoltaicos autoconsumo poupança retorno investimento"><span class="ico">☀</span><span><strong>Poupança com painéis solares</strong><small>Estima poupança anual e prazo de retorno.</small></span></a>
-   <a class="tool" href="/combustivel" data-search="combustível gasolina gasóleo custo viagem carro km consumo"><span class="ico">⛽</span><span><strong>Custo de combustível</strong><small>Calcula o custo de uma viagem e por quilómetro.</small></span></a>
-   <a class="tool" href="/imi" data-search="imi imposto municipal imóveis casa valor patrimonial tributário taxa"><span class="ico">⌂</span><span><strong>Simulador de IMI</strong><small>Estima o IMI com base no VPT e na taxa do município.</small></span></a>
+   <a class="tool" href="/combustivel" data-search="combustível gasolina gasóleo viagem custo consumo"><span class="ico">⛽</span><span><strong>Custo de combustível</strong><small>Calcula o custo de uma viagem de carro.</small></span></a>
+   <a class="tool" href="/imi" data-search="imi imposto imóvel vpt município casa"><span class="ico">⌂</span><span><strong>Simulador de IMI</strong><small>Estima o IMI anual com o VPT e a taxa do município.</small></span></a>
    <a class="tool" href="/inflacao" data-search="inflação poder compra preços dinheiro valor atualizado"><span class="ico">↗</span><span><strong>Calculadora de inflação</strong><small>Atualiza valores para comparar poder de compra.</small></span></a>
+   <a class="tool" href="/imt" data-search="imt imposto selo compra casa primeira habitação jovem isenção escritura"><span class="ico">⌂</span><span><strong>Simulador de IMT e Imposto do Selo</strong><small>Impostos na compra de casa, com isenção jovem até aos 35 anos.</small></span></a>
+   <a class="tool" href="/recibos-verdes" data-search="recibos verdes trabalhador independente freelance segurança social irs iva coeficiente"><span class="ico">🧾</span><span><strong>Calculadora de recibos verdes</strong><small>Quanto fica líquido: IRS, Segurança Social e IVA do independente.</small></span></a>
+   <a class="tool" href="/subsidio-desemprego" data-search="subsídio desemprego segurança social iefp valor duração meses"><span class="ico">🛟</span><span><strong>Simulador de subsídio de desemprego</strong><small>Valor mensal e duração por idade e carreira contributiva.</small></span></a>
+   <a class="tool" href="/irs" data-search="irs imposto rendimento reembolso declaração modelo 3 escalões deduções"><span class="ico">🧾</span><span><strong>Simulador de IRS</strong><small>Estima reembolso ou pagamento com escalões e deduções de 2026.</small></span></a>
+   <a class="tool" href="/mais-valias" data-search="mais-valias venda casa imóvel imposto reinvestimento coeficiente"><span class="ico">⌂</span><span><strong>Calculadora de mais-valias</strong><small>Imposto na venda de casa, com e sem reinvestimento.</small></span></a>
+   <a class="tool" href="/credito-pessoal" data-search="crédito pessoal taeg mtic empréstimo prestação banco"><span class="ico">€</span><span><strong>Crédito pessoal: TAEG e MTIC</strong><small>Prestação, custo total e TAEG estimada do empréstimo.</small></span></a>
   </div>
   <p id="noTools" class="hidden" style="color:#607086;text-align:center;padding:18px">Não encontrámos ferramentas com esse termo. Experimenta outra pesquisa.</p>
  </section>
@@ -130,8 +139,11 @@ footer{background:#061326;color:#c1d0e2;padding:35px 0 25px}.footer-inner{displa
  </section>
 
  <section class="guides" id="guias">
-  <div class="section-head"><div><h2>Guias para decidir melhor</h2><p>Explicações práticas para temas que afetam o orçamento.</p></div></div>
+  <div class="section-head"><div><h2>Guias para decidir melhor</h2><p>Explicações práticas para temas que afetam o orçamento.</p></div><a class="text-link" href="/guias">Ver todos os guias →</a></div>
   <div class="guide-grid">
+   <a class="guide" href="/guia-salario-liquido"><strong>Salário líquido e retenção na fonte: guia completo</strong><span>Do bruto ao líquido, tabelas de retenção e subsídio de refeição.</span></a>
+   <a class="guide" href="/guia-imt-jovem"><strong>Isenção de IMT para jovens até aos 35 anos</strong><span>Requisitos, limites de 2026 e quando se perde o benefício.</span></a>
+   <a class="guide" href="/guia-recibos-verdes"><strong>Recibos verdes passo a passo</strong><span>Abrir atividade, IVA, retenção e Segurança Social sem surpresas.</span></a>
    <a class="guide" href="/guia-saldos-janeiro"><strong>Guia dos saldos de janeiro: descontos, direitos e trocas</strong><span>Preço mais baixo dos 30 dias, trocas, devoluções e garantia.</span></a>
    <a class="guide" href="/guia-imi"><strong>Guia do IMI: como se calcula e quem está isento</strong><span>VPT, taxas, prazos, IMI familiar e isenções.</span></a>
    <a class="guide" href="/guia-euribor-prestacao"><strong>Euribor e prestação da casa: como se calcula</strong><span>TAN = Euribor + spread, exemplos em euros e revisão da taxa.</span></a>
@@ -160,8 +172,8 @@ footer{background:#061326;color:#c1d0e2;padding:35px 0 25px}.footer-inner{displa
  const search=document.getElementById('toolSearch'), form=document.getElementById('searchForm');
  const cards=[...document.querySelectorAll('#toolGrid .tool')], noTools=document.getElementById('noTools'), count=document.getElementById('toolCount');
  function filterTools(){
-  const q=(search.value||'').trim().toLocaleLowerCase('pt-PT');let shown=0;
-  cards.forEach(card=>{const hay=(card.innerText+' '+(card.dataset.search||'')).toLocaleLowerCase('pt-PT');const ok=!q||hay.includes(q);card.classList.toggle('hidden',!ok);if(ok)shown++});
+  const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-PT');const q=norm((search.value||'').trim());let shown=0;
+  cards.forEach(card=>{const hay=norm(card.innerText+' '+(card.dataset.search||''));const ok=!q||hay.includes(q);card.classList.toggle('hidden',!ok);if(ok)shown++});
   noTools.classList.toggle('hidden',shown!==0);count.textContent=q?shown+' resultado(s)':cards.length+' ferramentas';
  }
  search.addEventListener('input',filterTools);form.addEventListener('submit',e=>{e.preventDefault();filterTools();document.getElementById('ferramentas').scrollIntoView({behavior:'smooth'})});

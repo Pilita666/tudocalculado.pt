@@ -73,18 +73,25 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TudoCalculado">
 <link rel="apple-touch-icon" href="icons/icon.svg">
+<meta property="og:url" content="https://tudocalculado.pt/percentagens">
+<meta property="og:site_name" content="TudoCalculado.pt">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de percentagens – valor, proporção e variação", "url": "https://tudocalculado.pt/percentagens", "description": "Calcula a percentagem de um valor, que percentagem um número representa e a variação percentual.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "pt-PT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "dateModified": "2026-12-29"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calculo um desconto?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica o preço por 1 menos a percentagem de desconto. Para isso, usa a calculadora de descontos ."}}, {"@type": "Question", "name": "Como calculo um aumento de preço?", "acceptedAnswer": {"@type": "Answer", "text": "Usa a variação percentual: o valor A é o preço antigo e o valor B é o preço novo."}}, {"@type": "Question", "name": "Como volto ao valor original depois de um aumento?", "acceptedAnswer": {"@type": "Answer", "text": "Divide pelo fator do aumento, em vez de subtraíres a mesma percentagem. Se algo subiu 25% e passou a custar 65 €, o valor original era 65 ÷ 1,25 = 52 €."}}, {"@type": "Question", "name": "Uma percentagem pode ser maior do que 100%?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, quando o valor comparado é maior do que a base. Vender 180 bilhetes quando a meta era 150 corresponde a 120% da meta, ou seja, 20% acima do objetivo."}}]}]}</script>
 </head>
 <body>
 <header>
  <div class="wrap topbar">
   <a class="brand" href="/" aria-label="TudoCalculado.pt"><span class="brand-mark">✓</span><span>TudoCalculado<span>.pt</span></span></a>
-  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/radar-de-apoios">Radar de Apoios</a><a href="/#guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
+  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/radar-de-apoios">Radar de Apoios</a><a href="/guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
  </div>
 </header>
 <main class="w">
 <section class="on">
 <h1>Calculadora de percentagens</h1>
 <p class="lead">Indica dois valores e vê os três cálculos mais comuns.</p>
+<p style="color:var(--muted);font-size:.92rem">Última atualização: 29 de dezembro de 2026</p>
 <div class="box">
 <div class="row"><div><label for="pa">Valor A</label><input id="pa" type="number" inputmode="decimal" step="any" value="20"></div>
 <div><label for="pb">Valor B</label><input id="pb" type="number" inputmode="decimal" step="any" value="150"></div></div>
@@ -95,11 +102,21 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <h2>Erros comuns</h2>
 <p>Subir 20% e depois descer 20% não devolve o valor original: 100 passa a 120 e depois a 96, porque a descida incide sobre um valor maior.</p>
 <p>Também não confundas percentagem com pontos percentuais. Se uma taxa passa de 5% para 6%, sobe 1 ponto percentual, mas a subida relativa é de 20%.</p>
+<h2>Três situações reais, três contas diferentes</h2>
+<p>Se a renda de 650 € sobe 4%, o aumento é de 26 € e passas a pagar 676 €: aqui queres uma percentagem de um valor. Se gastaste 45 € de um orçamento de 180 € para o fim de semana, já usaste 25% do orçamento: aqui queres saber que percentagem um valor representa de outro. E se um telemóvel baixa de 65 € para 52 € numa promoção relâmpago, a variação é de −20%, porque perdeste 13 € em relação aos 65 € iniciais.</p>
+<h2>A base manda: subir e descer não são simétricos</h2>
+<p>Repara no exemplo do telemóvel: para voltar de 52 € aos 65 € originais, o preço teria de subir 25%, e não 20%. Isto acontece porque a percentagem de subida incide sobre a base mais pequena (52 €). É a mesma razão pela qual uma perda de 50% num investimento exige depois um ganho de 100% só para regressar ao ponto de partida. Sempre que vires uma percentagem, pergunta: percentagem de quê?</p>
+<h2>Outro erro: fazer a média de percentagens</h2>
+<p>Se uma turma de 10 alunos tem 90% de aprovação e outra de 40 alunos tem 50%, a média simples de 70% está errada: aprovaram 9 + 20 = 29 alunos em 50, ou seja, 58%. Percentagens de grupos com tamanhos diferentes têm de ser ponderadas pelos valores absolutos.</p>
 <h2>Perguntas frequentes</h2>
 <h3>Como calculo um desconto?</h3>
 <p>Multiplica o preço por 1 menos a percentagem de desconto. Para isso, usa a <a href="/desconto">calculadora de descontos</a>.</p>
 <h3>Como calculo um aumento de preço?</h3>
-<p>Usa a variação percentual: o valor A é o preço antigo e o valor B é o preço novo.</p></section>
+<p>Usa a variação percentual: o valor A é o preço antigo e o valor B é o preço novo.</p><h3>Como volto ao valor original depois de um aumento?</h3>
+<p>Divide pelo fator do aumento, em vez de subtraíres a mesma percentagem. Se algo subiu 25% e passou a custar 65 €, o valor original era 65 ÷ 1,25 = 52 €.</p>
+<h3>Uma percentagem pode ser maior do que 100%?</h3>
+<p>Sim, quando o valor comparado é maior do que a base. Vender 180 bilhetes quando a meta era 150 corresponde a 120% da meta, ou seja, 20% acima do objetivo.</p>
+</section>
 <h2>Outras ferramentas</h2><div class="grid"><a class="tool" href="/iva"><strong>Calculadora de IVA</strong><span>Acrescenta ou retira IVA a 23%, 13% ou 6%.</span></a><a class="tool" href="/credito"><strong>Simulador de crédito habitação</strong><span>Calcula a prestação mensal e o total de juros.</span></a><a class="tool" href="/conversor"><strong>Conversor de unidades</strong><span>Comprimento, peso e temperatura.</span></a><a class="tool" href="/desconto"><strong>Calculadora de descontos</strong><span>Vê o preço final e quanto poupas numa promoção.</span></a><a class="tool" href="/idade"><strong>Calculadora de idade</strong><span>Idade exata e dias até ao próximo aniversário.</span></a><a class="tool" href="/fundo-ambiental"><strong>Simulador de apoio a carros elétricos</strong><span>Simula o apoio geral e o novo apoio para famílias com rendimentos baixos.</span></a><a class="tool" href="/juros-compostos"><strong>Simulador de juros compostos</strong><span>Vê quanto uma poupança pode crescer ao longo dos anos.</span></a><a class="tool" href="/amortizacao-credito"><strong>Amortização antecipada do crédito</strong><span>Vê quanto poupas em juros ao amortizar parte do crédito.</span></a><a class="tool" href="/euribor-prestacao"><strong>Prestação com a Euribor a subir</strong><span>Simula quanto muda a prestação do crédito variável.</span></a><a class="tool" href="/orcamento-familiar"><strong>Orçamento familiar</strong><span>Compara as tuas despesas com a regra 50/30/20.</span></a><a class="tool" href="/comparador-eletrico-combustao"><strong>Carro elétrico vs combustão</strong><span>Compara o custo total ao fim de alguns anos.</span></a><a class="tool" href="/tenho-direito-apoio"><strong>Tenho direito ao apoio?</strong><span>Responde a poucas perguntas e vê se podes ter apoio para um carro elétrico.</span></a><a class="tool" href="/salario-liquido"><strong>Estimativa de salário líquido</strong><span>Estima o líquido a partir do bruto, da retenção e do subsídio de alimentação.</span></a><a class="tool" href="/imi"><strong>Simulador de IMI</strong><span>Estima o IMI anual com o VPT e a taxa do município.</span></a><a class="tool" href="/inflacao"><strong>Calculadora de inflação</strong><span>Vê como a inflação reduz o poder de compra.</span></a><a class="tool" href="/paineis-solares"><strong>Painéis solares: poupança</strong><span>Estima a poupança anual e o retorno do investimento.</span></a><a class="tool" href="/eletricidade"><strong>Consumo de eletricidade</strong><span>Calcula o custo de usar um aparelho.</span></a><a class="tool" href="/combustivel"><strong>Custo de combustível</strong><span>Calcula o custo de uma viagem.</span></a></div></main>
 <footer>
  <div class="wrap">

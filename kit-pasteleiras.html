@@ -73,17 +73,69 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TudoCalculado">
 <link rel="apple-touch-icon" href="icons/icon.svg">
+<meta property="og:url" content="https://tudocalculado.pt/kit-pasteleiras">
+<meta property="og:site_name" content="TudoCalculado.pt">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary">
+<meta property="og:type" content="article">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://tudocalculado.pt/kit-pasteleiras",
+      "url": "https://tudocalculado.pt/kit-pasteleiras",
+      "name": "Kit para Pasteleiras Caseiras — amostra gratuita | TudoCalculado.pt",
+      "inLanguage": "pt-PT",
+      "dateModified": "2026-12-29"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qual é a diferença entre a amostra gratuita e a versão completa?",
+          "acceptedAnswer": {"@type": "Answer", "text": "A amostra gratuita é a folha de cálculo que podes descarregar já nesta página, sem registo: calculas o custo e o preço sugerido de um bolo. A versão completa está em desenvolvimento, a ser desenhada para quem vende com regularidade, com funcionalidades como guardar receitas e encomendas, preços por tamanho e fatias e lista de compras. A lista final de funcionalidades ainda pode mudar antes do lançamento, e ainda não há data anunciada."}
+        },
+        {
+          "@type": "Question",
+          "name": "A versão completa já está à venda? Quanto custa?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Ainda não está à venda e ainda não definimos o preço. Entrar na lista de espera não custa nada nem te compromete a comprar: quando houver preço e data, a lista de espera é avisada antes de qualquer venda."}
+        },
+        {
+          "@type": "Question",
+          "name": "Em que formato vai ser a versão completa?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Estamos a desenvolver a folha de cálculo completa e a versão completa da app Preço do Bolo. O formato final de venda ainda está por decidir e será anunciado à lista de espera antes do lançamento. A amostra gratuita é um ficheiro .xlsx que abre no Excel, no LibreOffice ou no Google Sheets."}
+        },
+        {
+          "@type": "Question",
+          "name": "Como sou avisada quando a versão completa estiver pronta?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Deixa o teu email na lista de espera desta página: abre o teu programa de email com uma mensagem pré-preenchida para contacto@tudocalculado.pt e basta enviares. Usamos o teu email apenas para avisar do lançamento, sem spam."}
+        },
+        {
+          "@type": "Question",
+          "name": "Preciso de me registar para usar a amostra ou a calculadora Preço do Bolo?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Não. A amostra gratuita descarrega-se sem registo e sem email, e a calculadora Preço do Bolo também é gratuita. O email só é pedido, de forma opcional, para a lista de espera da versão completa."}
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header>
  <div class="wrap topbar">
   <a class="brand" href="/" aria-label="TudoCalculado.pt"><span class="brand-mark">✓</span><span>TudoCalculado<span>.pt</span></span></a>
-  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/#guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
+  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/radar-de-apoios">Radar de Apoios</a><a href="/guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
  </div>
 </header>
 <main class="w">
 <h1>Kit para Pasteleiras Caseiras — amostra gratuita</h1>
 <p class="lead">Fazes bolos em casa e nunca sabes quanto cobrar? Esta folha de cálculo faz as contas por ti: ingredientes, embalagem, energia, decoração, entrega, as tuas horas de trabalho e a margem — e diz-te o preço sugerido.</p>
+<p>O erro mais comum de quem vende bolos caseiros é cobrar só pelos ingredientes e «oferecer» o resto: o forno, a caixa, a entrega e, sobretudo, as horas de trabalho. O Kit para Pasteleiras Caseiras existe para saberes <strong>quanto cobrar por cada bolo sem perder dinheiro</strong> — com as contas à vista, antes de dares o preço à cliente.</p>
+<p>Começa já pela <strong>amostra gratuita, sem registo</strong>, ou faz as contas no telemóvel com a calculadora gratuita <a href="/preco-do-bolo/">Preço do Bolo</a>. E se vendes todas as semanas, <a href="#lista-espera">entra na lista de espera da versão completa</a> que estamos a desenvolver.</p>
 <div class="box">
 <p><strong>Exemplo que já vem preenchido:</strong> os ingredientes custam só 5,52 €, mas o bolo completo custa 24,82 €. A diferença é sobretudo o teu tempo: 2 horas a 7,50 €/hora são 15,00 €. Com margem de 30%, o preço sugerido é 32,27 €.</p>
 <p><a class="btn" style="display:inline-block;text-decoration:none;cursor:pointer" id="dl-kit">Descarregar a amostra gratuita (.xlsx)</a></p>
@@ -107,9 +159,88 @@ document.getElementById('dl-kit').addEventListener('click',function(){
 <li>Indica as horas que o bolo te demora e quanto vale a tua hora.</li>
 <li>Escolhe a margem e lê o custo total e o preço sugerido.</li>
 </ul>
-<h2>O que a amostra inclui</h2>
-<p>A folha «Custo do bolo», com fórmulas vivas, e a folha «Como usar», com os passos e um exemplo completo verificado. É uma amostra gratuita para testares se te ajuda a precificar sem prejuízo.</p>
-<p>Se te for útil, diz-nos: estamos a preparar uma versão completa com preços por tamanho e fatias, lista de compras e registo de encomendas.</p>
+<h2>O que a amostra gratuita já inclui</h2>
+<p>É uma amostra gratuita para testares se te ajuda a precificar sem prejuízo. Inclui:</p>
+<ul>
+<li>A folha <strong>«Custo do bolo»</strong>, com fórmulas vivas: ingredientes (quantidade usada, tamanho e preço da embalagem), embalagem, energia, decoração e entrega.</li>
+<li>As <strong>tuas horas de trabalho</strong> e o valor da tua hora, para o teu tempo deixar de ser «grátis».</li>
+<li>A <strong>margem</strong> que escolheres, com o <strong>custo total</strong> e o <strong>preço sugerido</strong> do bolo calculados automaticamente.</li>
+<li>A folha <strong>«Como usar»</strong>, com os passos e um exemplo completo verificado.</li>
+<li>Sem registo e sem email: abre no Excel, no LibreOffice ou no Google Sheets.</li>
+</ul>
+<h2>Amostra gratuita vs. versão completa (em desenvolvimento)</h2>
+<p>A amostra resolve o bolo de hoje. A versão completa está a ser desenhada para quem vende com regularidade e está farta de refazer as mesmas contas em cada encomenda. Ainda não está à venda nem tem data de lançamento anunciada — o que se segue é o que estamos a desenvolver e a testar, e a lista final pode mudar antes de qualquer lançamento:</p>
+<div class="grid">
+<div class="box" style="margin:0">
+<h3 style="margin-top:0">Amostra gratuita — já disponível</h3>
+<ul>
+<li>Custo e preço sugerido de um bolo, com fórmulas vivas</li>
+<li>Ingredientes, embalagem, energia, decoração e entrega</li>
+<li>Horas de trabalho e margem</li>
+<li>Folha «Como usar» com exemplo verificado</li>
+<li>Sem registo e sem email</li>
+</ul>
+</div>
+<div class="box" style="margin:0">
+<h3 style="margin-top:0">Versão completa — em desenvolvimento</h3>
+<ul>
+<li>Guardar receitas e reutilizar ingredientes sem escrever tudo outra vez</li>
+<li>Custos por ingrediente atualizáveis: mudas o preço da manteiga uma vez e as receitas acompanham</li>
+<li>Preços por tamanho e por fatias, a partir da mesma receita</li>
+<li>Margem alvo definida por ti, com o preço sugerido a ajustar-se</li>
+<li>Lista de compras gerada a partir das encomendas</li>
+<li>Registo de encomendas, clientes e datas de entrega</li>
+<li>Histórico de preços e da margem de cada bolo</li>
+<li>Relatório mensal simples: quanto vendeste e quanto sobrou</li>
+</ul>
+</div>
+</div>
+<p>Estamos a desenvolver estas funcionalidades em duas frentes que se complementam: a <strong>folha de cálculo completa</strong> e a <strong>versão completa da app <a href="/preco-do-bolo/">Preço do Bolo</a></strong> (a calculadora gratuita continua gratuita). O formato final de venda ainda está por decidir — quem estiver na lista de espera fica a saber primeiro.</p>
+<p>Para sermos claros sobre o estado das coisas: o que existe hoje, e podes usar já sem pagar nem te registares, é a amostra gratuita desta página e a calculadora <a href="/preco-do-bolo/">Preço do Bolo</a>. A versão completa é um produto em desenvolvimento, construído a partir do que as pasteleiras que usam a amostra nos dizem que lhes faz falta — por isso, ao entrares na lista de espera, podes dizer-nos qual a funcionalidade que mais precisas. Não prometemos uma data nem um conjunto fechado de funcionalidades: preferimos lançar quando estiver realmente útil a anunciar prazos que depois falham. Quem estiver na lista de espera é avisado antes de qualquer venda, com o preço e o formato finais, e decide então, sem compromisso.</p>
+<div class="box">
+<h3 style="margin-top:0">Preço</h3>
+<p><strong>Ainda não definimos o preço, porque a versão completa ainda não está à venda.</strong> Não há nada para pagar agora — nem ao entrar na lista de espera, que é gratuita e sem compromisso de compra. Quando o produto estiver pronto e o preço estiver definido, a lista de espera é avisada antes de qualquer venda pública, para poderes decidir com calma se te compensa.</p>
+</div>
+<p>Sem letras pequenas: não te pedimos email para descarregar a amostra, não prometemos descontos que ainda não decidimos e não usamos o teu email para outra coisa que não avisar do lançamento. Se a amostra não te servir, não perdes nada — e se te servir, já sabes quanto vale o teu trabalho.</p>
+<h2 id="lista-espera">Queres a versão completa? Entra na lista de espera</h2>
+<p>Sê avisada no lançamento: deixa o teu email e avisamos-te quando a versão completa estiver pronta, com o preço e o formato finais — sem spam e sem compromisso. A amostra gratuita acima continua sem registo e sem email.</p>
+<div class="box">
+<label for="kitEmail">O teu email</label>
+<input id="kitEmail" type="email" inputmode="email" autocomplete="email" placeholder="nome@exemplo.pt">
+<button type="button" class="btn" id="kitBtn">Quero ser avisada no lançamento</button>
+<p id="kitMsg" role="status" style="color:var(--muted);font-size:.92rem"></p>
+<p style="color:var(--muted);font-size:.92rem">Ao carregares no botão, abre o teu programa de email com uma mensagem pré-preenchida para <a href="mailto:contacto@tudocalculado.pt?subject=Lista%20de%20espera%20%E2%80%94%20Kit%20para%20Pasteleiras%20completo">contacto@tudocalculado.pt</a>; basta enviares. Na mensagem podes dizer-nos qual a funcionalidade que mais te faz falta — ajuda-nos a decidir o que entra na versão final. Usamos o teu email apenas para avisar do lançamento do kit, sem spam. Se preferires, escreve-nos diretamente para esse endereço.</p>
+</div>
+<script>
+document.getElementById('kitBtn').addEventListener('click',function(){
+ var email=document.getElementById('kitEmail').value.trim();
+ var msg=document.getElementById('kitMsg');
+ if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Verifica o email, por favor — ou deixa o campo vazio e envia a mensagem a partir do teu email.';return;}
+ msg.textContent='A abrir o teu programa de email… basta enviares a mensagem para ficares na lista.';
+ var subject='Lista de espera — Kit para Pasteleiras completo';
+ var body='Olá! Quero entrar na lista de espera da versão completa do Kit para Pasteleiras Caseiras e ser avisada no lançamento.'+(email?'\n\nO meu email: '+email:'')+'\n\nA funcionalidade que mais me faz falta: \n\nObrigado/a!';
+ location.href='mailto:contacto@tudocalculado.pt?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+});
+</script>
+<h2>Perguntas frequentes</h2>
+<h3>Qual é a diferença entre a amostra gratuita e a versão completa?</h3>
+<p>A amostra gratuita é a folha de cálculo que podes descarregar já nesta página, sem registo: calculas o custo e o preço sugerido de um bolo. A versão completa está em desenvolvimento, a ser desenhada para quem vende com regularidade, com funcionalidades como guardar receitas e encomendas, preços por tamanho e fatias e lista de compras. A lista final de funcionalidades ainda pode mudar antes do lançamento, e ainda não há data anunciada.</p>
+<h3>A versão completa já está à venda? Quanto custa?</h3>
+<p>Ainda não está à venda e ainda não definimos o preço. Entrar na lista de espera não custa nada nem te compromete a comprar: quando houver preço e data, a lista de espera é avisada antes de qualquer venda.</p>
+<h3>Em que formato vai ser a versão completa?</h3>
+<p>Estamos a desenvolver a folha de cálculo completa e a versão completa da app <a href="/preco-do-bolo/">Preço do Bolo</a>. O formato final de venda ainda está por decidir e será anunciado à lista de espera antes do lançamento. A amostra gratuita é um ficheiro .xlsx que abre no Excel, no LibreOffice ou no Google Sheets.</p>
+<h3>Como sou avisada quando a versão completa estiver pronta?</h3>
+<p>Deixa o teu email na <a href="#lista-espera">lista de espera desta página</a>: abre o teu programa de email com uma mensagem pré-preenchida para <a href="mailto:contacto@tudocalculado.pt">contacto@tudocalculado.pt</a> e basta enviares. Usamos o teu email apenas para avisar do lançamento, sem spam.</p>
+<h3>Preciso de me registar para usar a amostra ou a calculadora Preço do Bolo?</h3>
+<p>Não. A amostra gratuita descarrega-se sem registo e sem email, e a calculadora <a href="/preco-do-bolo/">Preço do Bolo</a> também é gratuita. O email só é pedido, de forma opcional, para a lista de espera da versão completa.</p>
+<h2>Ferramentas relacionadas</h2>
+<div class="grid">
+<a class="tool" href="/preco-do-bolo/"><strong>Preço do Bolo</strong><span>Calculadora gratuita para saberes quanto cobrar por um bolo, direto no telemóvel.</span></a>
+<a class="tool" href="/recibos-verdes"><strong>Recibos verdes</strong><span>Simula quanto sobra depois de impostos e Segurança Social.</span></a>
+<a class="tool" href="/percentagens"><strong>Percentagens</strong><span>Percentagem de um valor, proporção e variação percentual.</span></a>
+<a class="tool" href="/iva"><strong>IVA</strong><span>Acrescenta ou retira o IVA a qualquer valor.</span></a>
+</div>
+<p style="color:var(--muted);font-size:.92rem">Última atualização: 29 de dezembro de 2026.</p>
 </main>
 <footer>
  <div class="wrap">

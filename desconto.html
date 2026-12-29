@@ -73,18 +73,25 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TudoCalculado">
 <link rel="apple-touch-icon" href="icons/icon.svg">
+<meta property="og:url" content="https://tudocalculado.pt/desconto">
+<meta property="og:site_name" content="TudoCalculado.pt">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de descontos – preço final e poupança", "url": "https://tudocalculado.pt/desconto", "description": "Descobre o preço final e quanto poupas com um desconto em percentagem.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "pt-PT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "dateModified": "2026-12-29"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como descubro a percentagem de desconto a partir dos dois preços?", "acceptedAnswer": {"@type": "Answer", "text": "Divide o preço final pelo original, subtrai o resultado a 1 e multiplica por 100. Se algo baixou de 80 € para 60 €, então 1 − 60 ÷ 80 = 0,25, ou seja, 25% de desconto."}}, {"@type": "Question", "name": "Um desconto de 50% mais outro de 50% torna o artigo gratuito?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Num artigo de 100 €, o primeiro desconto deixa-o a 50 € e o segundo, aplicado sobre 50 €, deixa-o a 25 €. No total poupaste 75%, não 100%."}}, {"@type": "Question", "name": "O desconto também se aplica aos portes de envio?", "acceptedAnswer": {"@type": "Answer", "text": "Depende das condições da loja ou do cupão. Muitas promoções incidem só sobre os artigos, por isso confirma sempre o total final antes de concluir a compra."}}]}]}</script>
 </head>
 <body>
 <header>
  <div class="wrap topbar">
   <a class="brand" href="/" aria-label="TudoCalculado.pt"><span class="brand-mark">✓</span><span>TudoCalculado<span>.pt</span></span></a>
-  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/radar-de-apoios">Radar de Apoios</a><a href="/#guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
+  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/radar-de-apoios">Radar de Apoios</a><a href="/guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
  </div>
 </header>
 <main class="w">
 <section class="on">
 <h1>Calculadora de descontos</h1>
 <p class="lead">Descobre o preço final e a poupança de uma promoção.</p>
+<p style="color:var(--muted);font-size:.92rem">Última atualização: 29 de dezembro de 2026</p>
 <div class="box">
 <div class="row"><div><label for="dp">Preço original (€)</label><input id="dp" type="number" inputmode="decimal" step="0.01" value="80"></div>
 <div><label for="dc">Desconto (%)</label><input id="dc" type="number" inputmode="decimal" step="any" value="30"></div></div>
@@ -93,6 +100,23 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <h2>Como funciona um desconto</h2>
 <p>O preço final é o preço original multiplicado por 1 menos a percentagem de desconto. Com 30% de desconto, multiplicas por 0,70.</p>
 <p>Atenção a descontos em cadeia: 20% seguido de mais 10% não dá 30%, dá 28%, porque o segundo desconto incide sobre o preço já reduzido.</p>
+<h2>Exemplos: nem sempre a maior percentagem ganha</h2>
+<p>Um casaco de 89,99 € com 40% de desconto fica por 53,99 € (89,99 × 0,60) e poupas 36,00 €. Já uma promoção «leve 3, pague 2» em t-shirts de 15 € faz-te pagar 30 € por três peças que custariam 45 €: é um desconto efetivo de cerca de 33,3%, melhor do que 25% sobre o total, que deixaria a conta em 33,75 €. A lição é comparar sempre o preço final em euros, e não apenas o número grande no cartaz.</p>
+<h2>Armadilhas frequentes nas promoções</h2>
+<ul>
+<li><strong>«Até 50%»</strong> significa que só alguns artigos chegam a esse valor; o que queres pode estar apenas com 15%.</li>
+<li><strong>Preço de referência inflacionado:</strong> em Portugal, quando uma loja anuncia uma redução de preço, deve indicar o preço mais baixo praticado nos 30 dias anteriores. Se o «antes» não te convence, desconfia. A <a href="https://www.consumidor.gov.pt">Direção-Geral do Consumidor</a> explica os direitos dos consumidores nas promoções.</li>
+<li><strong>Portes e condições:</strong> um cupão de 10% pode não se aplicar a artigos já em saldo nem aos portes de envio, por isso o total no carrinho é a prova final.</li>
+<li><strong>Comprar só porque está barato:</strong> poupar 40% num artigo de que não precisas continua a ser gastar 60% do preço.</li>
+</ul>
+<p>Usa esta calculadora antes de pagar: confirma se o preço final da loja bate certo com o desconto anunciado e decide com o valor em euros à frente.</p>
+<h2>Perguntas frequentes</h2>
+<h3>Como descubro a percentagem de desconto a partir dos dois preços?</h3>
+<p>Divide o preço final pelo original, subtrai o resultado a 1 e multiplica por 100. Se algo baixou de 80 € para 60 €, então 1 − 60 ÷ 80 = 0,25, ou seja, 25% de desconto.</p>
+<h3>Um desconto de 50% mais outro de 50% torna o artigo gratuito?</h3>
+<p>Não. Num artigo de 100 €, o primeiro desconto deixa-o a 50 € e o segundo, aplicado sobre 50 €, deixa-o a 25 €. No total poupaste 75%, não 100%.</p>
+<h3>O desconto também se aplica aos portes de envio?</h3>
+<p>Depende das condições da loja ou do cupão. Muitas promoções incidem só sobre os artigos, por isso confirma sempre o total final antes de concluir a compra.</p>
 </section>
 <h2>Outras ferramentas</h2><div class="grid"><a class="tool" href="/iva"><strong>Calculadora de IVA</strong><span>Acrescenta ou retira IVA a 23%, 13% ou 6%.</span></a><a class="tool" href="/credito"><strong>Simulador de crédito habitação</strong><span>Calcula a prestação mensal e o total de juros.</span></a><a class="tool" href="/conversor"><strong>Conversor de unidades</strong><span>Comprimento, peso e temperatura.</span></a><a class="tool" href="/percentagens"><strong>Calculadora de percentagens</strong><span>Percentagem de um valor, proporção e variação.</span></a><a class="tool" href="/idade"><strong>Calculadora de idade</strong><span>Idade exata e dias até ao próximo aniversário.</span></a><a class="tool" href="/fundo-ambiental"><strong>Simulador de apoio a carros elétricos</strong><span>Simula o apoio geral e o novo apoio para famílias com rendimentos baixos.</span></a><a class="tool" href="/juros-compostos"><strong>Simulador de juros compostos</strong><span>Vê quanto uma poupança pode crescer ao longo dos anos.</span></a><a class="tool" href="/amortizacao-credito"><strong>Amortização antecipada do crédito</strong><span>Vê quanto poupas em juros ao amortizar parte do crédito.</span></a><a class="tool" href="/euribor-prestacao"><strong>Prestação com a Euribor a subir</strong><span>Simula quanto muda a prestação do crédito variável.</span></a><a class="tool" href="/orcamento-familiar"><strong>Orçamento familiar</strong><span>Compara as tuas despesas com a regra 50/30/20.</span></a><a class="tool" href="/comparador-eletrico-combustao"><strong>Carro elétrico vs combustão</strong><span>Compara o custo total ao fim de alguns anos.</span></a><a class="tool" href="/tenho-direito-apoio"><strong>Tenho direito ao apoio?</strong><span>Responde a poucas perguntas e vê se podes ter apoio para um carro elétrico.</span></a><a class="tool" href="/salario-liquido"><strong>Estimativa de salário líquido</strong><span>Estima o líquido a partir do bruto, da retenção e do subsídio de alimentação.</span></a><a class="tool" href="/imi"><strong>Simulador de IMI</strong><span>Estima o IMI anual com o VPT e a taxa do município.</span></a><a class="tool" href="/inflacao"><strong>Calculadora de inflação</strong><span>Vê como a inflação reduz o poder de compra.</span></a><a class="tool" href="/paineis-solares"><strong>Painéis solares: poupança</strong><span>Estima a poupança anual e o retorno do investimento.</span></a><a class="tool" href="/eletricidade"><strong>Consumo de eletricidade</strong><span>Calcula o custo de usar um aparelho.</span></a><a class="tool" href="/combustivel"><strong>Custo de combustível</strong><span>Calcula o custo de uma viagem.</span></a></div></main>
 <footer>

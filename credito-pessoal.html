@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5224LVV2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora de crédito pessoal – prestação, TAEG e MTIC | TudoCalculado.pt</title>
+<meta name="description" content="Calcula a prestação mensal, a TAEG, o MTIC e o custo total de um crédito pessoal a partir do montante, do prazo, da TAN, das comissões, do Imposto do Selo e de seguros mensais.">
+<link rel="canonical" href="https://tudocalculado.pt/credito-pessoal">
+<meta property="og:title" content="Calculadora de crédito pessoal – prestação, TAEG e MTIC | TudoCalculado.pt">
+<meta property="og:description" content="Calcula a prestação mensal, a TAEG, o MTIC e o custo total de um crédito pessoal a partir do montante, do prazo, da TAN, das comissões, do Imposto do Selo e de seguros mensais.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7989763159459324"
+     crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f3f'/%3E%3Cpath d='M8 11h16M8 20.5l5 5 11-9.5' stroke='%232fc4f5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#07152b;--blue:#168bd2;--cyan:#32c5f4;--ink:#122033;--muted:#607086;--line:#e2e9f1;--bg:#f4f7fb;--card:#fff;--shadow:0 12px 35px rgba(11,31,63,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "DM Sans",system-ui,sans-serif}
+a{color:var(--blue)}button,input{font:inherit}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+main.w{width:min(780px,calc(100% - 40px));margin:auto;padding:8px 0 30px}
+header{position:sticky;top:0;z-index:20;background:rgba(7,21,43,.97);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1)}
+.topbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;font:800 21px Manrope,sans-serif;letter-spacing:-.7px}
+.brand-mark{width:37px;height:37px;border-radius:11px;background:linear-gradient(135deg,#35d0f7,#0877c9);display:grid;place-items:center;color:#061a35;font-weight:900;font-size:23px}
+.brand span span{color:var(--cyan)}
+nav{display:flex;align-items:center;gap:23px}nav a{color:#d5e2f2;text-decoration:none;font-size:14px;font-weight:600}nav a:hover{color:var(--cyan)}
+.nav-cta{padding:10px 15px;border-radius:10px;background:#168bd2;color:#fff}
+h1,h2,h3{font-family:Manrope,"DM Sans",sans-serif;letter-spacing:-.6px;color:var(--navy)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:34px 0 8px;font-weight:800}
+h2{font-size:1.4rem;margin:34px 0 10px;font-weight:800}h3{font-size:1.1rem;margin:20px 0 4px}
+p{margin:0 0 14px;max-width:68ch}.lead{color:var(--muted);font-size:1.08rem}
+ul{padding-left:22px;max-width:68ch}li{margin:4px 0}
+.grid{display:grid;gap:12px;margin:18px 0;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.tool{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;color:inherit;text-decoration:none;box-shadow:var(--shadow)}
+.tool:hover,.tool:focus-visible{border-color:var(--blue)}
+.tool strong{display:block;font-family:Manrope,sans-serif;font-size:1.02rem;color:var(--navy)}
+.tool span{color:var(--muted);font-size:.92rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:var(--shadow)}
+label{display:block;font-weight:600;margin:12px 0 5px;font-size:.95rem}
+input,select{width:100%;padding:11px 12px;border:1px solid #cdd8e5;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:auto}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res{background:linear-gradient(120deg,#07152b,#0b2850);color:#fff;border-radius:12px;padding:15px 17px;margin-top:16px}
+.res div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.res .big{font:800 1.45rem Manrope,sans-serif;color:var(--cyan);padding-bottom:6px}
+.btn{margin-top:14px;font-weight:700;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 16px;cursor:pointer}.btn:hover{background:#0f78b8}
+.chart{margin-top:16px}.chart svg{max-width:460px;color:var(--muted)}
+.lg{font-size:.85rem;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+.opt{display:block;width:100%;text-align:left;margin:9px 0;padding:13px 14px;border:1px solid #cdd8e5;border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}.opt:hover,.opt:focus-visible{border-color:var(--blue)}
+footer{background:#061326;color:#c1d0e2;padding:35px 0 25px;margin-top:30px}
+.footer-inner{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.footer-brand{color:#fff;font:800 19px Manrope}.footer-brand span{color:var(--cyan)}
+footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;text-decoration:none;font-size:13px;margin-right:16px}footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:22px;padding-top:16px;color:#8298b2;font-size:11px}
+@media(max-width:850px){nav{gap:13px}.wrap{width:min(100% - 28px,1160px)}main.w{width:min(100% - 28px,780px)}.topbar{min-height:66px}.brand{font-size:18px}.brand-mark{width:34px;height:34px}nav a:not(.nav-cta){display:none}}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07152b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TudoCalculado">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<meta property="og:url" content="https://tudocalculado.pt/credito-pessoal">
+<meta property="og:site_name" content="TudoCalculado.pt">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de crédito pessoal – prestação, TAEG e MTIC", "url": "https://tudocalculado.pt/credito-pessoal", "description": "Calcula a prestação mensal, a TAEG, o MTIC e o custo total de um crédito pessoal a partir do montante, do prazo, da TAN, das comissões, do Imposto do Selo e de seguros mensais.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "pt-PT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "dateModified": "2026-12-29"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual é a diferença entre TAN e TAEG?", "acceptedAnswer": {"@type": "Answer", "text": "A TAN mede só os juros. A TAEG mede o custo total do crédito em percentagem anual, incluindo juros, comissões, impostos e seguros exigidos para obter o crédito. Para comparar propostas, usa a TAEG e o MTIC."}}, {"@type": "Question", "name": "O que é o MTIC?", "acceptedAnswer": {"@type": "Answer", "text": "O montante total imputado ao consumidor é tudo o que pagas até ao fim do empréstimo: o montante do crédito mais juros, comissões, impostos, seguros e outros encargos incluídos no cálculo."}}, {"@type": "Question", "name": "Porque é que a TAEG é maior do que a TAN?", "acceptedAnswer": {"@type": "Answer", "text": "Porque a TAEG junta aos juros os restantes encargos e tem em conta quando são pagos: uma comissão paga logo no início pesa mais do que o mesmo valor repartido pelas prestações. Mesmo sem comissões nem seguros, a TAEG fica acima da TAN por causa do Imposto do Selo e da capitalização mensal dos juros."}}, {"@type": "Question", "name": "Existe um limite máximo para a TAEG do crédito pessoal?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O Banco de Portugal publica trimestralmente as TAEG máximas por tipo de crédito aos consumidores. No 4.º trimestre de 2026, o limite é de 15,0% para os outros créditos pessoais e de 8,2% para educação, saúde, transição energética e locação financeira de equipamentos; no 1.º trimestre de 2027 passa a 15,1% e 8,1%, respetivamente."}}, {"@type": "Question", "name": "Posso desistir do contrato depois de assinar?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, até 14 dias após a assinatura do contrato, ou da receção de um exemplar do mesmo, podes desistir sem teres de justificar a decisão, devolvendo o capital em dívida e os juros vencidos nos termos previstos. Confirma as condições na FIN e no contrato."}}]}]}</script>
+</head>
+<body>
+<header>
+ <div class="wrap topbar">
+  <a class="brand" href="/" aria-label="TudoCalculado.pt"><span class="brand-mark">✓</span><span>TudoCalculado<span>.pt</span></span></a>
+  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/radar-de-apoios">Radar de Apoios</a><a href="/guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
+ </div>
+</header>
+<main class="w">
+<section class="on">
+<h1>Calculadora de crédito pessoal</h1>
+<p class="lead">Prestação mensal, TAEG, MTIC e custo total do crédito, com comissões, Imposto do Selo e seguros.</p>
+<p style="color:var(--muted);font-size:.92rem">Última atualização: 29 de dezembro de 2026</p>
+<div class="box">
+<div class="row"><div><label for="cpP">Montante do crédito (€)</label><input id="cpP" type="number" inputmode="decimal" step="any" min="0" value="10000"></div>
+<div><label for="cpN">Prazo (meses)</label><input id="cpN" type="number" inputmode="numeric" step="1" min="1" max="120" value="60"></div></div>
+<div class="row"><div><label for="cpTAN">TAN – taxa anual nominal (%)</label><input id="cpTAN" type="number" inputmode="decimal" step="0.01" min="0" value="9"></div>
+<div><label for="cpSeg">Seguro mensal (€, opcional)</label><input id="cpSeg" type="number" inputmode="decimal" step="any" min="0" value="0"></div></div>
+<div class="row"><div><label for="cpAbert">Comissão de abertura (€)</label><input id="cpAbert" type="number" inputmode="decimal" step="any" min="0" value="150"></div>
+<div><label for="cpOutras">Outras comissões iniciais (€)</label><input id="cpOutras" type="number" inputmode="decimal" step="any" min="0" value="0"></div></div>
+<label style="font-weight:500"><input id="cpSelo" type="checkbox" checked> Incluir o Imposto do Selo (sobre o montante, os juros e as comissões)</label>
+<div class="res" id="cpR"></div>
+<button type="button" class="btn" id="sh">Partilhar simulação</button></div>
+<h2>Como funciona o cálculo</h2>
+<p>A prestação de capital e juros é constante (método francês) e é calculada a partir da <strong>TAN</strong> dividida por 12: prestação = montante × (TAN/12) ÷ (1 − (1 + TAN/12)<sup>−prazo</sup>). A TAN mede só os juros; não inclui comissões, seguros nem impostos.</p>
+<p>A <strong>TAEG</strong> (taxa anual de encargos efetiva global) mede o custo total do crédito em percentagem anual. É a taxa que iguala, em valor atual, o montante líquido que recebes no início a todos os pagamentos futuros — prestações, seguro mensal e Imposto do Selo sobre os juros de cada mês — tal como define o artigo 24.º do Decreto-Lei n.º 133/2009. O <strong>MTIC</strong> (montante total imputado ao consumidor) é a soma de tudo o que pagas: montante do crédito mais o custo total (juros, comissões, impostos e seguros incluídos no cálculo). Para comparar propostas de bancos diferentes, compara a TAEG e o MTIC para o mesmo montante e o mesmo prazo, e não apenas a prestação.</p>
+<p>Esta calculadora assume que as comissões iniciais e o Imposto do Selo sobre o montante são pagos logo no início, pelo que o montante líquido recebido é o montante do crédito menos esses encargos iniciais. Se o banco somar esses encargos ao financiamento, o montante do crédito passa a ser outro e deves simular com esse valor. A TAN é assumida fixa durante todo o prazo.</p>
+<h2>Imposto do Selo no crédito pessoal</h2>
+<p>Segundo o Portal do Cliente Bancário, no crédito aos consumidores o Imposto do Selo incide sobre:</p>
+<ul>
+<li>o montante dos <strong>juros e das comissões</strong> cobradas: <strong>4%</strong> — por isso, em cada mês pagas ainda 4% sobre a parcela de juros da prestação, e a comissão de abertura também paga 4%;</li>
+<li>o <strong>montante do crédito utilizado</strong>: <strong>1,76%</strong> para prazos iguais ou superiores a 1 ano, ou <strong>0,141% por mês</strong> para prazos inferiores a 1 ano, pago uma vez no início.</li>
+</ul>
+<p>É por isso que a mensalidade total do primeiro mês é ligeiramente maior do que a prestação de capital e juros, e vai descendo um pouco à medida que a parcela de juros diminui. Desmarca a caixa do Imposto do Selo apenas para veres o efeito isolado das comissões e dos seguros.</p>
+<h2>Exemplo</h2>
+<p>Crédito pessoal de <strong>10&nbsp;000&nbsp;€</strong> a <strong>60 meses</strong>, com TAN de <strong>9%</strong>, comissão de abertura de <strong>150&nbsp;€</strong>, sem seguro mensal e com Imposto do Selo: a prestação de capital e juros é de <strong>207,58&nbsp;€</strong> por mês. No início pagas <strong>332,00&nbsp;€</strong> de encargos (150,00&nbsp;€ de comissão + 176,00&nbsp;€ de selo sobre o montante + 6,00&nbsp;€ de selo sobre a comissão), pelo que recebes líquidos <strong>9&nbsp;668,00&nbsp;€</strong>. A mensalidade total do primeiro mês é de <strong>210,58&nbsp;€</strong> (junta 3,00&nbsp;€ de selo sobre os 75,00&nbsp;€ de juros desse mês) e a do último mês desce para cerca de 207,65&nbsp;€.</p>
+<p>No fim, o <strong>MTIC é de 12&nbsp;885,21&nbsp;€</strong> e o <strong>custo total do crédito é de 2&nbsp;885,21&nbsp;€</strong>: 2&nbsp;455,01&nbsp;€ de juros, 150,00&nbsp;€ de comissão e 280,20&nbsp;€ de Imposto do Selo. A <strong>TAEG estimada é de 11,38%</strong> — bem acima da TAN de 9%, por causa dos encargos iniciais e do selo. Sem comissões, sem seguro e sem Imposto do Selo, a TAEG seria de 9,38%, que é apenas o efeito da capitalização mensal: (1 + 9%/12)<sup>12</sup> − 1.</p>
+<h2>TAEG máxima: há um limite legal</h2>
+<p>O Banco de Portugal calcula e publica trimestralmente as TAEG máximas por tipo de crédito aos consumidores, no regime de taxas máximas do Decreto-Lei n.º 133/2009. Para o crédito pessoal:</p>
+<ul>
+<li><strong>4.º trimestre de 2026</strong> (contratos celebrados até 31 de dezembro de 2026): <strong>15,0%</strong> para os outros créditos pessoais (lar, obras, consolidado e outras finalidades) e <strong>8,2%</strong> para educação, saúde, transição energética e locação financeira de equipamentos.</li>
+<li><strong>1.º trimestre de 2027</strong>: <strong>15,1%</strong> e <strong>8,1%</strong>, respetivamente.</li>
+</ul>
+<p>Se a TAEG de uma proposta estiver acima do limite da sua categoria, ou muito perto dele, pede explicações e compara com outras propostas antes de assinar. Os limites mudam todos os trimestres: confirma os valores em vigor no Portal do Cliente Bancário.</p>
+<h2>Antes de assinar: pede a FIN</h2>
+<p>As instituições de crédito e os intermediários de crédito têm de te entregar, em regra antes da contratação, a <strong>ficha de informação normalizada (FIN)</strong>, com o montante, o prazo, a prestação, a TAN, a TAEG, o MTIC, as comissões, os seguros exigidos e as condições de reembolso antecipado. A TAEG e o MTIC oficiais são os da FIN e do contrato: esta calculadora é uma estimativa e pode diferir por arredondamentos ao cêntimo, datas exatas de pagamento e encargos que não tenhas incluído.</p>
+<p>Antes de pedires o crédito, vê se a mensalidade cabe no teu orçamento com o <a href="/orcamento-familiar">orçamento familiar</a>. Se o objetivo for a casa, usa o <a href="/credito">simulador de crédito habitação</a>; para estimar o efeito de pagar parte do empréstimo antes do fim do prazo, usa o <a href="/amortizacao-credito">simulador de amortização antecipada</a> e confirma na FIN se há comissão de reembolso antecipado.</p>
+<h2>Fontes oficiais</h2>
+<ul>
+<li><a href="https://clientebancario.bportugal.pt/pt-pt/taxas-de-juro-no-credito-aos-consumidores" target="_blank" rel="noopener">Banco de Portugal, Portal do Cliente Bancário — «Taxas de juro no crédito aos consumidores»</a> (TAN, TAEG, MTIC, Imposto do Selo e taxas máximas do 4.º trimestre de 2026 e do 1.º trimestre de 2027).</li>
+<li><a href="https://www.bportugal.pt/page/esta-pensar-contratar-um-credito-pessoal-ou-um-credito-automovel-fin-vai-ajuda-lo" target="_blank" rel="noopener">Banco de Portugal — «Está a pensar contratar um crédito pessoal ou um crédito automóvel? A FIN vai ajudá-lo!»</a></li>
+<li><a href="https://diariodarepublica.pt/dr/detalhe/decreto-lei/133-2009-494264" target="_blank" rel="noopener">Decreto-Lei n.º 133/2009, de 2 de junho</a> (crédito aos consumidores: definições no artigo 4.º, cálculo da TAEG no artigo 24.º e regime de taxas máximas).</li>
+</ul>
+<h2>O que não está incluído</h2>
+<ul>
+<li>Comissão de manutenção de conta à ordem, remuneração de intermediário de crédito não vinculado e outros encargos que não indiques nos campos de comissões.</li>
+<li>Seguros facultativos: na TAEG oficial só entram os seguros exigidos para obter o crédito. Aqui, se preencheres o seguro mensal, ele entra no cálculo para veres o custo total que vais pagar.</li>
+<li>Comissões de reembolso antecipado, encargos por atraso ou incumprimento e custos notariais, que também não entram na TAEG oficial.</li>
+<li>Variações da TAN em contratos de taxa variável e arredondamentos ao cêntimo de cada prestação: o banco pode apresentar valores ligeiramente diferentes.</li>
+</ul>
+<h2>Perguntas frequentes</h2>
+<h3>Qual é a diferença entre TAN e TAEG?</h3><p>A TAN mede só os juros. A TAEG mede o custo total do crédito em percentagem anual, incluindo juros, comissões, impostos e seguros exigidos para obter o crédito. Para comparar propostas, usa a TAEG e o MTIC.</p>
+<h3>O que é o MTIC?</h3><p>O montante total imputado ao consumidor é tudo o que pagas até ao fim do empréstimo: o montante do crédito mais juros, comissões, impostos, seguros e outros encargos incluídos no cálculo.</p>
+<h3>Porque é que a TAEG é maior do que a TAN?</h3><p>Porque a TAEG junta aos juros os restantes encargos e tem em conta quando são pagos: uma comissão paga logo no início pesa mais do que o mesmo valor repartido pelas prestações. Mesmo sem comissões nem seguros, a TAEG fica acima da TAN por causa do Imposto do Selo e da capitalização mensal dos juros.</p>
+<h3>Existe um limite máximo para a TAEG do crédito pessoal?</h3><p>Sim. O Banco de Portugal publica trimestralmente as TAEG máximas por tipo de crédito aos consumidores. No 4.º trimestre de 2026, o limite é de 15,0% para os outros créditos pessoais e de 8,2% para educação, saúde, transição energética e locação financeira de equipamentos; no 1.º trimestre de 2027 passa a 15,1% e 8,1%, respetivamente.</p>
+<h3>Posso desistir do contrato depois de assinar?</h3><p>Sim, até 14 dias após a assinatura do contrato, ou da receção de um exemplar do mesmo, podes desistir sem teres de justificar a decisão, devolvendo o capital em dívida e os juros vencidos nos termos previstos. Confirma as condições na FIN e no contrato.</p>
+<p>Este resultado é uma estimativa e não substitui a FIN nem a simulação da instituição de crédito.</p>
+</section>
+<h2>Outras ferramentas</h2><div class="grid"><a class="tool" href="/credito"><strong>Simulador de crédito habitação</strong><span>Calcula a prestação mensal e o total de juros.</span></a><a class="tool" href="/amortizacao-credito"><strong>Amortização de crédito</strong><span>Estima o impacto de amortizar parte do empréstimo.</span></a><a class="tool" href="/orcamento-familiar"><strong>Orçamento familiar</strong><span>Organiza despesas e compara com a regra 50/30/20.</span></a><a class="tool" href="/euribor-prestacao"><strong>Simulador Euribor</strong><span>Compara cenários de subida ou descida da taxa.</span></a><a class="tool" href="/juros-compostos"><strong>Simulador de juros compostos</strong><span>Vê quanto uma poupança pode crescer ao longo dos anos.</span></a><a class="tool" href="/salario-liquido"><strong>Salário líquido 2026</strong><span>Do bruto ao líquido com as tabelas oficiais de retenção de IRS.</span></a></div>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="footer-inner"><div><div class="footer-brand">TudoCalculado<span>.pt</span></div><p>Ferramentas gratuitas e informação útil para apoiar decisões do dia a dia. Os simuladores apresentam estimativas e não substituem aconselhamento profissional nem informação oficial.</p></div>
+  <div><a href="/sobre">Sobre</a><a href="/contactos">Contactos</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="https://www.fundoambiental.pt/" target="_blank" rel="noopener">Fundo Ambiental</a></div></div>
+  <div class="footer-bottom">© 2026 TudoCalculado.pt · Conteúdos informativos em português de Portugal.</div>
+ </div>
+</footer>
+<script>
+var D=document.createElement("div");D.value="len";var $=function(i){return document.getElementById(i)||D};
+var eur=function(n){return n.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})};
+var pct=function(n){return n.toLocaleString("pt-PT",{minimumFractionDigits:2,maximumFractionDigits:2})+"%"};
+
+/* Crédito pessoal: prestação (método francês), Imposto do Selo, MTIC e TAEG.
+   TAEG = taxa anual que iguala o montante líquido recebido (montante menos
+   encargos iniciais) ao valor atual das mensalidades (prestação + seguro +
+   selo sobre os juros de cada mês), resolvida por Newton salvaguardado
+   por bisseção sobre a taxa mensal. */
+function calcCreditoPessoal(P,n,tan,abertura,outras,seguro,incluirSelo){
+ if(!(P>0)||!(n>=1)||n!==Math.round(n)||n>120||!(tan>=0)||tan>100||!(abertura>=0)||!(outras>=0)||!(seguro>=0))return null;
+ var i=tan/1200;
+ var prest=i===0?P/n:P*i/(1-Math.pow(1+i,-n));
+ var saldo=P,totJuros=0,totSeloJuros=0,fluxos=[];
+ for(var k=0;k<n;k++){
+  var juros=saldo*i,seloJuros=incluirSelo?0.04*juros:0;
+  totJuros+=juros;totSeloJuros+=seloJuros;
+  fluxos.push(prest+seguro+seloJuros);
+  saldo-=(prest-juros);
+ }
+ var seloMontante=incluirSelo?P*(n<12?0.00141*n:0.0176):0;
+ var seloComissoes=incluirSelo?0.04*(abertura+outras):0;
+ var inicial=abertura+outras+seloMontante+seloComissoes;
+ var liquido=P-inicial;
+ if(!(liquido>0))return null;
+ var somaFluxos=fluxos.reduce(function(a,b){return a+b},0);
+ var mtic=inicial+somaFluxos;
+ function f(r){var s=-liquido;for(var j=0;j<fluxos.length;j++)s+=fluxos[j]/Math.pow(1+r,j+1);return s}
+ function df(r){var s=0;for(var j=0;j<fluxos.length;j++)s-=(j+1)*fluxos[j]/Math.pow(1+r,j+2);return s}
+ var taeg;
+ if(Math.abs(f(0))<1e-9){taeg=0}
+ else{
+  var lo=-0.99,hi=0.01;
+  while(f(hi)>0&&hi<10)hi*=2;
+  var r=Math.min(Math.max(i,lo+1e-9),hi-1e-9);
+  for(var it=0;it<200;it++){
+   var fr=f(r);
+   if(Math.abs(fr)<1e-10)break;
+   if(fr>0)lo=r;else hi=r;
+   var d=df(r),rn=d!==0?r-fr/d:NaN;
+   if(!(rn>lo&&rn<hi))rn=(lo+hi)/2;
+   if(Math.abs(rn-r)<1e-14){r=rn;break}
+   r=rn;
+  }
+  taeg=(Math.pow(1+r,12)-1)*100;
+ }
+ return {prestacao:prest,primeira:fluxos[0],ultima:fluxos[n-1],inicial:inicial,liquido:liquido,
+  mtic:mtic,custo:mtic-P,juros:totJuros,comissoes:abertura+outras,
+  selo:seloMontante+seloComissoes+totSeloJuros,seguros:seguro*n,taeg:taeg};
+}
+function creditoPessoal(){
+ var P=parseFloat($("cpP").value),n=parseFloat($("cpN").value),tan=parseFloat($("cpTAN").value);
+ var abertura=parseFloat($("cpAbert").value)||0,outras=parseFloat($("cpOutras").value)||0;
+ var seguro=parseFloat($("cpSeg").value)||0,selo=$("cpSelo").checked;
+ var r=calcCreditoPessoal(P,n,tan,abertura,outras,seguro,selo);
+ if(!r){$("cpR").innerHTML="<div>Preenche um montante maior do que zero, um prazo de 1 a 120 meses e uma TAN válida. Os encargos iniciais têm de ser menores do que o montante do crédito.</div>";return}
+ $("cpR").innerHTML="<div class='big'><span>Prestação mensal</span><span>"+eur(r.prestacao)+"</span></div>"
+ +"<div class='big'><span>TAEG estimada</span><span>"+pct(r.taeg)+"</span></div>"
+ +"<div><span>Mensalidade total no 1.º mês</span><b>"+eur(r.primeira)+"</b></div>"
+ +"<div><span>MTIC (total a pagar)</span><b>"+eur(r.mtic)+"</b></div>"
+ +"<div><span>Custo total do crédito</span><b>"+eur(r.custo)+"</b></div>"
+ +"<div><span>Total de juros</span><b>"+eur(r.juros)+"</b></div>"
+ +"<div><span>Comissões iniciais</span><b>"+eur(r.comissoes)+"</b></div>"
+ +"<div><span>Imposto do Selo (total)</span><b>"+eur(r.selo)+"</b></div>"
+ +"<div><span>Seguros (total)</span><b>"+eur(r.seguros)+"</b></div>"
+ +"<div><span>Encargos pagos no início</span><b>"+eur(r.inicial)+"</b></div>"
+ +"<div><span>Montante líquido recebido</span><b>"+eur(r.liquido)+"</b></div>";
+}
+["cpP","cpN","cpTAN","cpAbert","cpOutras","cpSeg","cpSelo"].forEach(function(i){$(i).addEventListener("input",creditoPessoal);$(i).addEventListener("change",creditoPessoal)});creditoPessoal();
+(function(){var b=document.getElementById("sh");if(!b)return;var f=document.querySelectorAll(".box input,.box select"),q=new URLSearchParams(location.search);
+f.forEach(function(e){if(!e.id)return;var v=q.get(e.id);if(v===null)return;if(e.type==="checkbox")e.checked=v==="1";else e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));if(e.tagName==="SELECT")e.dispatchEvent(new Event("change",{bubbles:true}))});
+b.addEventListener("click",function(){var p=new URLSearchParams();f.forEach(function(e){if(e.id)p.set(e.id,e.type==="checkbox"?(e.checked?"1":"0"):e.value)});var u=location.origin+location.pathname+"?"+p.toString();
+if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent="Link copiado!";setTimeout(function(){b.textContent="Partilhar simulação"},2000)})}})})();
+</script>
+<div id="pwa-install" style="display:none;position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;background:#07152b;color:#fff;border:1px solid rgba(50,197,244,.5);border-radius:16px;padding:14px 16px;box-shadow:0 12px 35px rgba(0,0,0,.35);font:500 15px/1.4 system-ui,sans-serif;gap:12px;align-items:center;justify-content:space-between">
+<span><strong>TudoCalculado no teu telemóvel</strong><br><small style="color:#bcd7ea">Instala a app grátis, sem Play Store.</small></span>
+<span style="display:flex;gap:8px"><button id="pwa-install-btn" style="background:#32c5f4;color:#061a35;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer">Instalar app</button><button id="pwa-install-close" aria-label="Fechar" style="background:transparent;color:#bcd7ea;border:0;font-size:18px;cursor:pointer">✕</button></span></div>
+<script>
+(function(){var deferred=null,box=document.getElementById('pwa-install');
+function dismissed(){try{return !!localStorage.getItem('pwa-dismissed');}catch(e){return false;}}
+function installed(){return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;}
+function hide(){box.style.display='none';}
+function dismiss(){hide();try{localStorage.setItem('pwa-dismissed','1');}catch(e){}}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(!dismissed()&&!installed()){box.style.display='flex';}});
+document.getElementById('pwa-install-btn').addEventListener('click',function(){if(!deferred){dismiss();return;}deferred.prompt();deferred.userChoice.then(function(){deferred=null;dismiss();});});
+document.getElementById('pwa-install-close').addEventListener('click',dismiss);
+window.addEventListener('appinstalled',dismiss);
+if(dismissed()||installed()){hide();}})();
+</script>
+</body>
+</html>

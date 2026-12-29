@@ -73,18 +73,25 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TudoCalculado">
 <link rel="apple-touch-icon" href="icons/icon.svg">
+<meta property="og:url" content="https://tudocalculado.pt/comparador-eletrico-combustao">
+<meta property="og:site_name" content="TudoCalculado.pt">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Carro elétrico vs combustão: qual compensa? Comparador de custos", "url": "https://tudocalculado.pt/comparador-eletrico-combustao", "description": "Compara o custo total de um carro elétrico e de um a combustão ao fim de alguns anos, com os teus quilómetros e preços.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "pt-PT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "dateModified": "2026-12-28"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Compensa comprar um carro elétrico?", "acceptedAnswer": {"@type": "Answer", "text": "Depende dos quilómetros que fazes, do preço dos dois carros, do custo da eletricidade e de poderes carregar em casa. Esta calculadora ajuda-te a ver o teu caso."}}]}]}</script>
 </head>
 <body>
 <header>
  <div class="wrap topbar">
   <a class="brand" href="/" aria-label="TudoCalculado.pt"><span class="brand-mark">✓</span><span>TudoCalculado<span>.pt</span></span></a>
-  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/radar-de-apoios">Radar de Apoios</a><a href="/#guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
+  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/radar-de-apoios">Radar de Apoios</a><a href="/guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
  </div>
 </header>
 <main class="w">
 <section class="on">
 <h1>Carro elétrico vs combustão</h1>
 <p class="lead">Compara o custo total ao fim de alguns anos e vê quando o elétrico compensa.</p>
+<p style="color:var(--muted);font-size:.92rem">Última atualização: 28 de dezembro de 2026</p>
 <div class="box">
 <div class="row"><div><label for="xk">Quilómetros por ano</label><input id="xk" type="number" inputmode="decimal" step="any" value="15000"></div><div><label for="xa">Anos com o carro</label><input id="xa" type="number" inputmode="decimal" step="any" value="8"></div></div><h3>Elétrico (valores de exemplo)</h3><div class="row"><div><label for="xp">Preço de compra (€)</label><input id="xp" type="number" inputmode="decimal" step="any" value="35000"></div><div><label for="xs">Apoio (€)</label><input id="xs" type="number" inputmode="decimal" step="any" value="0"></div></div><div class="row"><div><label for="xc">Consumo (kWh/100 km)</label><input id="xc" type="number" inputmode="decimal" step="any" value="16"></div><div><label for="xe">Preço da eletricidade (€/kWh)</label><input id="xe" type="number" inputmode="decimal" step="any" value="0.20"></div></div><label for="xm">Manutenção por ano (€)</label><input id="xm" type="number" inputmode="decimal" step="any" value="250"><h3>Combustão (valores de exemplo)</h3><div class="row"><div><label for="yp">Preço de compra (€)</label><input id="yp" type="number" inputmode="decimal" step="any" value="28000"></div><div><label for="yc">Consumo (l/100 km)</label><input id="yc" type="number" inputmode="decimal" step="any" value="6"></div></div><div class="row"><div><label for="yl">Preço do combustível (€/l)</label><input id="yl" type="number" inputmode="decimal" step="any" value="1.65"></div><div><label for="ym">Manutenção por ano (€)</label><input id="ym" type="number" inputmode="decimal" step="any" value="450"></div></div><div class="res" id="xr"></div><div class="chart" id="xg"></div><button type="button" class="btn" id="sh">Partilhar simulação</button>
 </div>

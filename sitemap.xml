@@ -1,37 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://tudocalculado.pt/</loc></url>
-<url><loc>https://tudocalculado.pt/iva</loc></url>
-<url><loc>https://tudocalculado.pt/credito</loc></url>
-<url><loc>https://tudocalculado.pt/conversor</loc></url>
-<url><loc>https://tudocalculado.pt/percentagens</loc></url>
-<url><loc>https://tudocalculado.pt/desconto</loc></url>
-<url><loc>https://tudocalculado.pt/idade</loc></url>
-<url><loc>https://tudocalculado.pt/sobre</loc></url>
-<url><loc>https://tudocalculado.pt/privacidade</loc></url>
-<url><loc>https://tudocalculado.pt/contactos</loc></url>
-<url><loc>https://tudocalculado.pt/fundo-ambiental</loc></url>
-<url><loc>https://tudocalculado.pt/juros-compostos</loc></url>
-<url><loc>https://tudocalculado.pt/amortizacao-credito</loc></url>
-<url><loc>https://tudocalculado.pt/euribor-prestacao</loc></url>
-<url><loc>https://tudocalculado.pt/orcamento-familiar</loc></url>
-<url><loc>https://tudocalculado.pt/guia-apoio-carro-eletrico</loc></url>
-<url><loc>https://tudocalculado.pt/guia-amortizar-credito-habitacao</loc></url>
-<url><loc>https://tudocalculado.pt/comparador-eletrico-combustao</loc></url>
-<url><loc>https://tudocalculado.pt/tenho-direito-apoio</loc></url>
-<url><loc>https://tudocalculado.pt/salario-liquido</loc></url>
-<url><loc>https://tudocalculado.pt/imi</loc></url>
-<url><loc>https://tudocalculado.pt/inflacao</loc></url>
-<url><loc>https://tudocalculado.pt/paineis-solares</loc></url>
-<url><loc>https://tudocalculado.pt/eletricidade</loc></url>
-<url><loc>https://tudocalculado.pt/combustivel</loc></url>
-  <url><loc>https://tudocalculado.pt/termos</loc></url>
-  <url><loc>https://tudocalculado.pt/radar-de-apoios</loc></url>
-  <url><loc>https://tudocalculado.pt/guia-subsidio-de-natal</loc></url>
-  <url><loc>https://tudocalculado.pt/kit-pasteleiras</loc></url>
-  <url><loc>https://tudocalculado.pt/guia-tarifas-eletricidade-2027</loc></url>
-  <url><loc>https://tudocalculado.pt/guia-euribor-prestacao</loc></url>
-  <url><loc>https://tudocalculado.pt/guia-imi</loc></url>
-  <url><loc>https://tudocalculado.pt/guia-saldos-janeiro</loc></url>
-  <url><loc>https://tudocalculado.pt/preco-do-bolo/</loc></url>
+  <url><loc>https://tudocalculado.pt/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/amortizacao-credito</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/apoios</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/casa-e-credito</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/combustivel</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/comparador-eletrico-combustao</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/contactos</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/conversor</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/credito</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/credito-pessoal</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/desconto</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/eletricidade</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/energia-e-mobilidade</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/euribor-prestacao</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/fundo-ambiental</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/guia-amortizar-credito-habitacao</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/guia-apoio-carro-eletrico</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/guia-euribor-prestacao</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/guia-imi</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/guia-imt-jovem</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/guia-mais-valias</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/guia-prazos-irs</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/guia-recibos-verdes</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/guia-salario-liquido</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/guia-saldos-janeiro</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/guia-subsidio-de-natal</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/guia-tarifas-eletricidade-2027</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/guias</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/idade</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/imi</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/impostos-e-financas</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/imt</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/inflacao</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/irs</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/iva</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/juros-compostos</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/kit-pasteleiras</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/mais-valias</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/orcamento-familiar</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/paineis-solares</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/percentagens</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/privacidade</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/radar-de-apoios</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/recibos-verdes</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/salario-liquido</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/sobre</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/subsidio-desemprego</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/tenho-direito-apoio</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/termos</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/trabalho-e-salario</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://tudocalculado.pt/preco-do-bolo/</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>

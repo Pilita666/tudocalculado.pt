@@ -73,18 +73,25 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TudoCalculado">
 <link rel="apple-touch-icon" href="icons/icon.svg">
+<meta property="og:url" content="https://tudocalculado.pt/juros-compostos">
+<meta property="og:site_name" content="TudoCalculado.pt">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Simulador de juros compostos – poupança e depósitos mensais", "url": "https://tudocalculado.pt/juros-compostos", "description": "Simula quanto cresce uma poupança com juros compostos, com capital inicial, depósitos mensais, taxa e prazo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "pt-PT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "dateModified": "2026-12-28"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual é a diferença entre juros simples e compostos?", "acceptedAnswer": {"@type": "Answer", "text": "Nos juros simples só o capital inicial rende. Nos compostos, os juros acumulados também rendem, e por isso o crescimento acelera com o tempo."}}, {"@type": "Question", "name": "A taxa anual que indico é a efetiva?", "acceptedAnswer": {"@type": "Answer", "text": "Aqui a taxa anual é dividida por 12 para obter a taxa mensal. Com 3% ao ano, a taxa efetiva é um pouco superior, cerca de 3,04%, porque os juros se acumulam mês a mês."}}]}]}</script>
 </head>
 <body>
 <header>
  <div class="wrap topbar">
   <a class="brand" href="/" aria-label="TudoCalculado.pt"><span class="brand-mark">✓</span><span>TudoCalculado<span>.pt</span></span></a>
-  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/radar-de-apoios">Radar de Apoios</a><a href="/#guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
+  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/radar-de-apoios">Radar de Apoios</a><a href="/guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
  </div>
 </header>
 <main class="w">
 <section class="on">
 <h1>Simulador de juros compostos</h1>
 <p class="lead">Vê quanto uma poupança pode crescer com juros sobre juros.</p>
+<p style="color:var(--muted);font-size:.92rem">Última atualização: 28 de dezembro de 2026</p>
 <div class="box">
 <label for="jp">Capital inicial (€)</label><input id="jp" type="number" inputmode="decimal" step="any" value="1000"><label for="jm">Depósito mensal (€)</label><input id="jm" type="number" inputmode="decimal" step="any" value="100"><div class="row"><div><label for="jt">Taxa anual (%)</label><input id="jt" type="number" inputmode="decimal" step="any" value="3"></div><div><label for="jy">Prazo (anos)</label><input id="jy" type="number" inputmode="decimal" step="any" value="10"></div></div>
 <div class="res" id="jr"></div><div class="chart" id="jx"></div><button type="button" class="btn" id="sh">Partilhar simulação</button>

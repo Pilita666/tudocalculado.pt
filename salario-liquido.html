@@ -10,11 +10,11 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Estimativa de salário líquido – bruto, Segurança Social e IRS | TudoCalculado.pt</title>
-<meta name="description" content="Estima o salário líquido mensal a partir do bruto, da Segurança Social, da retenção de IRS e do subsídio de alimentação.">
+<title>Calculadora de salário líquido 2026 – tabelas de retenção IRS | TudoCalculado.pt</title>
+<meta name="description" content="Calcula o salário líquido mensal com as tabelas oficiais de retenção na fonte de IRS de 2026 (continente, Açores e Madeira), Segurança Social e subsídio de refeição.">
 <link rel="canonical" href="https://tudocalculado.pt/salario-liquido">
 <meta property="og:title" content="Estimativa de salário líquido – bruto, Segurança Social e IRS | TudoCalculado.pt">
-<meta property="og:description" content="Estima o salário líquido mensal a partir do bruto, da Segurança Social, da retenção de IRS e do subsídio de alimentação.">
+<meta property="og:description" content="Calcula o salário líquido mensal com as tabelas oficiais de retenção na fonte de IRS de 2026 (continente, Açores e Madeira), Segurança Social e subsídio de refeição.">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7989763159459324"
      crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,32 +73,65 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TudoCalculado">
 <link rel="apple-touch-icon" href="icons/icon.svg">
+<meta property="og:url" content="https://tudocalculado.pt/salario-liquido">
+<meta property="og:site_name" content="TudoCalculado.pt">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de salário líquido 2026 – tabelas de retenção IRS", "url": "https://tudocalculado.pt/salario-liquido", "description": "Calcula o salário líquido mensal com as tabelas oficiais de retenção na fonte de IRS de 2026 (continente, Açores e Madeira), Segurança Social e subsídio de refeição.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "pt-PT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "dateModified": "2026-12-28"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Porque é que o resultado pode diferir do meu recibo?", "acceptedAnswer": {"@type": "Answer", "text": "Porque o recibo pode incluir itens que esta calculadora não considera (duodécimos, horas extra, outros descontos) ou uma situação familiar diferente da selecionada. Confere a tabela e o n.º de dependentes comunicados à entidade empregadora."}}, {"@type": "Question", "name": "A retenção é o imposto final?", "acceptedAnswer": {"@type": "Answer", "text": "Não. É um adiantamento mensal por conta do IRS do ano; o acerto faz-se na liquidação anual, com reembolso ou pagamento adicional."}}, {"@type": "Question", "name": "E em 2027?", "acceptedAnswer": {"@type": "Answer", "text": "À data da última revisão (28 de dezembro de 2026) as tabelas de retenção de 2027 ainda não tinham sido publicadas. Atualizamos esta página quando o despacho sair; até lá, os valores de 2026 são a melhor referência."}}]}]}</script>
 </head>
 <body>
 <header>
  <div class="wrap topbar">
   <a class="brand" href="/" aria-label="TudoCalculado.pt"><span class="brand-mark">✓</span><span>TudoCalculado<span>.pt</span></span></a>
-  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/radar-de-apoios">Radar de Apoios</a><a href="/#guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
+  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/radar-de-apoios">Radar de Apoios</a><a href="/guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
  </div>
 </header>
 <main class="w">
 <section class="on">
-<h1>Estimativa de salário líquido</h1>
-<p class="lead">Estima quanto recebes por mês depois dos descontos.</p>
-<div class="box"><div class="row"><div><label for="slB">Salário bruto mensal (€)</label><input id="slB" type="number" inputmode="decimal" step="any" value="1200"></div><div><label for="slS">Segurança Social (%)</label><input id="slS" type="number" inputmode="decimal" step="any" value="11"></div></div><div class="row"><div><label for="slI">Retenção de IRS (%)</label><input id="slI" type="number" inputmode="decimal" step="any" value="10"></div><div><label for="slD">Dias de subsídio de alimentação</label><input id="slD" type="number" inputmode="decimal" step="any" value="22"></div></div><label for="slA">Subsídio de alimentação por dia (€)</label><input id="slA" type="number" inputmode="decimal" step="any" value="6"><div class="res" id="slR"></div><div class="chart" id="slG"></div><button type="button" class="btn" id="sh">Partilhar simulação</button></div>
-<p><strong>Atenção:</strong> é uma estimativa simplificada. A retenção de IRS que aparece no teu recibo depende da tabela oficial e da tua situação, por isso usa a taxa indicada no recibo de vencimento.</p>
+<h1>Calculadora de salário líquido 2026</h1>
+<p class="lead">Do bruto ao líquido com as tabelas oficiais de retenção na fonte de IRS de 2026.</p>
+<p style="color:var(--muted);font-size:.92rem">Última atualização: 28 de dezembro de 2026 · Tabelas de retenção de 2026 (as de 2027 ainda não foram publicadas à data da revisão).</p>
+<div class="box">
+<div class="row"><div><label for="slB">Salário bruto mensal (€)</label><input id="slB" type="number" inputmode="decimal" step="any" min="0" value="1200"></div>
+<div><label for="slReg">Região de residência fiscal</label><select id="slReg"><option value="continente" selected>Continente</option><option value="acores">Açores</option><option value="madeira">Madeira</option></select></div></div>
+<div class="row"><div><label for="slSit">Situação familiar</label><select id="slSit"><option value="nc0" selected>Não casado, sem dependentes</option><option value="nc1">Não casado, com dependentes</option><option value="c2">Casado, dois titulares</option><option value="c1">Casado, único titular</option></select></div>
+<div><label for="slDep">N.º de dependentes</label><input id="slDep" type="number" inputmode="numeric" step="1" min="0" max="20" value="0"></div></div>
+<label style="font-weight:500"><input id="slDef" type="checkbox"> Titular com deficiência fiscalmente relevante (tabelas IV a VII, só continente)</label>
+<div class="row"><div><label for="slA">Subsídio de refeição por dia (€)</label><input id="slA" type="number" inputmode="decimal" step="any" min="0" value="6.15"></div>
+<div><label for="slD">Dias de subsídio por mês</label><input id="slD" type="number" inputmode="numeric" step="1" min="0" max="31" value="22"></div></div>
+<div class="row"><div><label for="slForma">Subsídio pago em</label><select id="slForma"><option value="dinheiro" selected>Dinheiro (isento até 6,15 €/dia)</option><option value="cartao">Cartão/vale de refeição (isento até 10,46 €/dia)</option></select></div>
+<div><label for="slMetodo">Retenção de IRS</label><select id="slMetodo"><option value="tabela" selected>Tabela oficial de 2026</option><option value="manual">Taxa manual do meu recibo (%)</option></select></div></div>
+<div id="slManualBox" style="display:none"><label for="slManual">Taxa de retenção do recibo (%)</label><input id="slManual" type="number" inputmode="decimal" step="any" min="0" max="100" value="10"></div>
+<div class="res" id="slR"></div><div class="chart" id="slG"></div>
+<button type="button" class="btn" id="sh">Partilhar simulação</button></div>
+<p><strong>Como ler o resultado:</strong> a retenção é calculada pela fórmula oficial — remuneração mensal × taxa marginal máxima − parcela a abater − parcela adicional por dependente × n.º de dependentes (nunca abaixo de zero). Com três ou mais dependentes, a taxa marginal baixa 1 ponto percentual no continente.</p>
 <h2>Como funciona</h2>
-<p>O líquido é o salário bruto menos a contribuição para a Segurança Social (11% para a maioria dos trabalhadores por conta de outrem) e menos a retenção de IRS, mais o subsídio de alimentação, que aqui é somado sem descontos.</p>
+<p>O líquido é o salário bruto menos a contribuição para a Segurança Social (11% para a maioria dos trabalhadores por conta de outrem) e menos a retenção de IRS da tabela oficial, mais o subsídio de refeição. O subsídio é isento de IRS e de Segurança Social até <strong>6,15 € por dia em dinheiro</strong> ou <strong>10,46 € por dia em cartão ou vale de refeição</strong> (limites de 2026); o que passar do limite é tratado como salário e entra na base de retenção e de Segurança Social, como esta calculadora faz.</p>
+<p>A tabela aplicável depende da situação familiar: <strong>I</strong> não casado sem dependentes ou casado dois titulares; <strong>II</strong> não casado com dependentes; <strong>III</strong> casado único titular. «Único titular» só se aplica quando o outro cônjuge não tem rendimentos englobáveis ou um dos rendimentos representa pelo menos 95% do total. A união de facto enquadrável no artigo 14.º do Código do IRS é tratada como casamento.</p>
 <h2>Exemplo</h2>
-<p>Com 1&nbsp;200&nbsp;€ brutos, 11% de Segurança Social (132,00 €), 10% de retenção (120,00 €) e 22 dias de subsídio a 6&nbsp;€ (132,00 €), o líquido estimado é de <strong>1 080,00 €</strong>.</p>
+<p>Com <strong>1&nbsp;200&nbsp;€ brutos</strong>, não casado sem dependentes, no continente: a tabela I indica taxa marginal de 21,20% e parcela a abater de 158,18 €, logo a retenção é 1&nbsp;200 × 21,20% − 158,18 = <strong>96,22 €</strong>. A Segurança Social é 132,00 € (11%) e o subsídio de refeição de 6,15 € × 22 dias = 135,30 € é isento. Líquido: 1&nbsp;200 − 132,00 − 96,22 + 135,30 = <strong>1&nbsp;107,08 €</strong>.</p>
+<p>Com o salário mínimo de 2026 no continente (<strong>920&nbsp;€</strong>), não há retenção de IRS nas tabelas I e II: descontam-se 101,20 € de Segurança Social e o líquido sem subsídio de refeição é <strong>818,80 €</strong>.</p>
+<h2>Fontes oficiais</h2>
+<ul>
+<li>Continente: <a href="https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/instrucoes_administrativas/Documents/Circular_1_2026.pdf" target="_blank" rel="noopener">Circular AT n.º 1/2026</a> (Despacho n.º 233-A/2026, de 6 de janeiro).</li>
+<li>Açores: <a href="https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/instrucoes_administrativas/Documents/Circular-3-2026.pdf" target="_blank" rel="noopener">Circular AT n.º 3/2026</a> (Despacho n.º 1179/2026, de 27 de janeiro).</li>
+<li>Madeira: <a href="https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/instrucoes_administrativas/Documents/Circular_2_2026.pdf" target="_blank" rel="noopener">Circular AT n.º 2/2026</a> (Despacho n.º 19/2026, de 20 de janeiro, retificado).</li>
+<li>Subsídio de refeição: limite em dinheiro fixado pela Portaria n.º 51-B/2026/1, de 30 de janeiro (6,15 €/dia); em cartão ou vale, mais 70% nos termos do artigo 2.º do Código do IRS.</li>
+</ul>
 <h2>O que não está incluído</h2>
-<ul><li>A tabela oficial de retenção, que muda com o rendimento, o estado civil e os dependentes.</li><li>Os limites de isenção do subsídio de alimentação.</li><li>Subsídios de férias e de Natal pagos em duodécimos, seguros ou outros descontos.</li></ul>
+<ul><li>IRS Jovem e outros regimes especiais, trabalho suplementar e dependentes com incapacidade.</li>
+<li>Subsídios de férias e de Natal, em duodécimos ou por inteiro — cada remuneração é tratada em separado para retenção, por isso simula cada pagamento à parte.</li>
+<li>Outros descontos do recibo (seguros, penhoras, quotas) e taxas de Segurança Social diferentes de 11%.</li>
+<li>As tabelas de deficiência (IV a VII) dos Açores e da Madeira; nessas regiões usa a opção de taxa manual do recibo.</li></ul>
 <h2>Perguntas frequentes</h2>
-<h3>Onde vejo a minha taxa de retenção?</h3><p>No recibo de vencimento, ou junto da entidade patronal.</p>
-<h3>Porque é que o resultado difere do meu recibo?</h3><p>Porque o recibo usa a tabela oficial e inclui itens que esta estimativa não considera.</p>
+<h3>Porque é que o resultado pode diferir do meu recibo?</h3><p>Porque o recibo pode incluir itens que esta calculadora não considera (duodécimos, horas extra, outros descontos) ou uma situação familiar diferente da selecionada. Confere a tabela e o n.º de dependentes comunicados à entidade empregadora.</p>
+<h3>A retenção é o imposto final?</h3><p>Não. É um adiantamento mensal por conta do IRS do ano; o acerto faz-se na liquidação anual, com reembolso ou pagamento adicional.</p>
+<h3>E em 2027?</h3><p>À data da última revisão (28 de dezembro de 2026) as tabelas de retenção de 2027 ainda não tinham sido publicadas. Atualizamos esta página quando o despacho sair; até lá, os valores de 2026 são a melhor referência.</p>
 <p>Este resultado é indicativo e não é aconselhamento fiscal.</p>
 </section>
-<h2>Outras ferramentas</h2><div class="grid"><a class="tool" href="/iva"><strong>Calculadora de IVA</strong><span>Acrescenta ou retira IVA a 23%, 13% ou 6%.</span></a><a class="tool" href="/credito"><strong>Simulador de crédito habitação</strong><span>Calcula a prestação mensal e o total de juros.</span></a><a class="tool" href="/conversor"><strong>Conversor de unidades</strong><span>Comprimento, peso e temperatura.</span></a><a class="tool" href="/percentagens"><strong>Calculadora de percentagens</strong><span>Percentagem de um valor, proporção e variação.</span></a><a class="tool" href="/desconto"><strong>Calculadora de descontos</strong><span>Vê o preço final e quanto poupas numa promoção.</span></a><a class="tool" href="/idade"><strong>Calculadora de idade</strong><span>Idade exata e dias até ao próximo aniversário.</span></a><a class="tool" href="/fundo-ambiental"><strong>Simulador de apoio a carros elétricos</strong><span>Simula o apoio geral e o novo apoio para famílias com rendimentos baixos.</span></a><a class="tool" href="/juros-compostos"><strong>Simulador de juros compostos</strong><span>Vê quanto uma poupança pode crescer ao longo dos anos.</span></a><a class="tool" href="/amortizacao-credito"><strong>Amortização antecipada do crédito</strong><span>Vê quanto poupas em juros ao amortizar parte do crédito.</span></a><a class="tool" href="/euribor-prestacao"><strong>Prestação com a Euribor a subir</strong><span>Simula quanto muda a prestação do crédito variável.</span></a><a class="tool" href="/orcamento-familiar"><strong>Orçamento familiar</strong><span>Compara as tuas despesas com a regra 50/30/20.</span></a><a class="tool" href="/comparador-eletrico-combustao"><strong>Carro elétrico vs combustão</strong><span>Compara o custo total ao fim de alguns anos.</span></a><a class="tool" href="/tenho-direito-apoio"><strong>Tenho direito ao apoio?</strong><span>Responde a poucas perguntas e vê se podes ter apoio para um carro elétrico.</span></a><a class="tool" href="/imi"><strong>Simulador de IMI</strong><span>Estima o IMI anual com o VPT e a taxa do município.</span></a><a class="tool" href="/inflacao"><strong>Calculadora de inflação</strong><span>Vê como a inflação reduz o poder de compra.</span></a><a class="tool" href="/paineis-solares"><strong>Painéis solares: poupança</strong><span>Estima a poupança anual e o retorno do investimento.</span></a><a class="tool" href="/eletricidade"><strong>Consumo de eletricidade</strong><span>Calcula o custo de usar um aparelho.</span></a><a class="tool" href="/combustivel"><strong>Custo de combustível</strong><span>Calcula o custo de uma viagem.</span></a></div></main>
+<h2>Guia relacionado</h2><div class="grid"><a class="tool" href="/guia-salario-liquido"><strong>Guia do salário líquido e retenção na fonte</strong><span>Como as tabelas de retenção funcionam e porque a retenção não é o imposto final.</span></a></div>
+<h2>Outras ferramentas</h2><div class="grid"><a class="tool" href="/iva"><strong>Calculadora de IVA</strong><span>Acrescenta ou retira IVA a 23%, 13% ou 6%.</span></a><a class="tool" href="/credito"><strong>Simulador de crédito habitação</strong><span>Calcula a prestação mensal e o total de juros.</span></a><a class="tool" href="/conversor"><strong>Conversor de unidades</strong><span>Comprimento, peso e temperatura.</span></a><a class="tool" href="/percentagens"><strong>Calculadora de percentagens</strong><span>Percentagem de um valor, proporção e variação.</span></a><a class="tool" href="/desconto"><strong>Calculadora de descontos</strong><span>Vê o preço final e quanto poupas numa promoção.</span></a><a class="tool" href="/idade"><strong>Calculadora de idade</strong><span>Idade exata e dias até ao próximo aniversário.</span></a><a class="tool" href="/fundo-ambiental"><strong>Simulador de apoio a carros elétricos</strong><span>Simula o apoio geral e o novo apoio para famílias com rendimentos baixos.</span></a><a class="tool" href="/juros-compostos"><strong>Simulador de juros compostos</strong><span>Vê quanto uma poupança pode crescer ao longo dos anos.</span></a><a class="tool" href="/amortizacao-credito"><strong>Amortização antecipada do crédito</strong><span>Vê quanto poupas em juros ao amortizar parte do crédito.</span></a><a class="tool" href="/euribor-prestacao"><strong>Prestação com a Euribor a subir</strong><span>Simula quanto muda a prestação do crédito variável.</span></a><a class="tool" href="/orcamento-familiar"><strong>Orçamento familiar</strong><span>Compara as tuas despesas com a regra 50/30/20.</span></a><a class="tool" href="/comparador-eletrico-combustao"><strong>Carro elétrico vs combustão</strong><span>Compara o custo total ao fim de alguns anos.</span></a><a class="tool" href="/tenho-direito-apoio"><strong>Tenho direito ao apoio?</strong><span>Responde a poucas perguntas e vê se podes ter apoio para um carro elétrico.</span></a><a class="tool" href="/imi"><strong>Simulador de IMI</strong><span>Estima o IMI anual com o VPT e a taxa do município.</span></a><a class="tool" href="/inflacao"><strong>Calculadora de inflação</strong><span>Vê como a inflação reduz o poder de compra.</span></a><a class="tool" href="/paineis-solares"><strong>Painéis solares: poupança</strong><span>Estima a poupança anual e o retorno do investimento.</span></a><a class="tool" href="/eletricidade"><strong>Consumo de eletricidade</strong><span>Calcula o custo de usar um aparelho.</span></a><a class="tool" href="/combustivel"><strong>Custo de combustível</strong><span>Calcula o custo de uma viagem.</span></a><a class="tool" href="/recibos-verdes"><strong>Calculadora de recibos verdes</strong><span>Quanto fica líquido: IRS, Segurança Social e IVA do independente.</span></a><a class="tool" href="/subsidio-desemprego"><strong>Simulador de subsídio de desemprego</strong><span>Valor mensal e duração por idade e carreira contributiva.</span></a><a class="tool" href="/irs"><strong>Simulador de IRS</strong><span>Reembolso ou pagamento estimado.</span></a></div></main>
 <footer>
  <div class="wrap">
   <div class="footer-inner"><div><div class="footer-brand">TudoCalculado<span>.pt</span></div><p>Ferramentas gratuitas e informação útil para apoiar decisões do dia a dia. Os simuladores apresentam estimativas e não substituem aconselhamento profissional nem informação oficial.</p></div>
@@ -154,11 +187,41 @@ var nb=new Date(t.getFullYear(),d.getMonth(),d.getDate());if(nb<t)nb.setFullYear
 var dias=Math.round((nb-t)/864e5),tot=Math.round((t-d)/864e5);
 $("ar").innerHTML="<div class='big'><span>Idade</span><span>"+y+" anos</span></div><div><span>Exatamente</span><b>"+y+" anos, "+m+" meses e "+dd+" dias</b></div><div><span>Dias vividos</span><b>"+tot.toLocaleString("pt-PT")+"</b></div><div><span>Próximo aniversário</span><b>"+(dias===0?"hoje!":"daqui a "+dias+" dias")+"</b></div>"}
 $("ad").addEventListener("input",idade);idade();
-function sl(){var g=function(i){return parseFloat($(i).value)||0},b=g("slB"),s=b*g("slS")/100,r=b*g("slI")/100,a=g("slD")*g("slA");
-if(b<=0){$("slR").textContent="Indica o salário bruto.";return}
-$("slR").innerHTML="<div class='big'><span>Líquido estimado</span><span>"+eur(b-s-r+a)+"</span></div><div><span>Segurança Social</span><b>"+eur(s)+"</b></div><div><span>Retenção de IRS</span><b>"+eur(r)+"</b></div><div><span>Subsídio de alimentação</span><b>"+eur(a)+"</b></div>";
-bars("slG",["Salário bruto"],[[Math.max(b-s-r,0)],[s],[r]],["#4f86c6","#f0b429","#8a97a8"],["Líquido","Segurança Social","IRS"])}
-["slB","slS","slI","slD","slA"].forEach(function(i){$(i).addEventListener("input",sl)});sl();
+var SLTAB={"continente":{"I":[[920,0,0,0],[1042,12.5,[2.6,1273.85],21.43],[1108,15.7,[1.35,1554.83],21.43],[1154,15.7,94.71,21.43],[1212,21.2,158.18,21.43],[1819,24.1,193.33,21.43],[2119,31.1,320.66,21.43],[2499,34.9,401.19,21.43],[3305,38.36,487.66,21.43],[5547,39.69,531.62,21.43],[20221,44.95,823.4,21.43],[null,47.17,1272.31,21.43]],"II":[[920,0,0,0],[1042,12.5,[2.6,1273.85],34.29],[1108,15.7,[1.35,1554.83],34.29],[1154,15.7,94.71,34.29],[1212,21.2,158.18,34.29],[1819,24.1,193.33,34.29],[2119,31.1,320.66,34.29],[2499,34.9,401.19,34.29],[3305,38.36,487.66,34.29],[5547,39.69,531.62,34.29],[20221,44.95,823.4,34.29],[null,47.17,1272.31,34.29]],"III":[[991,0,0,0],[1042,12.5,[2.6,1372.15],42.86],[1108,12.5,[1.35,1677.85],42.86],[1119,12.5,96.17,42.86],[1432,12.72,98.64,42.86],[1962,15.7,141.32,42.86],[2240,19.38,213.53,42.86],[2773,22.77,289.47,42.86],[3389,25.7,370.72,42.86],[5965,28.81,476.12,42.86],[20265,38.43,1049.96,42.86],[null,47.17,2821.13,42.86]],"IV":[[1694,0,0,0],[2063,21.2,359.13,0],[2492,31.1,563.37,0],[4487,34.9,658.07,0],[4753,38.36,813.33,0],[6687,39.69,876.55,0],[20468,44.95,1228.29,0],[null,47.17,1682.68,0]],"V":[[1938,0,0,0],[2063,21.32,413.19,42.86],[2854,31.1,614.96,42.86],[4504,34.9,723.42,42.86],[6826,38.36,879.26,42.86],[7048,39.69,970.05,42.86],[20468,44.95,1340.78,42.86],[null,47.17,1795.17,42.86]],"VI":[[1668,0,0,0],[2068,20.49,341.78,21.43],[2497,24.1,416.44,21.43],[3107,31.1,591.23,21.43],[4504,34.9,709.3,21.43],[6826,38.36,865.14,21.43],[7048,39.69,955.93,21.43],[20468,44.95,1326.66,21.43],[null,47.17,1781.05,21.43]],"VII":[[2325,0,0,0],[3494,22.77,529.41,42.86],[3761,25.7,631.79,42.86],[6687,28.81,748.76,42.86],[20468,42.44,1660.2,42.86],[null,47.17,2628.34,42.86]]},"acores":{"I":[[966,0,0,0],[1042,8.75,[2.6,1337.54],21.43],[1108,10.99,[1.35,1652.49],21.43],[1154,10.99,80.79,21.43],[1212,14.84,125.22,21.43],[1819,16.87,149.83,21.43],[2119,21.77,238.97,21.43],[2499,24.43,295.34,21.43],[3305,26.85,355.82,21.43],[5547,27.79,386.89,21.43],[20221,31.46,590.47,21.43],[null,33.02,905.92,21.43]],"II":[[966,0,0,0],[1042,8.75,[2.6,1337.54],34.29],[1108,10.99,[1.35,1652.49],34.29],[1154,10.99,80.79,34.29],[1212,14.84,125.22,34.29],[1819,16.87,149.83,34.29],[2119,21.77,238.97,34.29],[2499,24.43,295.34,34.29],[3305,26.85,355.82,34.29],[5547,27.79,386.89,34.29],[20221,31.46,590.47,34.29],[null,33.02,905.92,34.29]],"III":[[1226,0,0,0],[1267,7.28,89.26,42.86],[1602,9.64,119.17,42.86],[1962,10.99,140.8,42.86],[2240,13.57,191.42,42.86],[2900,15.94,244.51,42.86],[3389,17.99,303.96,42.86],[5965,20.17,377.85,42.86],[20265,27.1,791.23,42.86],[null,33.02,1990.92,42.86]]},"madeira":{"I":[[980,0,0,0],[1028,8.72,[2.6,1356.92],21.43],[1099,12.04,[1.35,1696.78],21.43],[1201,12.04,97.17,21.43],[1623,17.63,164.31,21.43],[2332,22.3,240.11,21.43],[3203,22.42,242.91,21.43],[3614,27.27,398.26,21.43],[6585,27.78,416.7,21.43],[6954,28.02,432.51,21.43],[21411,29.24,517.35,21.43],[null,32.78,1275.3,21.43]],"II":[[980,0,0,0],[1028,8.72,[2.6,1356.92],34.29],[1099,12.04,[1.35,1696.78],34.29],[1201,12.04,97.17,34.29],[1623,17.63,164.31,34.29],[2332,22.3,240.11,34.29],[3203,22.42,242.91,34.29],[3614,27.27,398.26,34.29],[6585,27.78,416.7,34.29],[6954,28.02,432.51,34.29],[21411,29.24,517.35,34.29],[null,32.78,1275.3,34.29]],"III":[[997,0,0,0],[1099,8.72,[1.35,1819.64],42.86],[1141,8.72,84.84,42.86],[1857,10.33,103.22,42.86],[2485,10.91,114.0,42.86],[3331,12.36,150.04,42.86],[3895,14.04,206.01,42.86],[6673,15.95,280.41,42.86],[6878,22.13,692.81,42.86],[21411,24.93,885.4,42.86],[null,32.78,2566.17,42.86]]}};
+function slRetencao(reg,sit,dep,defic,R){
+ var tab;
+ if(defic){ if(reg!=="continente")return null;
+   tab=sit==="nc1"?"V":sit==="c2"?(dep>0?"VI":"IV"):sit==="c1"?"VII":"IV"; }
+ else tab=sit==="nc1"?"II":sit==="c1"?"III":"I";
+ var rows=SLTAB[reg][tab]; if(!rows)return null;
+ for(var i=0;i<rows.length;i++){var r=rows[i];
+  if(r[0]===null||R<=r[0]){var taxa=r[1];
+   if(dep>=3&&reg==="continente")taxa=Math.max(0,taxa-1);
+   var parc=Array.isArray(r[2])?r[1]/100*r[2][0]*(r[2][1]-R):r[2];
+   return {valor:Math.max(0,R*taxa/100-parc-r[3]*dep),tabela:tab,taxa:taxa};}}
+ return null;}
+function sl(){var g=function(i){return parseFloat($(i).value)||0};
+ var b=g("slB"),dep=Math.max(0,Math.round(g("slDep"))),reg=$("slReg").value,sit=$("slSit").value;
+ var defic=$("slDef").checked,metodo=$("slMetodo").value;
+ $("slManualBox").style.display=metodo==="manual"?"block":"none";
+ if(b<=0){$("slR").textContent="Indica o salário bruto.";$("slG").innerHTML="";return}
+ var limite=$("slForma").value==="cartao"?10.455:6.15;
+ var subDia=g("slA"),dias=g("slD"),sub=subDia*dias;
+ var excedente=Math.max(0,subDia-limite)*dias;
+ var base=b+excedente,ss=base*0.11,ret,nota="";
+ if(metodo==="manual"){ret=base*g("slManual")/100;nota="taxa manual de "+g("slManual")+"%";}
+ else{var rr=slRetencao(reg,sit,dep,defic,base);
+  if(!rr){$("slR").innerHTML="<div>As tabelas de deficiência dos Açores e da Madeira ainda não estão nesta calculadora. Usa a opção «Taxa manual do meu recibo».</div>";$("slG").innerHTML="";return}
+  ret=rr.valor;nota="tabela "+rr.tabela+" de 2026, taxa marginal "+rr.taxa.toLocaleString("pt-PT")+"%";}
+ var liq=b-ss-ret+sub;
+ $("slR").innerHTML="<div class='big'><span>Salário líquido estimado</span><span>"+eur(liq)+"</span></div>"
+ +"<div><span>Segurança Social (11%)</span><b>"+eur(ss)+"</b></div>"
+ +"<div><span>Retenção de IRS ("+nota+")</span><b>"+eur(ret)+"</b></div>"
+ +"<div><span>Subsídio de refeição</span><b>"+eur(sub)+"</b></div>"
+ +(excedente>0?"<div><span>Parte do subsídio acima do limite isento (tributada)</span><b>"+eur(excedente)+"</b></div>":"")
+ +"<div><span>Taxa efetiva de retenção</span><b>"+(base>0?(ret/base*100).toLocaleString("pt-PT",{maximumFractionDigits:1}):"0")+"%</b></div>";
+ bars("slG",["Salário bruto"],[[Math.max(b-ss-ret,0)],[ss],[ret]],["#4f86c6","#f0b429","#8a97a8"],["Líquido sem subsídio","Segurança Social","IRS"])}
+["slB","slReg","slSit","slDep","slDef","slA","slD","slForma","slMetodo","slManual"].forEach(function(i){$(i).addEventListener("input",sl);$(i).addEventListener("change",sl)});sl();
 function bars(id,cats,ser,cols,leg){var el=$(id);if(el===D)return;var W=320,H=170,pl=8,pb=22,n=cats.length,bw=Math.min(30,(W-pl*2)/n*0.7),mx=0,g="",i,t;
 for(i=0;i<n;i++){t=0;ser.forEach(function(s){t+=s[i]});mx=Math.max(mx,t)}
 for(i=0;i<n;i++){var x=pl+(W-pl*2)/n*(i+0.5)-bw/2,y=H-pb;ser.forEach(function(s,k){var h=mx?s[i]/mx*(H-pb-8):0;y-=h;g+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+cols[k]+'"/>'});

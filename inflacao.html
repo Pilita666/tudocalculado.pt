@@ -73,18 +73,25 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TudoCalculado">
 <link rel="apple-touch-icon" href="icons/icon.svg">
+<meta property="og:url" content="https://tudocalculado.pt/inflacao">
+<meta property="og:site_name" content="TudoCalculado.pt">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de inflação e poder de compra", "url": "https://tudocalculado.pt/inflacao", "description": "Vê quanto um valor equivale no futuro com uma inflação média anual e quanto poder de compra perde.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "pt-PT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "dateModified": "2026-12-29"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Que taxa devo usar?", "acceptedAnswer": {"@type": "Answer", "text": "Uma média plausível para o período que queres simular. Experimenta várias para ver o efeito."}}, {"@type": "Question", "name": "Como me protejo da inflação?", "acceptedAnswer": {"@type": "Answer", "text": "Compara o rendimento das tuas poupanças com a inflação. Usa os juros compostos para simular."}}, {"@type": "Question", "name": "O que acontece se houver deflação?", "acceptedAnswer": {"@type": "Answer", "text": "Com inflação negativa, os preços descem em média e o dinheiro guardado ganha poder de compra. Nesta calculadora, basta indicares uma taxa negativa para veres esse efeito ao contrário."}}, {"@type": "Question", "name": "Quanto tem de subir o meu salário para acompanhar a inflação?", "acceptedAnswer": {"@type": "Answer", "text": "Tem de subir a mesma percentagem. Com um salário de 1 200 € e inflação de 5%, precisarias de 1 260 € para manteres o poder de compra; uma subida de 3%, para 1 236 €, deixa-te a perder terreno."}}]}]}</script>
 </head>
 <body>
 <header>
  <div class="wrap topbar">
   <a class="brand" href="/" aria-label="TudoCalculado.pt"><span class="brand-mark">✓</span><span>TudoCalculado<span>.pt</span></span></a>
-  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/radar-de-apoios">Radar de Apoios</a><a href="/#guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
+  <nav aria-label="Navegação principal"><a href="/#ferramentas">Calculadoras</a><a href="/#noticias">Novidades</a><a href="/radar-de-apoios">Radar de Apoios</a><a href="/guias">Guias</a><a class="nav-cta" href="/#ferramentas">Todas as ferramentas</a></nav>
  </div>
 </header>
 <main class="w">
 <section class="on">
 <h1>Calculadora de inflação e poder de compra</h1>
 <p class="lead">Vê como a inflação reduz o que o teu dinheiro compra.</p>
+<p style="color:var(--muted);font-size:.92rem">Última atualização: 29 de dezembro de 2026</p>
 <div class="box"><label for="ifV">Valor inicial (€)</label><input id="ifV" type="number" inputmode="decimal" step="any" value="1000"><div class="row"><div><label for="ifT">Inflação média anual (%)</label><input id="ifT" type="number" inputmode="decimal" step="any" value="3"></div><div><label for="ifY">Número de anos</label><input id="ifY" type="number" inputmode="decimal" step="any" value="10"></div></div><div class="res" id="ifR"></div><div class="chart" id="ifG"></div><button type="button" class="btn" id="sh">Partilhar simulação</button></div>
 <h2>Como funciona</h2>
 <p>A inflação acumula-se ano após ano, como os juros compostos. Com uma inflação média de 3%, o que custa 1&nbsp;000&nbsp;€ hoje custa 1 343,92 € daqui a 10 anos. Ao contrário, 1&nbsp;000&nbsp;€ guardados passam a comprar apenas o equivalente a 744,09 € de hoje.</p>
@@ -92,9 +99,22 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <ul><li><strong>Valor equivalente no futuro:</strong> quanto precisarias para comprar o mesmo que compras hoje.</li><li><strong>Poder de compra:</strong> quanto vale hoje o dinheiro que terás no futuro, se não render nada.</li></ul>
 <h2>Limitações</h2>
 <p>Isto é uma simulação matemática com uma taxa constante, não uma previsão. A inflação real muda de ano para ano e depende do que consomes. Consulta os valores oficiais no site do INE.</p>
+<h2>Exemplo: o cabaz de compras daqui a cinco anos</h2>
+<p>Supõe que o teu cabaz mensal de supermercado custa hoje 850 € e que a inflação média é de 2,5% ao ano. Daqui a cinco anos, o mesmo cabaz custaria cerca de 961,70 € (850 × 1,025<sup>5</sup>). Lido ao contrário, se guardares 850 € sem qualquer rendimento, daqui a cinco anos esse dinheiro comprará apenas o equivalente a cerca de 751,28 € de hoje. É essa erosão silenciosa que esta calculadora torna visível.</p>
+<h2>Inflação e poupanças: a taxa real</h2>
+<p>Um depósito que rende 3% ao ano parece ganhar dinheiro, mas se a inflação for de 4%, o poder de compra recua cerca de 0,96% ao ano: é a chamada taxa real, aproximadamente a taxa nominal menos a inflação. Ao fim de 20 anos a 3% de inflação, 20 000 € parados comprariam o mesmo que cerca de 11 073,52 € hoje; para manteres o poder de compra, precisarias de ter cerca de 36 122,22 €. Os dados oficiais da inflação em Portugal são publicados pelo <a href="https://www.ine.pt">Instituto Nacional de Estatística (INE)</a>, e o <a href="https://www.bportugal.pt">Banco de Portugal</a> divulga as projeções para os anos seguintes.</p>
+<h2>Erros frequentes</h2>
+<ul>
+<li><strong>Somar as taxas anuais:</strong> 4% ao ano durante três anos não dá 12%, dá cerca de 12,49%, porque cada ano incide sobre preços já aumentados.</li>
+<li><strong>Confundir inflação com o teu cabaz:</strong> o índice oficial é uma média; se gastas muito em renda ou combustíveis, a tua inflação pessoal pode ser bem diferente.</li>
+</ul>
 <h2>Perguntas frequentes</h2>
 <h3>Que taxa devo usar?</h3><p>Uma média plausível para o período que queres simular. Experimenta várias para ver o efeito.</p>
 <h3>Como me protejo da inflação?</h3><p>Compara o rendimento das tuas poupanças com a inflação. Usa os <a href="/juros-compostos">juros compostos</a> para simular.</p>
+<h3>O que acontece se houver deflação?</h3>
+<p>Com inflação negativa, os preços descem em média e o dinheiro guardado ganha poder de compra. Nesta calculadora, basta indicares uma taxa negativa para veres esse efeito ao contrário.</p>
+<h3>Quanto tem de subir o meu salário para acompanhar a inflação?</h3>
+<p>Tem de subir a mesma percentagem. Com um salário de 1 200 € e inflação de 5%, precisarias de 1 260 € para manteres o poder de compra; uma subida de 3%, para 1 236 €, deixa-te a perder terreno.</p>
 <p>Este resultado é indicativo.</p>
 </section>
 <h2>Outras ferramentas</h2><div class="grid"><a class="tool" href="/iva"><strong>Calculadora de IVA</strong><span>Acrescenta ou retira IVA a 23%, 13% ou 6%.</span></a><a class="tool" href="/credito"><strong>Simulador de crédito habitação</strong><span>Calcula a prestação mensal e o total de juros.</span></a><a class="tool" href="/conversor"><strong>Conversor de unidades</strong><span>Comprimento, peso e temperatura.</span></a><a class="tool" href="/percentagens"><strong>Calculadora de percentagens</strong><span>Percentagem de um valor, proporção e variação.</span></a><a class="tool" href="/desconto"><strong>Calculadora de descontos</strong><span>Vê o preço final e quanto poupas numa promoção.</span></a><a class="tool" href="/idade"><strong>Calculadora de idade</strong><span>Idade exata e dias até ao próximo aniversário.</span></a><a class="tool" href="/fundo-ambiental"><strong>Simulador de apoio a carros elétricos</strong><span>Simula o apoio geral e o novo apoio para famílias com rendimentos baixos.</span></a><a class="tool" href="/juros-compostos"><strong>Simulador de juros compostos</strong><span>Vê quanto uma poupança pode crescer ao longo dos anos.</span></a><a class="tool" href="/amortizacao-credito"><strong>Amortização antecipada do crédito</strong><span>Vê quanto poupas em juros ao amortizar parte do crédito.</span></a><a class="tool" href="/euribor-prestacao"><strong>Prestação com a Euribor a subir</strong><span>Simula quanto muda a prestação do crédito variável.</span></a><a class="tool" href="/orcamento-familiar"><strong>Orçamento familiar</strong><span>Compara as tuas despesas com a regra 50/30/20.</span></a><a class="tool" href="/comparador-eletrico-combustao"><strong>Carro elétrico vs combustão</strong><span>Compara o custo total ao fim de alguns anos.</span></a><a class="tool" href="/tenho-direito-apoio"><strong>Tenho direito ao apoio?</strong><span>Responde a poucas perguntas e vê se podes ter apoio para um carro elétrico.</span></a><a class="tool" href="/salario-liquido"><strong>Estimativa de salário líquido</strong><span>Estima o líquido a partir do bruto, da retenção e do subsídio de alimentação.</span></a><a class="tool" href="/imi"><strong>Simulador de IMI</strong><span>Estima o IMI anual com o VPT e a taxa do município.</span></a><a class="tool" href="/paineis-solares"><strong>Painéis solares: poupança</strong><span>Estima a poupança anual e o retorno do investimento.</span></a><a class="tool" href="/eletricidade"><strong>Consumo de eletricidade</strong><span>Calcula o custo de usar um aparelho.</span></a><a class="tool" href="/combustivel"><strong>Custo de combustível</strong><span>Calcula o custo de uma viagem.</span></a></div></main>
