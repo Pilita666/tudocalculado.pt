@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de licença parental — versão incorporável | TudoCalculado.pt</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://tudocalculado.pt/licenca-parental">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--navy:#07152b;--blue:#168bd2;--cyan:#32c5f4;--ink:#122033;--muted:#607086;--line:#e2e9f1;--bg:#f4f7fb;--card:#fff;--shadow:0 12px 35px rgba(11,31,63,.08)}
+*{box-sizing:border-box}body{margin:0;background:transparent;color:var(--ink);font:400 16px/1.6 "DM Sans",system-ui,sans-serif;padding:10px}
+a{color:var(--blue)}button,input,select{font:inherit}h1{font:800 20px Manrope,system-ui,sans-serif;color:var(--navy);margin:4px 0 2px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.92rem}
+input,select{width:100%;padding:10px 11px;border:1px solid #cdd8e5;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:auto}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.res{background:linear-gradient(120deg,#07152b,#0b2850);color:#fff;border-radius:12px;padding:13px 15px;margin-top:14px}
+.res div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.res .big{font:800 1.3rem Manrope,sans-serif;color:var(--cyan);padding-bottom:6px}
+.btn{display:none}.credit{font-size:.82rem;color:var(--muted);margin-top:10px;text-align:right}.credit a{font-weight:700;text-decoration:none}
+.chart{margin-top:12px}.chart svg{max-width:460px;color:var(--muted)}.lg{font-size:.82rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}</style>
+</head>
+<body>
+<h1>Calculadora de licença parental</h1>
+<p class="sub">Calculadora gratuita, sem registo. Os valores ficam no teu navegador.</p>
+<div class="box">
+<div class="row"><div><label for="lpSal1">Salário bruto mensal da mãe (€)</label><input id="lpSal1" type="number" inputmode="decimal" step="any" min="0" value="1200"></div>
+<div><label for="lpSal2">Salário bruto mensal do pai (€)</label><input id="lpSal2" type="number" inputmode="decimal" step="any" min="0" value="1500"></div></div>
+<div class="row"><div><label for="lpMod">Modalidade</label><select id="lpMod">
+<option value="120">120 dias sem partilha — 100%</option><option value="150">150 dias sem partilha — 80%</option>
+<option value="150p" selected>150 dias partilhados — 100%</option><option value="180p">180 dias partilhados — 83%</option>
+<option value="180p60">180 dias, pai com 60 dias — 90%</option></select></div>
+<div><label for="lpExcl">Licença exclusiva do pai</label><select id="lpExcl">
+<option value="35" selected>28 + 7 dias</option><option value="28">28 dias</option><option value="0">Não contar</option></select></div></div>
+<input id="lpData" type="hidden" value="">
+<div class="res" id="lpR" aria-live="polite"></div><div id="lpComp" style="margin-top:12px"></div>
+<p style="color:var(--muted);font-size:.88rem">Estimativa com regras de 2026. <a target="_top" href="https://tudocalculado.pt/licenca-parental">Versão completa e explicação</a>.</p></div>
+<p class="credit">por <a href="https://tudocalculado.pt/licenca-parental" target="_top">TudoCalculado.pt</a></p>
+<script>
+var D=document.createElement("div");D.value="len";var $=function(i){return document.getElementById(i)||D};
+var eur=function(n){return n.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})};
+
+var LP_IAS=537.13,LP_MIN=14.32;
+var LP_MOD={"120":{dias:120,pct:1,partilha:0,rot:"120 dias sem partilha"},"150":{dias:150,pct:0.80,partilha:0,rot:"150 dias sem partilha"},"150p":{dias:150,pct:1,partilha:30,rot:"150 dias partilhados (120 + 30)"},"180p":{dias:180,pct:0.83,partilha:30,rot:"180 dias partilhados (150 + 30)"},"180p60":{dias:180,pct:0.90,partilha:60,rot:"180 dias partilhados, pai com 60 dias"}};
+function lpDia(salario,pct){if(salario<=0)return 0;return Math.max(LP_MIN,salario/30*pct)}
+function calcParental(sal1,sal2,mod,diasPaiExcl){
+ var m=LP_MOD[mod];var diasPai=m.partilha,diasMae=m.dias-diasPai;
+ var diaMae=lpDia(sal1,m.pct),diaPai=lpDia(sal2,m.pct),diaExcl=lpDia(sal2,1);
+ var totMae=diaMae*diasMae,totPai=diaPai*diasPai,totExcl=diaExcl*diasPaiExcl;
+ return {dias:m.dias,pct:m.pct,diasMae:diasMae,diasPai:diasPai,diaMae:diaMae,diaPai:diaPai,diaExcl:diaExcl,
+  totMae:totMae,totPai:totPai,totExcl:totExcl,total:totMae+totPai+totExcl,mesMae:diaMae*30,mesPai:diaPai*30};}
+function lpData(d){return d.toLocaleDateString("pt-PT",{day:"numeric",month:"long",year:"numeric"})}
+function lp(){var sal1=parseFloat($("lpSal1").value)||0,sal2=parseFloat($("lpSal2").value)||0;
+ var mod=$("lpMod").value,excl=parseInt($("lpExcl").value,10)||0;
+ if(sal1<=0){$("lpR").textContent="Indica o salário bruto mensal da mãe (ou de quem goza a maior parte da licença).";return}
+ var r=calcParental(sal1,sal2,mod,excl);
+ var h="<div class='big'><span>Total estimado para a família</span><span>"+eur(r.total)+"</span></div>";
+ h+="<div><span>Modalidade</span><b>"+LP_MOD[mod].rot+" a "+Math.round(r.pct*100)+"%</b></div>";
+ h+="<div><span>Mãe / titular principal: "+r.diasMae+" dias</span><b>"+eur(r.totMae)+" ("+eur(r.mesMae)+"/mês aprox.)</b></div>";
+ if(r.diasPai>0)h+="<div><span>Pai na partilha: "+r.diasPai+" dias</span><b>"+(sal2>0?eur(r.totPai)+" ("+eur(r.mesPai)+"/mês aprox.)":"indica o salário do pai")+"</b></div>";
+ if(excl>0)h+="<div><span>Licença exclusiva do pai: "+excl+" dias a 100%</span><b>"+(sal2>0?eur(r.totExcl):"indica o salário do pai")+"</b></div>";
+ var dp=$("lpData").value;
+ if(dp){var ini=new Date(dp+"T00:00:00");if(!isNaN(ini)){var fim=new Date(ini);fim.setDate(fim.getDate()+r.dias-1);
+  h+="<div><span>Licença inicial estimada</span><b>"+lpData(ini)+" a "+lpData(fim)+"</b></div>";}}
+ $("lpR").innerHTML=h;
+ var comp="<h3>Comparar modalidades com estes salários</h3>";
+ Object.keys(LP_MOD).forEach(function(k){var c=calcParental(sal1,sal2,k,excl);
+  comp+="<div style='display:flex;justify-content:space-between;gap:12px;padding:3px 0"+(k===mod?";font-weight:800":"")+"'><span>"+LP_MOD[k].rot+"</span><b>"+eur(c.total)+"</b></div>";});
+ comp+="<p style='color:var(--muted);font-size:.9rem'>Totais da família, incluindo a licença exclusiva do pai selecionada. Nas modalidades partilhadas assume-se que o pai goza o mínimo da partilha (30 ou 60 dias) e a mãe o resto.</p>";
+ $("lpComp").innerHTML=comp;}
+["lpSal1","lpSal2","lpMod","lpExcl","lpData"].forEach(function(i){$(i).addEventListener("input",lp);$(i).addEventListener("change",lp)});lp();
+
+</script>
+</body>
+</html>

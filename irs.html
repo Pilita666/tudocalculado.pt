@@ -102,13 +102,13 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <h3>Titular 1</h3>
 <div class="row"><div><label for="irsBruto1">Rendimento bruto anual (€)</label><input id="irsBruto1" type="number" inputmode="decimal" step="any" min="0" value="28000"></div>
 <div><label for="irsSS1">Contribuições para a Segurança Social no ano (€)</label><input id="irsSS1" type="number" inputmode="decimal" step="any" min="0" value="3080"></div></div>
-<div class="row"><div><label for="irsRet1">Retenções na fonte de IRS no ano (€)</label><input id="irsRet1" type="number" inputmode="decimal" step="any" min="0" value="3500"></div><div></div></div>
+<div class="row"><div><label for="irsRet1">Retenções na fonte de IRS no ano (€)</label><input id="irsRet1" type="number" inputmode="decimal" step="any" min="0" value="3500"></div><div><label for="irsJovem1">IRS Jovem — titular 1 (até 35 anos)</label><select id="irsJovem1"><option value="0" selected>Não se aplica</option><option value="1">1.º ano de benefício (100% isento)</option><option value="2">2.º ano de benefício (75% isento)</option><option value="3">3.º ano de benefício (75% isento)</option><option value="4">4.º ano de benefício (75% isento)</option><option value="5">5.º ano de benefício (50% isento)</option><option value="6">6.º ano de benefício (50% isento)</option><option value="7">7.º ano de benefício (50% isento)</option><option value="8">8.º ano de benefício (25% isento)</option><option value="9">9.º ano de benefício (25% isento)</option><option value="10">10.º ano de benefício (25% isento)</option></select></div></div>
 <p style="color:var(--muted);font-size:.92rem">As contribuições vêm pré-preenchidas a 11% do bruto; edita o valor se descontares outra percentagem ou tiveres outros descontos obrigatórios. O bruto anual inclui subsídios de férias e de Natal.</p>
 <div id="irsTit2" style="display:none">
 <h3>Titular 2</h3>
 <div class="row"><div><label for="irsBruto2">Rendimento bruto anual (€)</label><input id="irsBruto2" type="number" inputmode="decimal" step="any" min="0" value="0"></div>
 <div><label for="irsSS2">Contribuições para a Segurança Social no ano (€)</label><input id="irsSS2" type="number" inputmode="decimal" step="any" min="0" value="0"></div></div>
-<div class="row"><div><label for="irsRet2">Retenções na fonte de IRS no ano (€)</label><input id="irsRet2" type="number" inputmode="decimal" step="any" min="0" value="0"></div><div></div></div>
+<div class="row"><div><label for="irsRet2">Retenções na fonte de IRS no ano (€)</label><input id="irsRet2" type="number" inputmode="decimal" step="any" min="0" value="0"></div><div><label for="irsJovem2">IRS Jovem — titular 2 (até 35 anos)</label><select id="irsJovem2"><option value="0" selected>Não se aplica</option><option value="1">1.º ano de benefício (100% isento)</option><option value="2">2.º ano de benefício (75% isento)</option><option value="3">3.º ano de benefício (75% isento)</option><option value="4">4.º ano de benefício (75% isento)</option><option value="5">5.º ano de benefício (50% isento)</option><option value="6">6.º ano de benefício (50% isento)</option><option value="7">7.º ano de benefício (50% isento)</option><option value="8">8.º ano de benefício (25% isento)</option><option value="9">9.º ano de benefício (25% isento)</option><option value="10">10.º ano de benefício (25% isento)</option></select></div></div>
 </div>
 <h3>Dependentes</h3>
 <div class="row"><div><label for="irsDep3">Até 3 anos (a 31 de dezembro de 2026)</label><input id="irsDep3" type="number" inputmode="numeric" step="1" min="0" value="0"></div>
@@ -132,6 +132,7 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <li><strong>2. Mínimo de existência.</strong> Nos rendimentos baixos abate-se ainda um montante ao rendimento coletável (artigo 70.º, valor de referência de <strong>12&nbsp;880&nbsp;€</strong> em 2026), que vai desaparecendo à medida que o rendimento sobe. Não se aplica se a soma dos rendimentos brutos dos titulares passar 16&nbsp;543,60&nbsp;€ por sujeito passivo.</li>
 <li><strong>3. Rendimento coletável e escalões.</strong> Bruto menos dedução específica e abatimento do mínimo de existência. Na tributação conjunta divide-se por 2 (quociente conjugal, artigo 69.º), aplicam-se os escalões e multiplica-se a coleta por 2. Na separada, cada titular é tributado pelo seu rendimento.</li>
 <li><strong>4. Deduções à coleta.</strong> Dependentes, despesas gerais, saúde, educação, rendas e PPR abatem diretamente ao imposto, cada um com a sua percentagem e limite (ver abaixo), e a soma de saúde, educação, rendas e PPR tem ainda um limite global que depende do rendimento coletável (artigo 78.º, n.º 7).</li>
+<li><strong>IRS Jovem (opcional).</strong> Se tens até 35 anos e estás nos primeiros 10 anos de rendimentos de trabalho, indica o ano de benefício: ficam isentos 100% (1.º ano), 75% (2.º a 4.º), 50% (5.º a 7.º) ou 25% (8.º a 10.º) dos rendimentos, até 55 × IAS (29&nbsp;542,15&nbsp;€ em 2026), artigo 12.º-B. Nesta calculadora o rendimento isento é englobado de forma simplificada para apurar a taxa média aplicada à parte tributável. Lê o <a href="/guia-irs-jovem">guia do IRS Jovem</a>.</li>
 <li><strong>5. Acerto com as retenções.</strong> As retenções na fonte são um adiantamento: se forem maiores do que o imposto final, há reembolso da diferença; se forem menores, pagas a diferença.</li>
 </ul>
 <h2>Escalões de 2026</h2>
@@ -162,7 +163,7 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <li><a href="https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/bf_rep/Pages/ebf-artigo-21-ordm-.aspx" target="_blank" rel="noopener">Estatuto dos Benefícios Fiscais, artigo 21.º (PPR)</a> e <a href="https://info.portaldasfinancas.gov.pt/pt/at/Divulgacao/publicacoes_internas/Newsletter_AT/Documents/Newsletter-39-janeiro-2026.pdf" target="_blank" rel="noopener">Autoridade Tributária, Newsletter de janeiro de 2026</a> (IAS de 537,13&nbsp;€, dedução específica de 4&nbsp;587,09&nbsp;€ e mínimo de existência de 12&nbsp;880&nbsp;€).</li>
 </ul>
 <h2>O que não está incluído</h2>
-<ul><li>IRS Jovem, regimes especiais (IFICI/RNH, propriedade intelectual) e taxas reduzidas dos Açores e da Madeira — assume-se residente fiscal no continente.</li>
+<ul><li>Regimes especiais (IFICI/RNH, propriedade intelectual) e a contagem exata dos anos de IRS Jovem (confirma se estás dentro dos 10 anos e da idade limite) e taxas reduzidas dos Açores e da Madeira — assume-se residente fiscal no continente.</li>
 <li>Outras categorias de rendimento (trabalho independente, pensões, capitais, prediais, mais-valias) e rendimentos de dependentes ou ascendentes.</li>
 <li>Outras deduções e benefícios: ascendentes, lares, exigência de fatura (IVA), pensões de alimentos, juros de crédito à habitação de contratos até 2011, trabalho doméstico, donativos e outros benefícios fiscais; majorações de educação no interior ou de estudante deslocado; famílias monoparentais (45% até 335&nbsp;€ nas despesas gerais) e guarda partilhada com residência alternada.</li>
 <li>Quotizações sindicais e para ordens profissionais na dedução específica, e situações de deficiência.</li>
@@ -197,19 +198,24 @@ function taxaSolidariedade(rc){if(rc<=80000)return 0;return Math.min(rc,250000)>
 function limiteGlobal(rc,nDep){var lim;if(rc<=8342)lim=Infinity;else if(rc>80000)lim=1000;else lim=1000+1500*(80000-rc)/(80000-8342);if(nDep>=3&&isFinite(lim))lim*=1+0.05*nDep;return lim}
 function limiteRendas(rc){var baixo=0;if(rc<=8342)baixo=1050;else if(rc<=30000)baixo=750+300*(30000-rc)/(30000-8342);return Math.max(900,baixo)}
 function dedDependentes(a3,a46,am6){var n=a3+a46+am6;if(n<=0)return 0;var ate6=a3+a46;var n300=Math.min(n-1,ate6);var usadosAte3=Math.max(0,n300-a46);var n126=a3-usadosAte3;return 600*n+300*n300+126*n126}
-function titularIRS(bruto,ss,somaBrutos,nSujeitos){var de=bruto>0?Math.min(bruto,Math.max(IRS_DE,ss)):0;var abat=0;
+function irsJovemIsento(bruto,ano){if(!ano||bruto<=0)return 0;
+ var pct=ano===1?1:ano<=4?0.75:ano<=7?0.50:0.25;
+ return Math.min(bruto*pct,55*IRS_IAS);}
+function titularIRS(bruto,ss,somaBrutos,nSujeitos,anoJovem){var de=bruto>0?Math.min(bruto,Math.max(IRS_DE,ss)):0;var abat=0;
  if(bruto>0&&somaBrutos<=2.2*14*IRS_IAS*nSujeitos){var k=de+250/0.122;var L=IRS_VR+(8342-250/0.122)/3.6;
   if(bruto<=IRS_VR)abat=IRS_VR-k;else if(bruto<=L)abat=IRS_VR-2.6*(bruto-IRS_VR)-k;else abat=L-8342-1.35*(bruto-L)-de;
   abat=Math.max(0,Math.min(abat,bruto-de))}
- return {bruto:bruto,de:de,abatME:abat,rc:Math.max(0,bruto-de-abat)}}
+ var rcTotal=Math.max(0,bruto-de-abat);var isento=irsJovemIsento(bruto,anoJovem||0);
+ var rc=bruto>0?rcTotal*Math.max(0,(bruto-isento)/bruto):0;
+ return {bruto:bruto,de:de,abatME:abat,rc:rc,rcTotal:rcTotal,isentoJovem:isento}}
 function calcIRS(o){var casado=o.situacao!=="solteiro";var nTit=casado?2:1;
  var somaBrutos=o.bruto1+(casado?o.bruto2:0);
- var t1=titularIRS(o.bruto1,o.ss1,somaBrutos,nTit);
- var t2=casado?titularIRS(o.bruto2,o.ss2,somaBrutos,nTit):{bruto:0,de:0,abatME:0,rc:0};
+ var t1=titularIRS(o.bruto1,o.ss1,somaBrutos,nTit,o.jovem1||0);
+ var t2=casado?titularIRS(o.bruto2,o.ss2,somaBrutos,nTit,o.jovem2||0):{bruto:0,de:0,abatME:0,rc:0,rcTotal:0,isentoJovem:0};
  var nDep=o.depAte3+o.dep4a6+o.depMais6;var dedDep=dedDependentes(o.depAte3,o.dep4a6,o.depMais6);
  var ret=o.ret1+(casado?o.ret2:0);var r={situacao:o.situacao,t1:t1,t2:t2,nDep:nDep,retencoes:ret};
  if(o.situacao==="separada"){var tot={rc:0,coleta:0,solid:0,dep:0,gerais:0,capBruta:0,capAplic:0,dedTotal:0,dedAplic:0,imposto:0,capLimite:0};r.partes=[];
-  [t1,t2].forEach(function(t,i){var coleta=coletaEscaloes(t.rc),solid=taxaSolidariedade(t.rc);
+  [t1,t2].forEach(function(t,i){var coleta=t.rcTotal>0?coletaEscaloes(t.rcTotal)/t.rcTotal*t.rc:0,solid=taxaSolidariedade(t.rc);
    var dep=dedDep/2,gerais=Math.min(0.35*o.gerais/2,250);
    var saude=Math.min(0.15*o.saude/2,500),educ=Math.min(0.30*o.educacao/2,400);
    var rendas=Math.min(0.15*o.rendas/2,limiteRendas(t.rc)/2);
@@ -222,7 +228,8 @@ function calcIRS(o){var casado=o.situacao!=="solteiro";var nTit=casado?2:1;
    tot.rc+=parte.rc;tot.coleta+=parte.coleta;tot.solid+=solid;tot.dep+=dep;tot.gerais+=gerais;tot.capBruta+=capBruta;tot.capAplic+=capAplic;tot.dedTotal+=dedTotal;tot.dedAplic+=dedAplic;tot.imposto+=parte.imposto;tot.capLimite+=capLim});
   Object.assign(r,tot);
  }else{var divisor=o.situacao==="conjunta"?2:1;var rc=t1.rc+t2.rc;var rcBase=rc/divisor;
-  var coleta=divisor*coletaEscaloes(rcBase);var solid=divisor*taxaSolidariedade(rcBase);
+  var rcTotalBase=((t1.rcTotal||0)+(t2.rcTotal||0))/divisor;
+  var coleta=rcTotalBase>0?coletaEscaloes(rcTotalBase)/rcTotalBase*rc:0;var solid=divisor*taxaSolidariedade(rcBase);
   var gerais=Math.min(0.35*o.gerais,250*divisor);
   var saude=Math.min(0.15*o.saude,1000),educ=Math.min(0.30*o.educacao,800);
   var rendas=Math.min(0.15*o.rendas,limiteRendas(rcBase));
@@ -242,7 +249,8 @@ function irs(){var sit=$("irsSit").value,casado=sit!=="solteiro";
   depAte3:intIRS("irsDep3"),dep4a6:intIRS("irsDep46"),depMais6:intIRS("irsDepM6"),
   gerais:numIRS("irsGerais"),saude:numIRS("irsSaude"),educacao:numIRS("irsEduc"),rendas:numIRS("irsRendas"),
   ppr1:numIRS("irsPpr1"),pprLim1:parseFloat($("irsPprIdade1").value),
-  ppr2:numIRS("irsPpr2"),pprLim2:parseFloat($("irsPprIdade2").value)};
+  ppr2:numIRS("irsPpr2"),pprLim2:parseFloat($("irsPprIdade2").value),
+  jovem1:parseInt($("irsJovem1").value,10)||0,jovem2:parseInt($("irsJovem2").value,10)||0};
  if(o.bruto1+(casado?o.bruto2:0)<=0){$("irsR").textContent="Indica o rendimento bruto anual.";return}
  var r=calcIRS(o),bruto=o.bruto1+(casado?o.bruto2:0);
  var big=r.saldo>0.005?"Reembolso estimado":r.saldo<-0.005?"Imposto a pagar estimado":"Sem reembolso nem pagamento";
@@ -250,7 +258,8 @@ function irs(){var sit=$("irsSit").value,casado=sit!=="solteiro";
  h+=linhaIRS("Rendimento bruto anual",bruto);
  h+=linhaIRS("Dedução específica (categoria A)",r.t1.de+r.t2.de);
  if(r.t1.abatME+r.t2.abatME>0)h+=linhaIRS("Abatimento por mínimo de existência",r.t1.abatME+r.t2.abatME);
- h+=linhaIRS("Rendimento coletável",r.rc);
+ if(r.t1.isentoJovem+r.t2.isentoJovem>0)h+=linhaIRS("Rendimento isento por IRS Jovem",r.t1.isentoJovem+r.t2.isentoJovem);
+ h+=linhaIRS("Rendimento coletável tributável",r.rc);
  if(sit==="conjunta")h+=linhaIRS("Rendimento coletável após divisor 2",r.rcBase);
  h+=linhaIRS("Coleta pelos escalões",r.coleta-r.solid);
  if(r.solid>0)h+=linhaIRS("Taxa adicional de solidariedade",r.solid);
@@ -262,7 +271,7 @@ function irs(){var sit=$("irsSit").value,casado=sit!=="solteiro";
  if(sit==="separada"){h+=linhaIRS("— imposto final do titular 1",r.partes[0].imposto);h+=linhaIRS("— imposto final do titular 2",r.partes[1].imposto)}
  h+=linhaIRS("Retenções na fonte já pagas",r.retencoes);
  $("irsR").innerHTML=h;}
-["irsSit","irsDep3","irsDep46","irsDepM6","irsGerais","irsSaude","irsEduc","irsRendas","irsPpr1","irsPprIdade1","irsPpr2","irsPprIdade2","irsRet1","irsRet2"].forEach(function(i){$(i).addEventListener("input",irs);$(i).addEventListener("change",irs)});
+["irsSit","irsJovem1","irsJovem2","irsDep3","irsDep46","irsDepM6","irsGerais","irsSaude","irsEduc","irsRendas","irsPpr1","irsPprIdade1","irsPpr2","irsPprIdade2","irsRet1","irsRet2"].forEach(function(i){$(i).addEventListener("input",irs);$(i).addEventListener("change",irs)});
 [["irsBruto1","irsSS1"],["irsBruto2","irsSS2"]].forEach(function(par){
  $(par[0]).addEventListener("input",function(){var ss=$(par[1]);if(!ss.dataset.manual)ss.value=(numIRS(par[0])*0.11).toFixed(2);irs()});
  $(par[1]).addEventListener("input",function(){var ss=$(par[1]);ss.dataset.manual=ss.value===""?"":"1";irs()});});

@@ -26,6 +26,9 @@ var R=[
 {u:'/guia-prazos-irs',t:'Guia de prazos do IRS',w:'Faturas, deduções e entrega: as datas que não podes falhar.',k:[['prazos irs',11],['quando entregar irs',10],['faturas irs',8],['e fatura',7]]},
 {u:'/recibos-verdes',t:'Recibos verdes',w:'Quanto fica líquido: IRS, Segurança Social e IVA.',p:{id:'rvFat',min:100,max:100000},k:[['recibos verdes',12],['recibo verde',12],['trabalhador independente',9],['freelancer',8],['abrir atividade',8],['faturar',6]]},
 {u:'/subsidio-desemprego',t:'Subsídio de desemprego',w:'Valor mensal e duração por idade e carreira contributiva.',k:[['desemprego',11],['subsidio desemprego',12],['fiquei sem trabalho',9],['fundo desemprego',9]]},
+{u:'/licenca-parental',t:'Licença parental',w:'120, 150 ou 180 dias: quanto a Segurança Social paga à família.',p:{id:'lpSal1',min:300,max:20000},k:[['licenca parental',13],['licenca maternidade',12],['licenca paternidade',12],['subsidio parental',12],['maternidade',10],['paternidade',10],['vou ter um bebe',11],['bebe',6],['partilha licenca',10]]},
+{u:'/subsidio-doenca',t:'Subsídio de doença',w:'Quanto recebes de baixa médica, por duração e regime.',p:{id:'sdoSal',min:300,max:20000},k:[['subsidio doenca',13],['baixa medica',13],['baixa',10],['doenca',8],['incapacidade',8],['estou doente',9]]},
+{u:'/guia-irs-jovem',t:'IRS Jovem',w:'Isenção até aos 35 anos: 100% a 25% em 10 anos, com simulação no IRS.',k:[['irs jovem',13],['jovem irs',12],['isencao jovem irs',12],['tenho 25 anos irs',9]]},
 {u:'/simulador-pensao',t:'Pensão e PPR',w:'Estimativa de reforma e poupança com PPR.',p:{id:'pnSal',min:300,max:20000},k:[['pensao',10],['reforma',10],['ppr',10],['aposentadoria',9],['quando me reformar',9]]},
 {u:'/eletricidade',t:'Consumo de eletricidade',w:'Custo de equipamentos e consumos em kWh.',k:[['eletricidade',9],['fatura luz',9],['luz',7],['conta luz',9],['kwh',8],['tarifa',6],['consumo',5]]},
 {u:'/paineis-solares',t:'Painéis solares',w:'Poupança anual e prazo de retorno do investimento.',k:[['paineis solares',12],['solar',8],['fotovoltaico',9]]},
@@ -80,7 +83,7 @@ function suggest(q){
   return {url:url,title:r.t,why:r.w,note:note,score:Math.round(x.score*10)/10};
  });
 }
-var CHIPS=['Quanto fica o meu salário líquido?','Vou comprar casa, quanto custa tudo?','Tenho filhos, pago menos IMI?','Quando recebo de reembolso do IRS?','Recibos verdes: quanto fica líquido?','Que apoios estão abertos?','Quanto vou receber de reforma?'];
+var CHIPS=['Quanto fica o meu salário líquido?','Vou comprar casa, quanto custa tudo?','Tenho filhos, pago menos IMI?','Quando recebo de reembolso do IRS?','Recibos verdes: quanto fica líquido?','Que apoios estão abertos?','Quanto vou receber de reforma?','Licença parental: quanto recebo?'];
 var CSS='.tc-asst{font-family:inherit}.tc-asst-box{background:#fff;border:1px solid #d7e3ef;border-radius:18px;padding:20px;box-shadow:0 14px 40px rgba(7,21,43,.12);color:#122033}'
 +'.tc-asst-box h2{margin:0 0 6px;font-size:22px}.tc-asst-box p{margin:0 0 14px;color:#52657c;font-size:14px}'
 +'.tc-asst-form{display:flex;gap:8px}.tc-asst-form input{flex:1;min-width:0;padding:13px 15px;border:2px solid #bcd7ea;border-radius:12px;font-size:16px;color:#122033;background:#fff}'

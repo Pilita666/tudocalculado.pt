@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de subsídio de doença — versão incorporável | TudoCalculado.pt</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://tudocalculado.pt/subsidio-doenca">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--navy:#07152b;--blue:#168bd2;--cyan:#32c5f4;--ink:#122033;--muted:#607086;--line:#e2e9f1;--bg:#f4f7fb;--card:#fff;--shadow:0 12px 35px rgba(11,31,63,.08)}
+*{box-sizing:border-box}body{margin:0;background:transparent;color:var(--ink);font:400 16px/1.6 "DM Sans",system-ui,sans-serif;padding:10px}
+a{color:var(--blue)}button,input,select{font:inherit}h1{font:800 20px Manrope,system-ui,sans-serif;color:var(--navy);margin:4px 0 2px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.92rem}
+input,select{width:100%;padding:10px 11px;border:1px solid #cdd8e5;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:auto}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.res{background:linear-gradient(120deg,#07152b,#0b2850);color:#fff;border-radius:12px;padding:13px 15px;margin-top:14px}
+.res div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.res .big{font:800 1.3rem Manrope,sans-serif;color:var(--cyan);padding-bottom:6px}
+.btn{display:none}.credit{font-size:.82rem;color:var(--muted);margin-top:10px;text-align:right}.credit a{font-weight:700;text-decoration:none}
+.chart{margin-top:12px}.chart svg{max-width:460px;color:var(--muted)}.lg{font-size:.82rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}</style>
+</head>
+<body>
+<h1>Calculadora de subsídio de doença</h1>
+<p class="sub">Calculadora gratuita, sem registo. Os valores ficam no teu navegador.</p>
+<div class="box">
+<div class="row"><div><label for="sdoSal">Salário bruto mensal (€)</label><input id="sdoSal" type="number" inputmode="decimal" step="any" min="0" value="1200"></div>
+<div><label for="sdoDias">Dias de baixa</label><input id="sdoDias" type="number" inputmode="numeric" step="1" min="1" max="1095" value="30"></div></div>
+<div><label for="sdoRegime">Regime</label><select id="sdoRegime">
+<option value="outrem" selected>Por conta de outrem (espera de 3 dias)</option>
+<option value="independente">Independente (espera de 10 dias)</option></select></div>
+<label style="font-weight:500"><input id="sdoMaj" type="checkbox"> 3+ descendentes a cargo (majoração)</label>
+<label style="font-weight:500"><input id="sdoSemEspera" type="checkbox"> Sem período de espera (internamento/cirurgia/tuberculose)</label>
+<div class="res" id="sdoR" aria-live="polite"></div>
+<p style="color:var(--muted);font-size:.88rem">Estimativa com regras de 2026. <a target="_top" href="https://tudocalculado.pt/subsidio-doenca">Versão completa e explicação</a>.</p></div>
+<p class="credit">por <a href="https://tudocalculado.pt/subsidio-doenca" target="_top">TudoCalculado.pt</a></p>
+<script>
+var D=document.createElement("div");D.value="len";var $=function(i){return document.getElementById(i)||D};
+var eur=function(n){return n.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})};
+
+var SD_IAS=537.13,SD_MIN=5.37;
+var SD_TAB=[[920,0,0,0],[1042,12.5,[2.6,1273.85],21.43],[1108,15.7,[1.35,1554.83],21.43],[1154,15.7,94.71,21.43],[1212,21.2,158.18,21.43],[1819,24.1,193.33,21.43],[2119,31.1,320.66,21.43],[2499,34.9,401.19,21.43],[3305,38.36,487.66,21.43],[5547,39.69,531.62,21.43],[20221,44.95,823.4,21.43],[null,47.17,1272.31,21.43]];
+function sdRet(R){for(var i=0;i<SD_TAB.length;i++){var r=SD_TAB[i];
+ if(r[0]===null||R<=r[0]){var parc=Array.isArray(r[2])?r[1]/100*r[2][0]*(r[2][1]-R):r[2];
+ return Math.max(0,R*r[1]/100-parc);}}return 0;}
+function sdPct(dia,maj){var p=dia<=30?0.55:dia<=90?0.60:dia<=365?0.70:0.75;
+ if(maj&&(p===0.55||p===0.60))p+=0.05;return p;}
+function calcDoenca(salario,dias,regime,majFilhos,semEspera){
+ var espera=semEspera?0:(regime==="independente"?10:3);
+ var maxDias=regime==="independente"?365:1095;
+ var diasCalc=Math.min(dias,maxDias);
+ var maj=majFilhos||salario<=500;
+ var rrDia=salario/30;
+ var tetoDia=(salario-salario*0.11-sdRet(salario))/30;
+ var total=0,pagos=0,detalhe=[];
+ var faixas=[[1,30],[31,90],[91,365],[366,1095]];
+ faixas.forEach(function(f){var de=Math.max(f[0],espera+1),ate=Math.min(f[1],diasCalc);
+  if(ate>=de){var n=ate-de+1,p=sdPct(f[0],maj);
+   var valorDia=Math.min(Math.max(SD_MIN,rrDia*p),Math.max(tetoDia,SD_MIN));
+   total+=n*valorDia;pagos+=n;
+   detalhe.push({de:de,ate:ate,n:n,pct:p,valorDia:valorDia,subtotal:n*valorDia});}});
+ return {espera:espera,maxDias:maxDias,maj:maj,rrDia:rrDia,tetoDia:tetoDia,total:total,pagos:pagos,detalhe:detalhe,
+  pctAtual:sdPct(Math.max(1,diasCalc),maj)};}
+function sdo(){var sal=parseFloat($("sdoSal").value)||0,dias=Math.max(0,Math.round(parseFloat($("sdoDias").value)||0));
+ var regime=$("sdoRegime").value;
+ if(sal<=0||dias<=0){$("sdoR").textContent="Indica o salário bruto mensal e os dias de baixa.";return}
+ var r=calcDoenca(sal,dias,regime,$("sdoMaj").checked,$("sdoSemEspera").checked);
+ var h="<div class='big'><span>Subsídio total estimado</span><span>"+eur(r.total)+"</span></div>";
+ h+="<div><span>Dias de baixa / dias pagos</span><b>"+dias+" / "+r.pagos+"</b></div>";
+ h+="<div><span>Período de espera sem pagamento</span><b>"+r.espera+" dias</b></div>";
+ h+="<div><span>Percentagem na faixa atual</span><b>"+Math.round(r.pctAtual*100)+"%"+(r.maj?" (com majoração de 5 p.p. nas faixas de 55%/60%)":"")+"</b></div>";
+ r.detalhe.forEach(function(d){h+="<div><span>Dias "+d.de+"–"+d.ate+" ("+d.n+" dias a "+Math.round(d.pct*100)+"%, "+eur(d.valorDia)+"/dia)</span><b>"+eur(d.subtotal)+"</b></div>";});
+ if(dias>r.maxDias)h+="<div><span>Nota</span><b>A duração máxima é "+r.maxDias+" dias neste regime; o cálculo parou aí.</b></div>";
+ $("sdoR").innerHTML=h;}
+["sdoSal","sdoDias","sdoRegime","sdoMaj","sdoSemEspera"].forEach(function(i){$(i).addEventListener("input",sdo);$(i).addEventListener("change",sdo)});sdo();
+
+</script>
+</body>
+</html>
