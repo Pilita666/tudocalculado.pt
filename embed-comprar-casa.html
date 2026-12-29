@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador completo de compra de casa — versão incorporável | TudoCalculado.pt</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://tudocalculado.pt/comprar-casa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--navy:#07152b;--blue:#168bd2;--cyan:#32c5f4;--ink:#122033;--muted:#607086;--line:#e2e9f1;--bg:#f4f7fb;--card:#fff;--shadow:0 12px 35px rgba(11,31,63,.08)}
+*{box-sizing:border-box}body{margin:0;background:transparent;color:var(--ink);font:400 16px/1.6 "DM Sans",system-ui,sans-serif;padding:10px}
+a{color:var(--blue)}button,input,select{font:inherit}h1{font:800 20px Manrope,system-ui,sans-serif;color:var(--navy);margin:4px 0 2px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.92rem}
+input,select{width:100%;padding:10px 11px;border:1px solid #cdd8e5;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:auto}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.res{background:linear-gradient(120deg,#07152b,#0b2850);color:#fff;border-radius:12px;padding:13px 15px;margin-top:14px}
+.res div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.res .big{font:800 1.3rem Manrope,sans-serif;color:var(--cyan);padding-bottom:6px}
+.btn{display:none}.credit{font-size:.82rem;color:var(--muted);margin-top:10px;text-align:right}.credit a{font-weight:700;text-decoration:none}
+.chart{margin-top:12px}.chart svg{max-width:460px;color:var(--muted)}.lg{font-size:.82rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}</style>
+</head>
+<body>
+<h1>Simulador completo de compra de casa</h1>
+<p class="sub">Calculadora gratuita, sem registo. Os valores ficam no teu navegador.</p>
+<div class="box">
+<div class="row"><div><label for="ccPreco">Preço da casa (€)</label><input id="ccPreco" type="number" inputmode="decimal" min="0" step="any" value="250000"></div>
+<div><label for="ccVpt">VPT (€, opcional)</label><input id="ccVpt" type="number" inputmode="decimal" min="0" step="any" value="0"></div></div>
+<div class="row"><div><label for="ccEntrada">Entrada inicial (% do preço)</label><input id="ccEntrada" type="number" inputmode="decimal" min="0" max="100" step="any" value="20"></div>
+<div><label for="ccAnos">Prazo do crédito (anos)</label><input id="ccAnos" type="number" inputmode="numeric" min="1" max="40" step="1" value="30"></div></div>
+<div class="row"><div><label for="ccEuribor">Euribor / taxa base (%)</label><input id="ccEuribor" type="number" inputmode="decimal" step="any" value="2.1"></div>
+<div><label for="ccSpread">Spread (%)</label><input id="ccSpread" type="number" inputmode="decimal" step="any" value="0.9"></div></div>
+<div class="row"><div><label for="ccTipo">Destino da casa</label><select id="ccTipo"><option value="propria" selected>Habitação própria e permanente</option><option value="secundaria">Habitação secundária</option></select></div>
+<div><label for="ccReg">Localização</label><select id="ccReg"><option value="continente" selected>Continente</option><option value="regioes">Açores ou Madeira</option></select></div></div>
+<div class="row"><div><label for="ccImi">Taxa de IMI do concelho (%)</label><input id="ccImi" type="number" inputmode="decimal" min="0" step="any" value="0.35"></div>
+<div><label for="ccCustos">Escritura, registo e outros custos (€, estimativa editável)</label><input id="ccCustos" type="number" inputmode="decimal" min="0" step="any" value="750"></div></div>
+<label style="font-weight:500"><input id="ccJovem" type="checkbox"> Isenção jovem: até 35 anos, primeira casa para habitação própria e permanente, restantes requisitos cumpridos</label>
+<div class="res" id="ccR" aria-live="polite"></div>
+</div>
+<p class="credit">por <a href="https://tudocalculado.pt/comprar-casa" target="_top">TudoCalculado.pt</a></p>
+<script>
+var D=document.createElement("div");var $=function(i){return document.getElementById(i)||D};var eur=function(n){return n.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})};
+var IMTTAB={
+continente:{propria:[[106346,0,0],[145470,2,2126.92],[198347,5,6491.02],[330539,7,10457.96],[660982,8,13763.35],[1150853,6,0],[null,7.5,0]],
+secundaria:[[106346,1,0],[145470,2,1063.46],[198347,5,5427.56],[330539,7,9394.50],[633931,8,12699.89],[1150853,6,0],[null,7.5,0]],
+jovem:[[330539,0,0],[660982,8,26443.12],[1150853,6,0],[null,7.5,0]],dedSeloJovem:2644.31},
+regioes:{propria:[[132933,0,0],[181838,2,2658.66],[247934,5,8113.80],[413174,7,13072.48],[826228,8,17204.22],[1438566,6,0],[null,7.5,0]],
+secundaria:[[132933,1,0],[181838,2,1329.33],[247934,5,6784.47],[413174,7,11743.15],[792414,8,15874.89],[1438566,6,0],[null,7.5,0]],
+jovem:[[413174,0,0],[826228,8,33053.92],[1438566,6,0],[null,7.5,0]],dedSeloJovem:3305.39}};
+function calcIMT(reg,tipo,jovem,valor){
+ var t=IMTTAB[reg],rows=(jovem&&tipo==="propria")?t.jovem:t[tipo],imt=0,taxa=0;
+ for(var i=0;i<rows.length;i++){var r=rows[i];
+  if(r[0]===null||valor<=r[0]){taxa=r[1];imt=Math.max(0,valor*r[1]/100-r[2]);break}}
+ var selo=valor*0.008;
+ var limiteParcial=reg==="continente"?660982:826228;
+ if(jovem&&tipo==="propria"&&valor<=limiteParcial)selo=Math.max(0,selo-t.dedSeloJovem);
+ return {imt:imt,selo:selo,total:imt+selo,taxa:taxa};}
+
+function calcCasa(o){
+ var valor=Math.max(o.preco,o.vpt||0);
+ var imp=calcIMT(o.reg,o.tipo,o.jovem,valor);
+ var entrada=o.preco*o.entradaPct/100, emprestimo=Math.max(0,o.preco-entrada);
+ var taxaSeloCred=o.anos>=5?0.006:(o.anos>=1?0.005:0.0004*Math.ceil(o.anos*12));
+ var seloCred=emprestimo*taxaSeloCred;
+ var tan=o.euribor+o.spread, a=tan/1200, n=Math.round(o.anos*12);
+ var prest=emprestimo<=0?0:(a===0?emprestimo/n:emprestimo*a/(1-Math.pow(1+a,-n)));
+ var imiAnual=(o.vpt>0?o.vpt:o.preco)*o.taxaImi/100;
+ var inicial=entrada+imp.imt+imp.selo+seloCred+o.custos;
+ return {valor:valor,imt:imp.imt,seloCompra:imp.selo,entrada:entrada,emprestimo:emprestimo,seloCred:seloCred,tan:tan,prest:prest,imiAnual:imiAnual,imiMes:imiAnual/12,inicial:inicial,mensal:prest+imiAnual/12};
+}
+function cc(){var g=function(i){return parseFloat($(i).value)||0};
+ var o={preco:g("ccPreco"),vpt:g("ccVpt"),entradaPct:g("ccEntrada"),anos:g("ccAnos"),euribor:g("ccEuribor"),spread:g("ccSpread"),tipo:$("ccTipo").value,reg:$("ccReg").value,jovem:$("ccJovem").checked,taxaImi:g("ccImi"),custos:g("ccCustos")};
+ if(o.preco<=0){$("ccR").textContent="Indica o preço da casa.";return}
+ if(o.jovem&&o.tipo!=="propria"){$("ccR").innerHTML="<div>A isenção jovem só se aplica a habitação própria e permanente.</div>";return}
+ var r=calcCasa(o);
+ $("ccR").innerHTML="<div class='big'><span>Precisas de ter no bolso</span><span>"+eur(r.inicial)+"</span></div>"
+ +"<div><span>Entrada inicial</span><b>"+eur(r.entrada)+"</b></div>"
+ +"<div><span>IMT</span><b>"+eur(r.imt)+"</b></div>"
+ +"<div><span>Imposto do Selo da compra (0,8%)</span><b>"+eur(r.seloCompra)+"</b></div>"
+ +"<div><span>Imposto do Selo do crédito</span><b>"+eur(r.seloCred)+"</b></div>"
+ +"<div><span>Escritura, registo e outros (estimativa)</span><b>"+eur(o.custos)+"</b></div>"
+ +"<div><span>Empréstimo</span><b>"+eur(r.emprestimo)+"</b></div>"
+ +"<div><span>Prestação mensal (TAN "+r.tan.toLocaleString("pt-PT",{maximumFractionDigits:2})+"%)</span><b>"+eur(r.prest)+"</b></div>"
+ +"<div><span>IMI (equivalente mensal; "+eur(r.imiAnual)+"/ano)</span><b>"+eur(r.imiMes)+"</b></div>"
+ +"<div><span>Custo mensal total estimado</span><b>"+eur(r.mensal)+"</b></div>";}
+["ccPreco","ccVpt","ccEntrada","ccAnos","ccEuribor","ccSpread","ccTipo","ccReg","ccJovem","ccImi","ccCustos"].forEach(function(i){$(i).addEventListener("input",cc);$(i).addEventListener("change",cc)});cc();
+
+
+
+</script>
+</body>
+</html>

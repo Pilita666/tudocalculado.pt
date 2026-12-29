@@ -83,6 +83,7 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <meta property="og:image:alt" content="TudoCalculado.pt — calculadoras, simuladores e guias úteis">
 <meta name="twitter:image" content="https://tudocalculado.pt/icons/icon-512.png">
 <meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://tudocalculado.pt/sobre#autor", "name": "Gustavo Ferreira", "url": "https://tudocalculado.pt/sobre", "email": "contacto@tudocalculado.pt"}, {"@type": "Organization", "@id": "https://tudocalculado.pt/#organizacao", "name": "TudoCalculado.pt", "url": "https://tudocalculado.pt/", "logo": "https://tudocalculado.pt/icons/icon-512.png", "founder": {"@id": "https://tudocalculado.pt/sobre#autor"}, "email": "contacto@tudocalculado.pt"}, {"@type": "WebSite", "@id": "https://tudocalculado.pt/#website", "name": "TudoCalculado.pt", "url": "https://tudocalculado.pt/", "inLanguage": "pt-PT", "publisher": {"@id": "https://tudocalculado.pt/#organizacao"}, "author": {"@id": "https://tudocalculado.pt/sobre#autor"}}]}</script>
 </head>
 <body>
 <header>
@@ -127,7 +128,7 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <footer>
  <div class="wrap">
   <div class="footer-inner"><div><div class="footer-brand">TudoCalculado<span>.pt</span></div><p>Ferramentas gratuitas e informação útil para apoiar decisões do dia a dia. Os simuladores apresentam estimativas e não substituem aconselhamento profissional nem informação oficial.</p></div>
-  <div><a href="/sobre">Sobre</a><a href="/contactos">Contactos</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="https://www.fundoambiental.pt/" target="_blank" rel="noopener">Fundo Ambiental</a></div></div>
+  <div><a href="/sobre">Sobre</a><a href="/contactos">Contactos</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="/incorporar">Incorporar calculadoras</a><a href="https://www.fundoambiental.pt/" target="_blank" rel="noopener">Fundo Ambiental</a></div></div>
   <div class="footer-bottom">© 2026 TudoCalculado.pt · Conteúdos informativos em português de Portugal.</div>
  </div>
 </footer>
@@ -158,5 +159,6 @@ window.addEventListener('appinstalled',dismiss);
 box.setAttribute('role','region');box.setAttribute('aria-label','Instalar o TudoCalculado como app');
 if(dismissed()||installed())hide()})();
 </script>
+<script src="/assistente.js" defer></script>
 </body>
 </html>

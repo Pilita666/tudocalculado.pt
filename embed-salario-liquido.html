@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salário líquido 2026 — versão incorporável | TudoCalculado.pt</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://tudocalculado.pt/salario-liquido">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--navy:#07152b;--blue:#168bd2;--cyan:#32c5f4;--ink:#122033;--muted:#607086;--line:#e2e9f1;--bg:#f4f7fb;--card:#fff;--shadow:0 12px 35px rgba(11,31,63,.08)}
+*{box-sizing:border-box}body{margin:0;background:transparent;color:var(--ink);font:400 16px/1.6 "DM Sans",system-ui,sans-serif;padding:10px}
+a{color:var(--blue)}button,input,select{font:inherit}h1{font:800 20px Manrope,system-ui,sans-serif;color:var(--navy);margin:4px 0 2px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.92rem}
+input,select{width:100%;padding:10px 11px;border:1px solid #cdd8e5;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:auto}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.res{background:linear-gradient(120deg,#07152b,#0b2850);color:#fff;border-radius:12px;padding:13px 15px;margin-top:14px}
+.res div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.res .big{font:800 1.3rem Manrope,sans-serif;color:var(--cyan);padding-bottom:6px}
+.btn{display:none}.credit{font-size:.82rem;color:var(--muted);margin-top:10px;text-align:right}.credit a{font-weight:700;text-decoration:none}
+.chart{margin-top:12px}.chart svg{max-width:460px;color:var(--muted)}.lg{font-size:.82rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}</style>
+</head>
+<body>
+<h1>Salário líquido 2026</h1>
+<p class="sub">Calculadora gratuita, sem registo. Os valores ficam no teu navegador.</p>
+<div class="box">
+<div class="row"><div><label for="slB">Salário bruto mensal (€)</label><input id="slB" type="number" inputmode="decimal" step="any" min="0" value="1200"></div>
+<div><label for="slReg">Região de residência fiscal</label><select id="slReg"><option value="continente" selected>Continente</option><option value="acores">Açores</option><option value="madeira">Madeira</option></select></div></div>
+<div class="row"><div><label for="slSit">Situação familiar</label><select id="slSit"><option value="nc0" selected>Não casado, sem dependentes</option><option value="nc1">Não casado, com dependentes</option><option value="c2">Casado, dois titulares</option><option value="c1">Casado, único titular</option></select></div>
+<div><label for="slDep">N.º de dependentes</label><input id="slDep" type="number" inputmode="numeric" step="1" min="0" max="20" value="0"></div></div>
+<label style="font-weight:500"><input id="slDef" type="checkbox"> Titular com deficiência fiscalmente relevante (tabelas IV a VII, só continente)</label>
+<div class="row"><div><label for="slA">Subsídio de refeição por dia (€)</label><input id="slA" type="number" inputmode="decimal" step="any" min="0" value="6.15"></div>
+<div><label for="slD">Dias de subsídio por mês</label><input id="slD" type="number" inputmode="numeric" step="1" min="0" max="31" value="22"></div></div>
+<div class="row"><div><label for="slForma">Subsídio pago em</label><select id="slForma"><option value="dinheiro" selected>Dinheiro (isento até 6,15 €/dia)</option><option value="cartao">Cartão/vale de refeição (isento até 10,46 €/dia)</option></select></div>
+<div><label for="slMetodo">Retenção de IRS</label><select id="slMetodo"><option value="tabela" selected>Tabela oficial de 2026</option><option value="manual">Taxa manual do meu recibo (%)</option></select></div></div>
+<div id="slManualBox" style="display:none"><label for="slManual">Taxa de retenção do recibo (%)</label><input id="slManual" type="number" inputmode="decimal" step="any" min="0" max="100" value="10"></div>
+<div class="res" id="slR"></div><div class="chart" id="slG"></div>
+</div>
+<p class="credit">por <a href="https://tudocalculado.pt/salario-liquido" target="_top">TudoCalculado.pt</a></p>
+<script>
+var D=document.createElement("div");D.value="len";var $=function(i){return document.getElementById(i)||D};
+var eur=function(n){return n.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})};
+
+
+function iva(){var v=parseFloat($("iv").value)||0,t=parseFloat($("it").value)/100,c=$("im").value==="c";
+var b=c?v/(1+t):v,tot=c?v:v*(1+t);
+$("ir").innerHTML="<div><span>Valor sem IVA</span><b>"+eur(b)+"</b></div><div><span>IVA</span><b>"+eur(tot-b)+"</b></div><div class='big'><span>Total</span><span>"+eur(tot)+"</span></div>"}
+["iv","it","im"].forEach(function(i){$(i).addEventListener("input",iva)});iva();
+
+function cred(){var P=parseFloat($("cc").value)||0,a=(parseFloat($("ct").value)||0)/1200,n=Math.round((parseFloat($("ca").value)||0)*12);
+if(P<=0||n<=0){$("cr").textContent="Preenche o montante e o prazo.";return}
+var m=a===0?P/n:P*a/(1-Math.pow(1+a,-n)),tot=m*n;
+$("cr").innerHTML="<div class='big'><span>Prestação mensal</span><span>"+eur(m)+"</span></div><div><span>Total a pagar</span><b>"+eur(tot)+"</b></div><div><span>Total de juros</span><b>"+eur(tot-P)+"</b></div>"}
+["cc","ct","ca"].forEach(function(i){$(i).addEventListener("input",cred)});cred();
+
+var U={len:{"Metro":1,"Quilómetro":1000,"Centímetro":.01,"Milímetro":.001,"Milha":1609.344,"Polegada":.0254,"Pé":.3048},
+mass:{"Quilograma":1,"Grama":.001,"Tonelada":1000,"Libra":.45359237,"Onça":.028349523},temp:{"Celsius":0,"Fahrenheit":0,"Kelvin":0}};
+function fill(){var k=U[$("ky").value],o=Object.keys(k).map(function(x){return"<option>"+x+"</option>"}).join("");
+$("kf").innerHTML=o;$("kt").innerHTML=o;$("kt").selectedIndex=1;conv()}
+function conv(){var t=$("ky").value,v=parseFloat($("kv").value),f=$("kf").value,to=$("kt").value,r;
+if(isNaN(v)){$("kr").textContent="Indica um valor.";return}
+if(t==="temp"){var c=f==="Celsius"?v:f==="Fahrenheit"?(v-32)/1.8:v-273.15;r=to==="Celsius"?c:to==="Fahrenheit"?c*1.8+32:c+273.15}
+else r=v*U[t][f]/U[t][to];
+$("kr").innerHTML="<div class='big'><span>Resultado</span><span>"+r.toLocaleString("pt-PT",{maximumFractionDigits:6})+" "+to.toLowerCase()+"</span></div>"}
+$("ky").addEventListener("change",fill);["kv","kf","kt"].forEach(function(i){$(i).addEventListener("input",conv)});fill();
+var num=function(x){return isFinite(x)?x.toLocaleString("pt-PT",{maximumFractionDigits:2}):"–"};
+function perc(){var a=parseFloat($("pa").value),b=parseFloat($("pb").value);
+if(isNaN(a)||isNaN(b)){$("pr").textContent="Preenche os dois valores.";return}
+$("pr").innerHTML="<div><span>"+num(a)+"% de "+num(b)+"</span><b>"+num(a*b/100)+"</b></div><div><span>"+num(a)+" é que % de "+num(b)+"</span><b>"+num(a/b*100)+"%</b></div><div><span>Variação de "+num(a)+" para "+num(b)+"</span><b>"+num((b-a)/a*100)+"%</b></div>"}
+["pa","pb"].forEach(function(i){$(i).addEventListener("input",perc)});perc();
+
+function desc(){var p=parseFloat($("dp").value),d=parseFloat($("dc").value);
+if(isNaN(p)||isNaN(d)){$("dr").textContent="Preenche o preço e o desconto.";return}
+var f=p*(1-d/100);
+$("dr").innerHTML="<div class='big'><span>Preço final</span><span>"+eur(f)+"</span></div><div><span>Poupas</span><b>"+eur(p-f)+"</b></div>"}
+["dp","dc"].forEach(function(i){$(i).addEventListener("input",desc)});desc();
+
+function idade(){var v=$("ad").value,d=new Date(v+"T00:00:00"),n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+if(!v||isNaN(d)){$("ar").textContent="Indica uma data de nascimento.";return}
+if(d>t){$("ar").textContent="A data não pode ser no futuro.";return}
+var y=t.getFullYear()-d.getFullYear(),m=t.getMonth()-d.getMonth(),dd=t.getDate()-d.getDate();
+if(dd<0){m--;dd+=new Date(t.getFullYear(),t.getMonth(),0).getDate()}
+if(m<0){y--;m+=12}
+var nb=new Date(t.getFullYear(),d.getMonth(),d.getDate());if(nb<t)nb.setFullYear(t.getFullYear()+1);
+var dias=Math.round((nb-t)/864e5),tot=Math.round((t-d)/864e5);
+$("ar").innerHTML="<div class='big'><span>Idade</span><span>"+y+" anos</span></div><div><span>Exatamente</span><b>"+y+" anos, "+m+" meses e "+dd+" dias</b></div><div><span>Dias vividos</span><b>"+tot.toLocaleString("pt-PT")+"</b></div><div><span>Próximo aniversário</span><b>"+(dias===0?"hoje!":"daqui a "+dias+" dias")+"</b></div>"}
+$("ad").addEventListener("input",idade);idade();
+var SLTAB={"continente":{"I":[[920,0,0,0],[1042,12.5,[2.6,1273.85],21.43],[1108,15.7,[1.35,1554.83],21.43],[1154,15.7,94.71,21.43],[1212,21.2,158.18,21.43],[1819,24.1,193.33,21.43],[2119,31.1,320.66,21.43],[2499,34.9,401.19,21.43],[3305,38.36,487.66,21.43],[5547,39.69,531.62,21.43],[20221,44.95,823.4,21.43],[null,47.17,1272.31,21.43]],"II":[[920,0,0,0],[1042,12.5,[2.6,1273.85],34.29],[1108,15.7,[1.35,1554.83],34.29],[1154,15.7,94.71,34.29],[1212,21.2,158.18,34.29],[1819,24.1,193.33,34.29],[2119,31.1,320.66,34.29],[2499,34.9,401.19,34.29],[3305,38.36,487.66,34.29],[5547,39.69,531.62,34.29],[20221,44.95,823.4,34.29],[null,47.17,1272.31,34.29]],"III":[[991,0,0,0],[1042,12.5,[2.6,1372.15],42.86],[1108,12.5,[1.35,1677.85],42.86],[1119,12.5,96.17,42.86],[1432,12.72,98.64,42.86],[1962,15.7,141.32,42.86],[2240,19.38,213.53,42.86],[2773,22.77,289.47,42.86],[3389,25.7,370.72,42.86],[5965,28.81,476.12,42.86],[20265,38.43,1049.96,42.86],[null,47.17,2821.13,42.86]],"IV":[[1694,0,0,0],[2063,21.2,359.13,0],[2492,31.1,563.37,0],[4487,34.9,658.07,0],[4753,38.36,813.33,0],[6687,39.69,876.55,0],[20468,44.95,1228.29,0],[null,47.17,1682.68,0]],"V":[[1938,0,0,0],[2063,21.32,413.19,42.86],[2854,31.1,614.96,42.86],[4504,34.9,723.42,42.86],[6826,38.36,879.26,42.86],[7048,39.69,970.05,42.86],[20468,44.95,1340.78,42.86],[null,47.17,1795.17,42.86]],"VI":[[1668,0,0,0],[2068,20.49,341.78,21.43],[2497,24.1,416.44,21.43],[3107,31.1,591.23,21.43],[4504,34.9,709.3,21.43],[6826,38.36,865.14,21.43],[7048,39.69,955.93,21.43],[20468,44.95,1326.66,21.43],[null,47.17,1781.05,21.43]],"VII":[[2325,0,0,0],[3494,22.77,529.41,42.86],[3761,25.7,631.79,42.86],[6687,28.81,748.76,42.86],[20468,42.44,1660.2,42.86],[null,47.17,2628.34,42.86]]},"acores":{"I":[[966,0,0,0],[1042,8.75,[2.6,1337.54],21.43],[1108,10.99,[1.35,1652.49],21.43],[1154,10.99,80.79,21.43],[1212,14.84,125.22,21.43],[1819,16.87,149.83,21.43],[2119,21.77,238.97,21.43],[2499,24.43,295.34,21.43],[3305,26.85,355.82,21.43],[5547,27.79,386.89,21.43],[20221,31.46,590.47,21.43],[null,33.02,905.92,21.43]],"II":[[966,0,0,0],[1042,8.75,[2.6,1337.54],34.29],[1108,10.99,[1.35,1652.49],34.29],[1154,10.99,80.79,34.29],[1212,14.84,125.22,34.29],[1819,16.87,149.83,34.29],[2119,21.77,238.97,34.29],[2499,24.43,295.34,34.29],[3305,26.85,355.82,34.29],[5547,27.79,386.89,34.29],[20221,31.46,590.47,34.29],[null,33.02,905.92,34.29]],"III":[[1226,0,0,0],[1267,7.28,89.26,42.86],[1602,9.64,119.17,42.86],[1962,10.99,140.8,42.86],[2240,13.57,191.42,42.86],[2900,15.94,244.51,42.86],[3389,17.99,303.96,42.86],[5965,20.17,377.85,42.86],[20265,27.1,791.23,42.86],[null,33.02,1990.92,42.86]]},"madeira":{"I":[[980,0,0,0],[1028,8.72,[2.6,1356.92],21.43],[1099,12.04,[1.35,1696.78],21.43],[1201,12.04,97.17,21.43],[1623,17.63,164.31,21.43],[2332,22.3,240.11,21.43],[3203,22.42,242.91,21.43],[3614,27.27,398.26,21.43],[6585,27.78,416.7,21.43],[6954,28.02,432.51,21.43],[21411,29.24,517.35,21.43],[null,32.78,1275.3,21.43]],"II":[[980,0,0,0],[1028,8.72,[2.6,1356.92],34.29],[1099,12.04,[1.35,1696.78],34.29],[1201,12.04,97.17,34.29],[1623,17.63,164.31,34.29],[2332,22.3,240.11,34.29],[3203,22.42,242.91,34.29],[3614,27.27,398.26,34.29],[6585,27.78,416.7,34.29],[6954,28.02,432.51,34.29],[21411,29.24,517.35,34.29],[null,32.78,1275.3,34.29]],"III":[[997,0,0,0],[1099,8.72,[1.35,1819.64],42.86],[1141,8.72,84.84,42.86],[1857,10.33,103.22,42.86],[2485,10.91,114.0,42.86],[3331,12.36,150.04,42.86],[3895,14.04,206.01,42.86],[6673,15.95,280.41,42.86],[6878,22.13,692.81,42.86],[21411,24.93,885.4,42.86],[null,32.78,2566.17,42.86]]}};
+function slRetencao(reg,sit,dep,defic,R){
+ var tab;
+ if(defic){ if(reg!=="continente")return null;
+   tab=sit==="nc1"?"V":sit==="c2"?(dep>0?"VI":"IV"):sit==="c1"?"VII":"IV"; }
+ else tab=sit==="nc1"?"II":sit==="c1"?"III":"I";
+ var rows=SLTAB[reg][tab]; if(!rows)return null;
+ for(var i=0;i<rows.length;i++){var r=rows[i];
+  if(r[0]===null||R<=r[0]){var taxa=r[1];
+   if(dep>=3&&reg==="continente")taxa=Math.max(0,taxa-1);
+   var parc=Array.isArray(r[2])?r[1]/100*r[2][0]*(r[2][1]-R):r[2];
+   return {valor:Math.max(0,R*taxa/100-parc-r[3]*dep),tabela:tab,taxa:taxa};}}
+ return null;}
+function sl(){var g=function(i){return parseFloat($(i).value)||0};
+ var b=g("slB"),dep=Math.max(0,Math.round(g("slDep"))),reg=$("slReg").value,sit=$("slSit").value;
+ var defic=$("slDef").checked,metodo=$("slMetodo").value;
+ $("slManualBox").style.display=metodo==="manual"?"block":"none";
+ if(b<=0){$("slR").textContent="Indica o salário bruto.";$("slG").innerHTML="";return}
+ var limite=$("slForma").value==="cartao"?10.455:6.15;
+ var subDia=g("slA"),dias=g("slD"),sub=subDia*dias;
+ var excedente=Math.max(0,subDia-limite)*dias;
+ var base=b+excedente,ss=base*0.11,ret,nota="";
+ if(metodo==="manual"){ret=base*g("slManual")/100;nota="taxa manual de "+g("slManual")+"%";}
+ else{var rr=slRetencao(reg,sit,dep,defic,base);
+  if(!rr){$("slR").innerHTML="<div>As tabelas de deficiência dos Açores e da Madeira ainda não estão nesta calculadora. Usa a opção «Taxa manual do meu recibo».</div>";$("slG").innerHTML="";return}
+  ret=rr.valor;nota="tabela "+rr.tabela+" de 2026, taxa marginal "+rr.taxa.toLocaleString("pt-PT")+"%";}
+ var liq=b-ss-ret+sub;
+ $("slR").innerHTML="<div class='big'><span>Salário líquido estimado</span><span>"+eur(liq)+"</span></div>"
+ +"<div><span>Segurança Social (11%)</span><b>"+eur(ss)+"</b></div>"
+ +"<div><span>Retenção de IRS ("+nota+")</span><b>"+eur(ret)+"</b></div>"
+ +"<div><span>Subsídio de refeição</span><b>"+eur(sub)+"</b></div>"
+ +(excedente>0?"<div><span>Parte do subsídio acima do limite isento (tributada)</span><b>"+eur(excedente)+"</b></div>":"")
+ +"<div><span>Taxa efetiva de retenção</span><b>"+(base>0?(ret/base*100).toLocaleString("pt-PT",{maximumFractionDigits:1}):"0")+"%</b></div>";
+ bars("slG",["Salário bruto"],[[Math.max(b-ss-ret,0)],[ss],[ret]],["#4f86c6","#f0b429","#8a97a8"],["Líquido sem subsídio","Segurança Social","IRS"])}
+["slB","slReg","slSit","slDep","slDef","slA","slD","slForma","slMetodo","slManual"].forEach(function(i){$(i).addEventListener("input",sl);$(i).addEventListener("change",sl)});sl();
+function bars(id,cats,ser,cols,leg){var el=$(id);if(el===D)return;var W=320,H=170,pl=8,pb=22,n=cats.length,bw=Math.min(30,(W-pl*2)/n*0.7),mx=0,g="",i,t;
+for(i=0;i<n;i++){t=0;ser.forEach(function(s){t+=s[i]});mx=Math.max(mx,t)}
+for(i=0;i<n;i++){var x=pl+(W-pl*2)/n*(i+0.5)-bw/2,y=H-pb;ser.forEach(function(s,k){var h=mx?s[i]/mx*(H-pb-8):0;y-=h;g+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+cols[k]+'"/>'});
+if(n<=12||i%Math.ceil(n/8)===0)g+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="10" fill="currentColor">'+cats[i]+'</text>'}
+el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Gráfico">'+g+'</svg><div class="lg">'+leg.map(function(l,k){return'<span><i style="background:'+cols[k]+'"></i>'+l+'</span>'}).join("")+'</div>'}
+
+</script>
+</body>
+</html>
