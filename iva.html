@@ -76,7 +76,12 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <meta property="og:url" content="https://tudocalculado.pt/iva">
 <meta property="og:site_name" content="TudoCalculado.pt">
 <meta property="og:locale" content="pt_PT">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://tudocalculado.pt/icons/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="TudoCalculado.pt — calculadoras, simuladores e guias úteis">
+<meta name="twitter:image" content="https://tudocalculado.pt/icons/icon-512.png">
 <meta property="og:type" content="website">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de IVA – 23%, 13% e 6%", "url": "https://tudocalculado.pt/iva", "description": "Acrescenta ou retira IVA a qualquer valor, com as taxas de 23%, 13% e 6%. Grátis e sem registo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "pt-PT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "dateModified": "2026-12-29"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual é a diferença entre valor base, IVA e total?", "acceptedAnswer": {"@type": "Answer", "text": "O valor base é o preço sem imposto, o IVA é o imposto calculado sobre esse valor, e o total é o que paga o consumidor final."}}, {"@type": "Question", "name": "Posso deduzir o IVA?", "acceptedAnswer": {"@type": "Answer", "text": "Empresas e profissionais no regime normal de IVA podem deduzir o imposto de algumas despesas. Depende de cada caso, por isso fala com um contabilista."}}, {"@type": "Question", "name": "Porque há diferenças de cêntimos em relação à fatura?", "acceptedAnswer": {"@type": "Answer", "text": "Esta calculadora arredonda o resultado final a duas casas decimais. Numa fatura com várias linhas, cada linha pode ser arredondada separadamente."}}, {"@type": "Question", "name": "Os preços nas lojas já incluem IVA?", "acceptedAnswer": {"@type": "Answer", "text": "Para o consumidor final, os preços anunciados devem incluir o IVA e todos os encargos, pelo que o valor na prateleira é, em regra, o total a pagar. Já em contextos entre empresas é comum apresentarem-se preços sem IVA."}}]}]}</script>
 </head>
@@ -207,5 +212,110 @@ document.getElementById('pwa-install-close').addEventListener('click',dismiss);
 window.addEventListener('appinstalled',dismiss);
 if(dismissed()||installed()){hide();}})();
 </script>
+<!-- tc-destaque:inicio -->
+<style>
+/* TudoCalculado: partilha, favoritos e impressão (vaga destaque) */
+.tc-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 18px}
+.tc-tools .tc-label{font-size:.85rem;font-weight:700;color:var(--muted,#607086);margin-right:2px}
+.tc-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line,#d7e1ec);background:#fff;color:var(--ink,#122033);border-radius:999px;padding:7px 13px;font-size:.85rem;font-weight:700;text-decoration:none;cursor:pointer;line-height:1.2}
+.tc-btn:hover{border-color:#8ed8f4;background:#f2faff}
+.tc-btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #32c5f4;outline-offset:2px}
+.tc-btn[aria-pressed="true"]{background:#fff4d6;border-color:#e8c15a;color:#6b4e00}
+.tc-feedback{font-size:.85rem;color:var(--green,#16845b);font-weight:700}
+.tc-print-only{display:none}
+@media print{
+ header,footer,nav,.tc-tools,#pwa-install,.adsbygoogle,ins.adsbygoogle,iframe,.tc-no-print{display:none!important}
+ body{background:#fff!important;color:#000}
+ main{padding:0!important}
+ .box,.card{box-shadow:none!important;border:1px solid #bbb!important}
+ a{color:#000;text-decoration:none}
+ .tc-print-only{display:block}
+ .tc-print-head{border-bottom:2px solid #0b2142;padding-bottom:8px;margin-bottom:14px}
+ .tc-print-head strong{font-size:1.05rem}
+ .tc-print-head p{margin:4px 0;font-size:.85rem;color:#333}
+ .tc-print-inputs{margin:0 0 16px;padding:12px 14px;border:1px solid #bbb;border-radius:8px}
+ .tc-print-inputs h2{font-size:1rem;margin:0 0 8px}
+ .tc-print-inputs table{border-collapse:collapse;width:100%;font-size:.9rem}
+ .tc-print-inputs td{padding:3px 8px 3px 0;vertical-align:top}
+ .tc-print-inputs td:first-child{color:#333;width:55%}
+ input,select,textarea{border:0!important;background:transparent!important}
+}
+</style>
+<script>window.TC_CFG={fav:true,print:false};</script>
+<script>
+(function(){
+ var cfg=window.TC_CFG||{};
+ function ls(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}}
+ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+ var canon=document.querySelector('link[rel="canonical"]');
+ var url=canon?canon.href:location.href.split('#')[0];
+ var h1=document.querySelector('h1');
+ var title=(h1?h1.textContent.trim():document.title.replace(/\s*\|.*$/,''))||'TudoCalculado.pt';
+ var bar=document.createElement('div');bar.className='tc-tools';bar.setAttribute('aria-label','Ações desta página');
+ var html='';
+ if(cfg.fav){html+='<button type="button" class="tc-btn" id="tc-fav" aria-pressed="false">☆ Guardar nos favoritos</button>';}
+ if(cfg.print){html+='<button type="button" class="tc-btn" id="tc-print">🖨 Guardar / imprimir simulação</button>';}
+ html+='<span class="tc-label">Partilhar:</span>'
+  +'<a class="tc-btn" target="_blank" rel="noopener" aria-label="Partilhar no WhatsApp" href="https://wa.me/?text='+encodeURIComponent(title+' — '+url)+'">WhatsApp</a>'
+  +'<a class="tc-btn" target="_blank" rel="noopener" aria-label="Partilhar no Facebook" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url)+'">Facebook</a>'
+  +'<button type="button" class="tc-btn" id="tc-copy" aria-label="Copiar link desta página">Copiar link</button>'
+  +'<span class="tc-feedback" id="tc-feedback" role="status" aria-live="polite"></span>';
+ bar.innerHTML=html;
+ if(h1&&h1.parentNode){h1.parentNode.insertBefore(bar,h1.nextSibling);}
+ else{document.querySelector('main').prepend(bar);}
+ var fb=document.getElementById('tc-feedback');
+ document.getElementById('tc-copy').addEventListener('click',function(){
+   function done(){fb.textContent='Link copiado ✓';setTimeout(function(){fb.textContent=''},3000);}
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){fallback();});}
+   else fallback();
+   function fallback(){var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){fb.textContent=url;}t.remove();}
+ });
+ if(cfg.fav){
+   var favs=ls('tc-favoritos'),btn=document.getElementById('tc-fav');
+   function isFav(){return favs.some(function(f){return f.url===url});}
+   function paint(){var on=isFav();btn.setAttribute('aria-pressed',on?'true':'false');btn.textContent=on?'★ Nos favoritos':'☆ Guardar nos favoritos';}
+   paint();
+   btn.addEventListener('click',function(){
+     favs=ls('tc-favoritos');
+     if(isFav()){favs=favs.filter(function(f){return f.url!==url});}
+     else{favs.unshift({url:url,title:title});}
+     save('tc-favoritos',favs.slice(0,24));paint();
+   });
+   var rec=ls('tc-recentes').filter(function(r){return r.url!==url});
+   rec.unshift({url:url,title:title,ts:Date.now()});
+   save('tc-recentes',rec.slice(0,8));
+ }
+ if(cfg.print){
+   document.querySelectorAll('h2').forEach(function(h){
+     if(/Outras ferramentas|Guia relacionado/.test(h.textContent)){h.classList.add('tc-no-print');if(h.nextElementSibling)h.nextElementSibling.classList.add('tc-no-print');}
+   });
+   var head=document.createElement('div');head.className='tc-print-only tc-print-head';
+   var box=document.createElement('div');box.className='tc-print-only tc-print-inputs';
+   if(h1&&h1.parentNode){h1.parentNode.insertBefore(box,h1.nextSibling);h1.parentNode.insertBefore(head,h1);}
+   function prep(){
+     var d=new Date().toLocaleDateString('pt-PT',{day:'numeric',month:'long',year:'numeric'});
+     head.innerHTML='<strong>TudoCalculado.pt</strong><p>Simulação guardada a '+d+' · '+url+'</p><p>Resultado indicativo, com base nos dados introduzidos abaixo. Não substitui aconselhamento profissional nem informação oficial.</p>';
+     var rows='';
+     document.querySelectorAll('main input, main select, main textarea').forEach(function(el){
+       if(el.type==='hidden'||el.offsetParent===null&&el.type!=='checkbox')return;
+       var lab='';
+       if(el.id){var l=document.querySelector('label[for="'+el.id+'"]');if(l)lab=l.textContent.trim();}
+       if(!lab){var p=el.closest('label');if(p)lab=p.textContent.trim();}
+       if(!lab)lab=el.getAttribute('aria-label')||el.placeholder||el.name||el.id||'Campo';
+       var val;
+       if(el.tagName==='SELECT'){val=el.options[el.selectedIndex]?el.options[el.selectedIndex].text:el.value;}
+       else if(el.type==='checkbox'){val=el.checked?'Sim':'Não';}
+       else{val=el.value;}
+       if(val===''||val==null)return;
+       rows+='<tr><td>'+lab.replace(/</g,'&lt;')+'</td><td><strong>'+String(val).replace(/</g,'&lt;')+'</strong></td></tr>';
+     });
+     box.innerHTML='<h2>Dados introduzidos</h2>'+(rows?'<table>'+rows+'</table>':'<p>Sem dados introduzidos.</p>');
+   }
+   document.getElementById('tc-print').addEventListener('click',function(){prep();window.print();});
+   window.addEventListener('beforeprint',prep);
+ }
+})();
+</script>
+<!-- tc-destaque:fim -->
 </body>
 </html>
