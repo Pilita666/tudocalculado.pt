@@ -78,8 +78,8 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <meta property="og:locale" content="pt_PT">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://tudocalculado.pt/icons/icon-512.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="TudoCalculado.pt — calculadoras, simuladores e guias úteis">
 <meta name="twitter:image" content="https://tudocalculado.pt/icons/icon-512.png">
 <meta property="og:type" content="website">
@@ -97,7 +97,7 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <h1>Simulador de IMI</h1>
 <p class="lead">Estima o IMI anual a partir do VPT e da taxa do teu município.</p>
 <p style="color:var(--muted);font-size:.92rem">Última atualização: 29 de dezembro de 2026</p>
-<div class="box"><label for="imV">Valor patrimonial tributário, VPT (€)</label><input id="imV" type="number" inputmode="decimal" step="any" value="100000"><label for="imT">Taxa de IMI (%)</label><input id="imT" type="number" inputmode="decimal" step="0.01" value="0.35"><div class="res" id="imR"></div><button type="button" class="btn" id="sh">Partilhar simulação</button></div>
+<div class="box"><label for="imV">Valor patrimonial tributário, VPT (€)</label><input id="imV" type="number" inputmode="decimal" step="any" value="100000"><label for="imT">Taxa de IMI (%)</label><input id="imT" type="number" inputmode="decimal" step="0.01" value="0.35"><label for="imD">Dependentes no agregado (IMI Familiar)</label><select id="imD" aria-label="Número de dependentes para o IMI Familiar"><option value="0">Sem dependentes</option><option value="1">1 dependente (−30 €)</option><option value="2">2 dependentes (−70 €)</option><option value="3">3 ou mais dependentes (−140 €)</option></select><label for="imF"><input id="imF" type="checkbox" checked> O meu município aplica o IMI Familiar</label><p style="color:var(--muted);font-size:.88rem">Confirma na <a href="/imi-por-concelho">tabela por concelho</a> e lê o <a href="/guia-imi-familiar">guia do IMI Familiar</a>.</p><div class="res" id="imR"></div><button type="button" class="btn" id="sh">Partilhar simulação</button></div>
 <h2>Como funciona</h2>
 <p>O IMI anual é o valor patrimonial tributário (VPT) do imóvel multiplicado pela taxa fixada pelo município. Para prédios urbanos, essa taxa costuma estar entre 0,3% e 0,45%.</p>
 <h2>Exemplo</h2>
@@ -105,7 +105,7 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <h2>Onde encontro os valores</h2>
 <ul><li>O <strong>VPT</strong> está na caderneta predial, no Portal das Finanças.</li><li>A <strong>taxa</strong> é definida por cada município: vê a <a href="/imi-por-concelho">taxa de IMI por concelho</a> (267 concelhos, taxas oficiais de 2025).</li></ul>
 <h2>O que não está incluído</h2>
-<p>A simulação não considera isenções temporárias, reduções por filhos ou outros benefícios, que dependem da tua situação e da lei em vigor.</p>
+<p>A simulação inclui a dedução do IMI Familiar se indicares dependentes e o município a aplicar. Não considera isenções temporárias nem outros benefícios, que dependem da tua situação e da lei em vigor.</p>
 <h2>Exemplo comentado</h2>
 <p>Um apartamento com um valor patrimonial tributário (VPT) de 145 000 €, num município com taxa de 0,38%, paga 551,00 € de IMI por ano (145 000 × 0,0038). Repara que o cálculo não usa o preço de compra nem o valor de mercado: uma casa comprada por 260 000 € pode ter um VPT bem inferior e pagar IMI sobre esse valor mais baixo. Com o mesmo VPT de 80 000 €, a diferença entre a taxa mínima e a máxima dos prédios urbanos é visível: a 0,3% pagas 240,00 €; a 0,45%, pagas 360,00 €. É por isso que dois imóveis iguais em municípios diferentes podem ter notas de cobrança bem distintas.</p>
 <h2>Quem fixa o quê</h2>
@@ -114,7 +114,7 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <ul>
 <li>Usar o preço da escritura em vez do VPT da caderneta predial.</li>
 <li>Aplicar a taxa do município onde moras, quando o imóvel fica noutro concelho.</li>
-<li>Esquecer benefícios como o IMI familiar ou isenções temporárias, que esta simulação não inclui e podem reduzir a nota.</li>
+<li>Esquecer o <a href="/guia-imi-familiar">IMI familiar</a> ou isenções temporárias, que podem reduzir a nota.</li>
 </ul>
 <h2>Perguntas frequentes</h2>
 <h3>O IMI é pago uma vez por ano?</h3><p>É um imposto anual, e o pagamento pode ser dividido em prestações consoante o valor. Confirma as datas na nota de cobrança.</p>
@@ -184,8 +184,12 @@ $("ar").innerHTML="<div class='big'><span>Idade</span><span>"+y+" anos</span></d
 $("ad").addEventListener("input",idade);idade();
 function im(){var v=parseFloat($("imV").value)||0,t=parseFloat($("imT").value)||0;
 if(v<=0){$("imR").textContent="Indica o VPT.";return}
-$("imR").innerHTML="<div class='big'><span>IMI anual estimado</span><span>"+eur(v*t/100)+"</span></div><div><span>Equivalente por mês</span><b>"+eur(v*t/1200)+"</b></div>"}
-["imV","imT"].forEach(function(i){$(i).addEventListener("input",im)});im();
+var base=v*t/100,ded=[0,30,70,140][parseInt($("imD").value,10)||0],aplica=$("imF").checked,desc=(ded>0&&aplica)?Math.min(ded,base):0,total=Math.max(0,base-desc);
+var h="<div class='big'><span>IMI anual estimado</span><span>"+eur(total)+"</span></div><div><span>Antes da dedução</span><b>"+eur(base)+"</b></div>";
+if(ded>0)h+="<div><span>Dedução IMI Familiar</span><b>"+(aplica?"−"+eur(desc):"não aplicada neste município")+"</b></div>";
+h+="<div><span>Equivalente por mês</span><b>"+eur(total/12)+"</b></div>";
+$("imR").innerHTML=h}
+["imV","imT","imD","imF"].forEach(function(i){$(i).addEventListener("input",im);$(i).addEventListener("change",im)});im();
 function bars(id,cats,ser,cols,leg){var el=$(id);if(el===D)return;var W=320,H=170,pl=8,pb=22,n=cats.length,bw=Math.min(30,(W-pl*2)/n*0.7),mx=0,g="",i,t;
 for(i=0;i<n;i++){t=0;ser.forEach(function(s){t+=s[i]});mx=Math.max(mx,t)}
 for(i=0;i<n;i++){var x=pl+(W-pl*2)/n*(i+0.5)-bw/2,y=H-pb;ser.forEach(function(s,k){var h=mx?s[i]/mx*(H-pb-8):0;y-=h;g+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+cols[k]+'"/>'});
