@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora do abono de família — versão incorporável | TudoCalculado.pt</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://tudocalculado.pt/abono-de-familia">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--navy:#07152b;--blue:#168bd2;--cyan:#32c5f4;--ink:#122033;--muted:#607086;--line:#e2e9f1;--bg:#f4f7fb;--card:#fff;--shadow:0 12px 35px rgba(11,31,63,.08)}
+*{box-sizing:border-box}body{margin:0;background:transparent;color:var(--ink);font:400 16px/1.6 "DM Sans",system-ui,sans-serif;padding:10px}
+a{color:var(--blue)}button,input,select{font:inherit}h1{font:800 20px Manrope,system-ui,sans-serif;color:var(--navy);margin:4px 0 2px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.92rem}
+input,select{width:100%;padding:10px 11px;border:1px solid #cdd8e5;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:auto}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.res{background:linear-gradient(120deg,#07152b,#0b2850);color:#fff;border-radius:12px;padding:13px 15px;margin-top:14px}
+.res div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.res .big{font:800 1.3rem Manrope,sans-serif;color:var(--cyan);padding-bottom:6px}
+.btn{display:none}.credit{font-size:.82rem;color:var(--muted);margin-top:10px;text-align:right}.credit a{font-weight:700;text-decoration:none}
+.chart{margin-top:12px}.chart svg{max-width:460px;color:var(--muted)}.lg{font-size:.82rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}</style>
+</head>
+<body>
+<h1>Calculadora do abono de família 2026</h1>
+<p class="sub">Calculadora gratuita, sem registo. Os valores ficam no teu navegador.</p>
+<div class="box">
+<div><label for="abRend">Rendimento anual bruto do agregado em 2025 (€)</label><input id="abRend" type="number" inputmode="decimal" step="any" min="0" value="21000"></div>
+<div class="row"><div><label for="abN1">Crianças até 36 meses (até 3 anos)</label><input id="abN1" type="number" inputmode="numeric" step="1" min="0" max="10" value="1"></div>
+<div><label for="abN2">Crianças de mais de 36 e até 72 meses (3 a 6 anos)</label><input id="abN2" type="number" inputmode="numeric" step="1" min="0" max="10" value="0"></div></div>
+<div class="row"><div><label for="abN3">Crianças/jovens com mais de 72 meses (mais de 6 anos)</label><input id="abN3" type="number" inputmode="numeric" step="1" min="0" max="10" value="1"></div>
+<div><label for="abMono">Agregado monoparental (um só adulto responsável)?</label><select id="abMono">
+<option value="0" selected>Não</option>
+<option value="1">Sim — majoração de 50%</option></select></div></div>
+<div class="res" id="abR" aria-live="polite"></div>
+<p style="color:var(--muted);font-size:.88rem">Estimativa para pedidos em 2026 (rendimentos de 2025), com majoração monoparental. Não inclui majoração por 2 ou mais crianças até aos 36 meses nem bonificação por deficiência. <a target="_top" href="https://tudocalculado.pt/abono-de-familia">Versão completa e explicação</a>.</p></div>
+<p class="credit">por <a href="https://tudocalculado.pt/abono-de-familia" target="_top">TudoCalculado.pt</a></p>
+<script>
+var D=document.createElement("div");D.value="len";var $=function(i){return document.getElementById(i)||D};
+var eur=function(n){return n.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})};
+
+var AB_IAS2025=522.50,AB_IAS2026=537.13;
+var AB_LIMITES=[3657.50,7315.00,12435.50,18287.50];
+var AB_VALORES=[[190.98,161.65,132.07,88.43],[75.13,75.13,59.33,44.77],[75.13,75.13,54.35,0]];
+var AB_FAIXAS=["até 36 meses","mais de 36 e até 72 meses","mais de 72 meses"];
+function abRound(n){return Math.round((n+1e-9)*100)/100}
+function calcAbono(rendimentoAnual,faixas,monoparental){
+ var n=faixas.reduce(function(a,b){return a+b},0);
+ var ref=n>0?rendimentoAnual/(n+1):0;
+ var escalao=5;
+ for(var i=0;i<AB_LIMITES.length;i++){if(ref<=AB_LIMITES[i]){escalao=i+1;break}}
+ var porCrianca=AB_FAIXAS.map(function(_,f){
+   if(escalao>4)return 0;
+   var base=AB_VALORES[f][escalao-1];
+   var majorada=monoparental&&base>0&&(escalao<=3||f<2);
+   return abRound(majorada?base*1.5:base);});
+ var total=abRound(porCrianca.reduce(function(s,v,f){return s+v*faixas[f]},0));
+ return {nCriancas:n,rendimentoReferencia:abRound(ref),escalao:escalao,
+  valorPorCrianca:porCrianca,totalMensal:total,totalAnual:abRound(total*12)};}
+function ab(){var rend=parseFloat($("abRend").value)||0;
+ var faixas=[parseInt($("abN1").value,10)||0,parseInt($("abN2").value,10)||0,parseInt($("abN3").value,10)||0];
+ faixas=faixas.map(function(v){return Math.max(0,Math.min(10,v))});
+ var mono=$("abMono").value==="1";
+ if(rend<=0||faixas[0]+faixas[1]+faixas[2]<=0){$("abR").textContent="Indica o rendimento anual bruto do agregado e pelo menos uma criança.";return}
+ var r=calcAbono(rend,faixas,mono);
+ var h="<div class='big'><span>Abono estimado por mês</span><span>"+eur(r.totalMensal)+"</span></div>";
+ h+="<div><span>Rendimento de referência ("+eur(rend)+" ÷ "+(r.nCriancas+1)+")</span><b>"+eur(r.rendimentoReferencia)+"</b></div>";
+ h+="<div><span>Escalão (pedido em 2026, rendimentos de 2025)</span><b>"+r.escalao+".º escalão"+(r.escalao===5?" — sem direito a abono":"")+"</b></div>";
+ faixas.forEach(function(q,f){if(q>0)h+="<div><span>"+q+(q===1?" criança ":" crianças ")+AB_FAIXAS[f]+"</span><b>"+eur(r.valorPorCrianca[f])+" por criança"+(q>1?" · "+eur(r.valorPorCrianca[f]*q):"")+"</b></div>";});
+ if(mono&&r.totalMensal>0)h+="<div><span>Majoração monoparental de 50%</span><b>já incluída</b></div>";
+ if(r.escalao===4&&faixas[2]>0)h+="<div><span>No 4.º escalão, crianças com mais de 72 meses</span><b>sem direito</b></div>";
+ h+="<div><span>Total em 12 meses</span><b>"+eur(r.totalAnual)+"</b></div>";
+ $("abR").innerHTML=h;}
+["abRend","abN1","abN2","abN3","abMono"].forEach(function(i){$(i).addEventListener("input",ab);$(i).addEventListener("change",ab)});ab();
+
+</script>
+</body>
+</html>

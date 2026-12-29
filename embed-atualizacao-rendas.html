@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de atualização de rendas — versão incorporável | TudoCalculado.pt</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://tudocalculado.pt/atualizacao-rendas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--navy:#07152b;--blue:#168bd2;--cyan:#32c5f4;--ink:#122033;--muted:#607086;--line:#e2e9f1;--bg:#f4f7fb;--card:#fff;--shadow:0 12px 35px rgba(11,31,63,.08)}
+*{box-sizing:border-box}body{margin:0;background:transparent;color:var(--ink);font:400 16px/1.6 "DM Sans",system-ui,sans-serif;padding:10px}
+a{color:var(--blue)}button,input,select{font:inherit}h1{font:800 20px Manrope,system-ui,sans-serif;color:var(--navy);margin:4px 0 2px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.92rem}
+input,select{width:100%;padding:10px 11px;border:1px solid #cdd8e5;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:auto}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.res{background:linear-gradient(120deg,#07152b,#0b2850);color:#fff;border-radius:12px;padding:13px 15px;margin-top:14px}
+.res div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.res .big{font:800 1.3rem Manrope,sans-serif;color:var(--cyan);padding-bottom:6px}
+.btn{display:none}.credit{font-size:.82rem;color:var(--muted);margin-top:10px;text-align:right}.credit a{font-weight:700;text-decoration:none}
+.chart{margin-top:12px}.chart svg{max-width:460px;color:var(--muted)}.lg{font-size:.82rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}</style>
+</head>
+<body>
+<h1>Calculadora de atualização de rendas 2027</h1>
+<p class="sub">Calculadora gratuita, sem registo. Os valores ficam no teu navegador.</p>
+<div class="box">
+<div class="row"><div><label for="arRenda">Renda mensal atual (€)</label><input id="arRenda" type="number" inputmode="decimal" step="any" min="0" value="800"></div>
+<div><label for="arAno">Ano da atualização</label><select id="arAno">
+<option value="2027" selected>2027 — coeficiente 1,0256 (+2,56%)</option>
+<option value="2026">2026 — coeficiente 1,0224 (+2,24%)</option></select></div></div>
+<div><label for="arUltima">Mês/ano da última atualização ou do início do contrato (opcional)</label><input id="arUltima" type="month"></div>
+<div class="res" id="arR" aria-live="polite"></div><div id="arTab" style="margin-top:12px"></div>
+<p style="color:var(--muted);font-size:.88rem">Nova renda máxima pelo coeficiente oficial, com arredondamento para o cêntimo superior. A atualização exige um ano desde o início do contrato ou da última atualização e comunicação escrita com pelo menos 30 dias. <a target="_top" href="https://tudocalculado.pt/atualizacao-rendas">Versão completa e explicação</a>.</p></div>
+<p class="credit">por <a href="https://tudocalculado.pt/atualizacao-rendas" target="_top">TudoCalculado.pt</a></p>
+<script>
+var D=document.createElement("div");D.value="len";var $=function(i){return document.getElementById(i)||D};
+var eur=function(n){return n.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})};
+
+var AR_COEF={"2027":1.0256,"2026":1.0224};
+function calcRenda(renda,ano){
+ var coef=(ano>1&&ano<2)?ano:(AR_COEF[String(ano)]||0);
+ if(!(renda>0)||!coef)return {renda:renda||0,ano:ano,coeficiente:coef,novaRenda:0,aumentoMensal:0,aumentoAnual:0};
+ var nova=Math.ceil(renda*coef*100-1e-6)/100;
+ var aumento=Math.round((nova-renda)*100)/100;
+ return {renda:renda,ano:ano,coeficiente:coef,novaRenda:nova,aumentoMensal:aumento,aumentoAnual:Math.round(aumento*12*100)/100};}
+function arMesNome(d){return d.toLocaleDateString("pt-PT",{month:"long",year:"numeric"})}
+function arData(d){return d.toLocaleDateString("pt-PT",{day:"numeric",month:"long",year:"numeric"})}
+function arPrazo(mesAno,hoje){
+ if(!mesAno)return null;
+ var p=mesAno.split("-");var ano=parseInt(p[0],10),mes=parseInt(p[1],10);
+ if(!ano||!mes)return null;
+ var aniversario=new Date(ano+1,mes-1,1);
+ var aviso=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()+30);
+ var efeitos=aniversario>aviso?aniversario:aviso;
+ return {aniversario:aniversario,jaPassou:aniversario<=hoje,efeitos:efeitos};}
+function ar(){
+ var renda=parseFloat($("arRenda").value)||0,ano=$("arAno").value;
+ if(renda<=0){$("arR").textContent="Indica a renda mensal atual.";$("arTab").innerHTML="";return}
+ var r=calcRenda(renda,ano);
+ var pct=((r.coeficiente-1)*100).toLocaleString("pt-PT",{minimumFractionDigits:2,maximumFractionDigits:2});
+ var coefTxt=r.coeficiente.toLocaleString("pt-PT",{minimumFractionDigits:4,maximumFractionDigits:4});
+ var h="<div class='big'><span>Nova renda máxima em "+ano+"</span><span>"+eur(r.novaRenda)+"</span></div>";
+ h+="<div><span>Coeficiente oficial</span><b>"+coefTxt+" (+"+pct+"%)</b></div>";
+ h+="<div><span>Aumento mensal máximo</span><b>+"+eur(r.aumentoMensal)+"</b></div>";
+ h+="<div><span>Aumento anual máximo</span><b>+"+eur(r.aumentoAnual)+"</b></div>";
+ var pz=arPrazo($("arUltima").value,new Date());
+ if(pz){
+  if(pz.jaPassou)h+="<div><span>Prazo de 1 ano</span><b>já decorreu (pelo mês indicado)</b></div>";
+  else h+="<div><span>Prazo de 1 ano</span><b>só se completa em "+arMesNome(pz.aniversario)+"</b></div>";
+  h+="<div><span>Efeitos mais cedo (aprox.)</span><b>"+arData(pz.efeitos)+"</b></div>";
+ }
+ $("arR").innerHTML=h;
+ var nota=pz?"<p style='color:var(--muted);font-size:.9rem'>Datas aproximadas a partir do mês/ano indicado: o prazo de um ano conta-se do dia exato do início do contrato ou da última atualização, e a comunicação escrita do senhorio tem de chegar pelo menos 30 dias antes da data de efeitos.</p>":"";
+ var tab="<h3>Tabela rápida — "+ano+" (coeficiente "+coefTxt+")</h3>";
+ [500,750,1000,1500].forEach(function(v){var t=calcRenda(v,ano);
+  tab+="<div style='display:flex;justify-content:space-between;gap:12px;padding:3px 0'><span>"+eur(v)+" →</span><b>"+eur(t.novaRenda)+" (+"+eur(t.aumentoMensal)+"/mês)</b></div>";});
+ $("arTab").innerHTML=tab+nota;}
+["arRenda","arAno","arUltima"].forEach(function(i){$(i).addEventListener("input",ar);$(i).addEventListener("change",ar)});ar();
+
+</script>
+</body>
+</html>

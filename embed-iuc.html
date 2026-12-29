@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora do IUC 2026 — versão incorporável | TudoCalculado.pt</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://tudocalculado.pt/iuc">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--navy:#07152b;--blue:#168bd2;--cyan:#32c5f4;--ink:#122033;--muted:#607086;--line:#e2e9f1;--bg:#f4f7fb;--card:#fff;--shadow:0 12px 35px rgba(11,31,63,.08)}
+*{box-sizing:border-box}body{margin:0;background:transparent;color:var(--ink);font:400 16px/1.6 "DM Sans",system-ui,sans-serif;padding:10px}
+a{color:var(--blue)}button,input,select{font:inherit}h1{font:800 20px Manrope,system-ui,sans-serif;color:var(--navy);margin:4px 0 2px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.92rem}
+input,select{width:100%;padding:10px 11px;border:1px solid #cdd8e5;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:auto}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.res{background:linear-gradient(120deg,#07152b,#0b2850);color:#fff;border-radius:12px;padding:13px 15px;margin-top:14px}
+.res div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.res .big{font:800 1.3rem Manrope,sans-serif;color:var(--cyan);padding-bottom:6px}
+.btn{display:none}.credit{font-size:.82rem;color:var(--muted);margin-top:10px;text-align:right}.credit a{font-weight:700;text-decoration:none}
+.chart{margin-top:12px}.chart svg{max-width:460px;color:var(--muted)}.lg{font-size:.82rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}</style>
+</head>
+<body>
+<h1>Calculadora do IUC 2026</h1>
+<p class="sub">Calculadora gratuita, sem registo. Os valores ficam no teu navegador.</p>
+<div class="box">
+<div class="row"><div><label for="iucAno">Ano da 1.ª matrícula</label><input id="iucAno" type="number" inputmode="numeric" step="1" min="1950" max="2026" value="2019"></div>
+<div><label for="iucMes">Mês da 1.ª matrícula</label><select id="iucMes"><option value="1">janeiro</option><option value="2">fevereiro</option><option value="3" selected>março</option><option value="4">abril</option><option value="5">maio</option><option value="6">junho</option><option value="7">julho</option><option value="8">agosto</option><option value="9">setembro</option><option value="10">outubro</option><option value="11">novembro</option><option value="12">dezembro</option></select></div></div>
+<div class="row"><div><label for="iucComb">Combustível</label><select id="iucComb">
+<option value="gasolina" selected>Gasolina</option><option value="gasoleo">Gasóleo (diesel)</option>
+<option value="eletrico">Elétrico (100%)</option><option value="outro">Outro (GPL, etc.)</option></select></div>
+<div><label for="iucCil">Cilindrada (cm³)</label><input id="iucCil" type="number" inputmode="numeric" step="1" min="0" value="1395"></div></div>
+<div class="row"><div><label for="iucCO2">Emissões de CO2 (g/km)</label><input id="iucCO2" type="number" inputmode="numeric" step="1" min="0" value="109"></div>
+<div><label for="iucCiclo">Ciclo de homologação do CO2</label><select id="iucCiclo">
+<option value="NEDC">NEDC (carros mais antigos)</option><option value="WLTP" selected>WLTP (desde finais de 2018)</option></select></div></div>
+<p id="iucHint" style="color:var(--muted);font-size:.9rem;margin-top:10px"></p>
+<div class="res" id="iucR" aria-live="polite"></div>
+<p style="color:var(--muted);font-size:.88rem">Estimativa com as taxas de 2026 (categorias A e B). <a target="_top" href="https://tudocalculado.pt/iuc">Versão completa e explicação</a>.</p></div>
+<p class="credit">por <a href="https://tudocalculado.pt/iuc" target="_top">TudoCalculado.pt</a></p>
+<script>
+var D=document.createElement("div");D.value="len";var $=function(i){return document.getElementById(i)||D};
+var eur=function(n){return n.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})};
+
+/* ===== IUC 2026 — função pura (categorias A e B, ligeiros até 2500 kg) =====
+   Taxas: Código do IUC, arts. 9.º e 10.º (redação da Lei n.º 82/2023);
+   OE2026 (Lei n.º 73-A/2025) manteve taxas e adicional do gasóleo (art. 94.º). */
+var IUC_B_CIL=[[1250,31.77],[1750,63.74],[2500,127.35],[Infinity,435.84]];
+var IUC_B_CO2_NEDC=[[120,65.15],[180,97.63],[250,212.04],[Infinity,363.25]];
+var IUC_B_CO2_WLTP=[[140,65.15],[205,97.63],[260,212.04],[Infinity,363.25]];
+var IUC_B_ADIC_CO2=[0,0,31.77,63.74]; /* 3.º e 4.º escalões, matrículas após 1/1/2017 */
+var IUC_B_ADIC_GASOLEO=[[1250,5.02],[1750,10.07],[2500,20.12],[Infinity,68.85]];
+var IUC_A_GASOLINA_LIM=[1000,1300,1750,2600,3500,Infinity];
+var IUC_A_GASOLINA=[[8.80,12.55,17.49,36.09,79.72,120.90],
+                    [12.55,22.45,34.87,83.49,156.54,263.11],
+                    [19.90,39.95,62.40,158.31,287.49,512.23]];
+var IUC_A_OUTROS_LIM=[1500,2000,3000,Infinity];
+var IUC_A_OUTROS=[[10.19,14.53,20.25,41.79],
+                  [14.53,26.00,40.38,96.68],
+                  [23.04,46.26,72.26,183.32]]; /* gasóleo/outros: adicional já incluído */
+function iucEscalao(tabela,valor){for(var i=0;i<tabela.length;i++){if(valor<=tabela[i][0])return i}return tabela.length-1}
+function iucPeriodoA(ano){return ano<=1989?0:(ano<=1995?1:2)}
+function calcIUC(ano,mes,combustivel,cilindrada,co2,ciclo){
+ var r={categoria:null,isento:false,motivo:"",compCilindrada:0,compCO2:0,adicionalCO2:0,
+        coeficiente:1,subtotal:0,adicionalGasoleo:0,total:0,escalaoCilindrada:-1,escalaoCO2:-1};
+ if(combustivel==="eletrico"){r.isento=true;r.motivo="Veículo 100% elétrico: isento de IUC.";return r}
+ if(ano<=1980){r.isento=true;r.motivo="Primeira matrícula até 1980: fora do âmbito do IUC (isento).";return r}
+ var catB=(ano>2007)||(ano===2007&&mes>=7);
+ if(catB){
+  r.categoria="B";
+  r.escalaoCilindrada=iucEscalao(IUC_B_CIL,cilindrada);
+  r.compCilindrada=IUC_B_CIL[r.escalaoCilindrada][1];
+  var tabCO2=(ciclo==="WLTP")?IUC_B_CO2_WLTP:IUC_B_CO2_NEDC;
+  r.escalaoCO2=iucEscalao(tabCO2,co2);
+  r.compCO2=tabCO2[r.escalaoCO2][1];
+  if(ano>=2017)r.adicionalCO2=IUC_B_ADIC_CO2[r.escalaoCO2];
+  r.coeficiente=(ano===2007)?1.00:(ano===2008)?1.05:(ano===2009)?1.10:1.15;
+  r.subtotal=(r.compCilindrada+r.compCO2+r.adicionalCO2)*r.coeficiente;
+  if(combustivel==="gasoleo")r.adicionalGasoleo=IUC_B_ADIC_GASOLEO[iucEscalao(IUC_B_ADIC_GASOLEO,cilindrada)][1];
+  r.total=r.subtotal+r.adicionalGasoleo;
+ }else{
+  r.categoria="A";
+  var p=iucPeriodoA(ano),i;
+  if(combustivel==="gasolina"){
+   for(i=0;i<IUC_A_GASOLINA_LIM.length;i++){if(cilindrada<=IUC_A_GASOLINA_LIM[i])break}
+   r.escalaoCilindrada=i;r.compCilindrada=IUC_A_GASOLINA[p][i];
+  }else{
+   for(i=0;i<IUC_A_OUTROS_LIM.length;i++){if(cilindrada<=IUC_A_OUTROS_LIM[i])break}
+   r.escalaoCilindrada=i;r.compCilindrada=IUC_A_OUTROS[p][i];
+  }
+  r.subtotal=r.compCilindrada;r.total=r.compCilindrada;
+ }
+ r.total=Math.round(r.total*100)/100;
+ return r;
+}
+var IUC_MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+function iuc(){
+ var ano=parseInt($("iucAno").value,10),mes=parseInt($("iucMes").value,10)||1;
+ var comb=$("iucComb").value,cil=parseFloat($("iucCil").value),co2=parseFloat($("iucCO2").value);
+ var ciclo=$("iucCiclo").value,out=$("iucR"),hint=$("iucHint");
+ var catB=ano>2007||(ano===2007&&mes>=7);
+ if(hint){
+  if(comb==="eletrico")hint.textContent="Elétrico puro: isento — cilindrada e CO2 não são precisos.";
+  else if(ano<=1980)hint.textContent="Matrícula até 1980: isento de IUC.";
+  else if(catB)hint.textContent="Categoria B (matrícula desde julho de 2007): contam cilindrada, CO2 e o coeficiente do ano.";
+  else hint.textContent="Categoria A (matrícula entre 1981 e junho de 2007): só conta a cilindrada e o combustível — o CO2 não entra.";
+ }
+ if(!ano||ano<1950||ano>2026){out.textContent="Indica o ano da primeira matrícula (até 2026; as taxas são as de 2026).";return}
+ if(comb!=="eletrico"&&ano>1980&&!(cil>0)){out.textContent="Indica a cilindrada em cm³ (campo P.1 do Documento Único Automóvel).";return}
+ if(catB&&comb!=="eletrico"&&!(co2>=0)){out.textContent="Indica as emissões de CO2 em g/km (campo V.7 do documento) e o ciclo NEDC ou WLTP.";return}
+ var r=calcIUC(ano,mes,comb,cil||0,co2||0,ciclo);
+ var h="<div class='big'><span>IUC anual estimado (2026)</span><span>"+eur(r.total)+"</span></div>";
+ if(r.isento){h+="<div><span>"+r.motivo+"</span><b>0,00 €</b></div>";}
+ else if(r.categoria==="B"){
+  h+="<div><span>Categoria</span><b>B — matrícula desde julho de 2007</b></div>";
+  h+="<div><span>Componente cilindrada ("+cil+" cm³)</span><b>"+eur(r.compCilindrada)+"</b></div>";
+  h+="<div><span>Componente CO2 ("+co2+" g/km, "+ciclo+")</span><b>"+eur(r.compCO2)+"</b></div>";
+  if(r.adicionalCO2>0)h+="<div><span>Adicional CO2 (matrícula a partir de 2017)</span><b>+"+eur(r.adicionalCO2)+"</b></div>";
+  h+="<div><span>Coeficiente do ano ("+ano+")</span><b>× "+r.coeficiente.toFixed(2).replace(".",",")+"</b></div>";
+  h+="<div><span>Subtotal</span><b>"+eur(Math.round(r.subtotal*100)/100)+"</b></div>";
+  if(r.adicionalGasoleo>0)h+="<div><span>Adicional do gasóleo</span><b>+"+eur(r.adicionalGasoleo)+"</b></div>";
+ }else{
+  h+="<div><span>Categoria</span><b>A — matrícula entre 1981 e junho de 2007</b></div>";
+  h+="<div><span>Taxa por cilindrada ("+cil+" cm³, "+(comb==="gasolina"?"gasolina":"gasóleo/outros, adicional incluído")+")</span><b>"+eur(r.compCilindrada)+"</b></div>";
+ }
+ if(!r.isento)h+="<div><span>Em 2026, paga-se até ao fim de</span><b>"+IUC_MESES[mes-1]+" (mês da matrícula)</b></div>";
+ out.innerHTML=h;
+}
+["iucAno","iucMes","iucComb","iucCil","iucCO2","iucCiclo"].forEach(function(i){$(i).addEventListener("input",iuc);$(i).addEventListener("change",iuc)});iuc();
+
+</script>
+</body>
+</html>
