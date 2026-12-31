@@ -37,6 +37,7 @@ input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{ou
 <div class="row"><div><label for="slForma">Subsídio pago em</label><select id="slForma"><option value="dinheiro" selected>Dinheiro (isento até 6,15 €/dia)</option><option value="cartao">Cartão/vale de refeição (isento até 10,46 €/dia)</option></select></div>
 <div><label for="slMetodo">Retenção de IRS</label><select id="slMetodo"><option value="tabela" selected>Tabela oficial de 2026</option><option value="manual">Taxa manual do meu recibo (%)</option></select></div></div>
 <div id="slManualBox" style="display:none"><label for="slManual">Taxa de retenção do recibo (%)</label><input id="slManual" type="number" inputmode="decimal" step="any" min="0" max="100" value="10"></div>
+<label style="font-weight:500"><input id="slNov" type="checkbox"> Pagamento entre 1 e 30 de novembro de 2026, no continente — retenção a metade (Despacho n.º 12523-A/2026; já terminou, serve para conferires esse recibo)</label>
 <div class="res" id="slR"></div><div class="chart" id="slG"></div>
 </div>
 <p class="credit">por <a href="https://tudocalculado.pt/salario-liquido" target="_top">TudoCalculado.pt</a></p>
@@ -99,30 +100,33 @@ function slRetencao(reg,sit,dep,defic,R){
   if(r[0]===null||R<=r[0]){var taxa=r[1];
    if(dep>=3&&reg==="continente")taxa=Math.max(0,taxa-1);
    var parc=Array.isArray(r[2])?r[1]/100*r[2][0]*(r[2][1]-R):r[2];
-   return {valor:Math.max(0,R*taxa/100-parc-r[3]*dep),tabela:tab,taxa:taxa};}}
+   return {valor:Math.max(0,R*taxa/100-parc-r[3]*dep),tabela:tab,taxa:taxa,limitePenultimo:rows[rows.length-2][0]};}}
  return null;}
 function sl(){var g=function(i){return parseFloat($(i).value)||0};
  var b=g("slB"),dep=Math.max(0,Math.round(g("slDep"))),reg=$("slReg").value,sit=$("slSit").value;
- var defic=$("slDef").checked,metodo=$("slMetodo").value;
+ var defic=$("slDef").checked,metodo=$("slMetodo").value,nov=$("slNov").checked,avisoNov="";
  $("slManualBox").style.display=metodo==="manual"?"block":"none";
  if(b<=0){$("slR").textContent="Indica o salário bruto.";$("slG").innerHTML="";return}
  var limite=$("slForma").value==="cartao"?10.455:6.15;
  var subDia=g("slA"),dias=g("slD"),sub=subDia*dias;
  var excedente=Math.max(0,subDia-limite)*dias;
  var base=b+excedente,ss=base*0.11,ret,nota="";
- if(metodo==="manual"){ret=base*g("slManual")/100;nota="taxa manual de "+g("slManual")+"%";}
+ if(metodo==="manual"){ret=base*g("slManual")/100;nota="taxa manual de "+g("slManual")+"%";if(nov)avisoNov="Com taxa manual não aplicamos a metade de novembro: mete a taxa que veio no recibo.";}
  else{var rr=slRetencao(reg,sit,dep,defic,base);
   if(!rr){$("slR").innerHTML="<div>As tabelas de deficiência dos Açores e da Madeira ainda não estão nesta calculadora. Usa a opção «Taxa manual do meu recibo».</div>";$("slG").innerHTML="";return}
-  ret=rr.valor;nota="tabela "+rr.tabela+" de 2026, taxa marginal "+rr.taxa.toLocaleString("pt-PT")+"%";}
+  ret=rr.valor;nota="tabela "+rr.tabela+" de 2026, taxa marginal "+rr.taxa.toLocaleString("pt-PT")+"%";
+  if(nov){if(reg==="continente"&&base<=rr.limitePenultimo){ret=ret/2;nota+="; metade em novembro de 2026 (Despacho n.º 12523-A/2026)";}
+   else avisoNov=reg!=="continente"?"O Despacho n.º 12523-A/2026 é só para o continente (Açores e Madeira têm enquadramentos próprios), por isso a retenção não foi reduzida a metade.":"Acima do limite do penúltimo escalão da tabela ("+eur(rr.limitePenultimo)+") não há redução a metade, por isso a retenção ficou inteira.";}}
  var liq=b-ss-ret+sub;
  $("slR").innerHTML="<div class='big'><span>Salário líquido estimado</span><span>"+eur(liq)+"</span></div>"
  +"<div><span>Segurança Social (11%)</span><b>"+eur(ss)+"</b></div>"
  +"<div><span>Retenção de IRS ("+nota+")</span><b>"+eur(ret)+"</b></div>"
  +"<div><span>Subsídio de refeição</span><b>"+eur(sub)+"</b></div>"
  +(excedente>0?"<div><span>Parte do subsídio acima do limite isento (tributada)</span><b>"+eur(excedente)+"</b></div>":"")
+ +(avisoNov?"<div><span>"+avisoNov+"</span></div>":"")
  +"<div><span>Taxa efetiva de retenção</span><b>"+(base>0?(ret/base*100).toLocaleString("pt-PT",{maximumFractionDigits:1}):"0")+"%</b></div>";
  bars("slG",["Salário bruto"],[[Math.max(b-ss-ret,0)],[ss],[ret]],["#4f86c6","#f0b429","#8a97a8"],["Líquido sem subsídio","Segurança Social","IRS"])}
-["slB","slReg","slSit","slDep","slDef","slA","slD","slForma","slMetodo","slManual"].forEach(function(i){$(i).addEventListener("input",sl);$(i).addEventListener("change",sl)});sl();
+["slB","slReg","slSit","slDep","slDef","slA","slD","slForma","slMetodo","slManual","slNov"].forEach(function(i){$(i).addEventListener("input",sl);$(i).addEventListener("change",sl)});sl();
 function bars(id,cats,ser,cols,leg){var el=$(id);if(el===D)return;var W=320,H=170,pl=8,pb=22,n=cats.length,bw=Math.min(30,(W-pl*2)/n*0.7),mx=0,g="",i,t;
 for(i=0;i<n;i++){t=0;ser.forEach(function(s){t+=s[i]});mx=Math.max(mx,t)}
 for(i=0;i<n;i++){var x=pl+(W-pl*2)/n*(i+0.5)-bw/2,y=H-pb;ser.forEach(function(s,k){var h=mx?s[i]/mx*(H-pb-8):0;y-=h;g+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+cols[k]+'"/>'});

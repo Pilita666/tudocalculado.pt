@@ -95,22 +95,26 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <main class="w">
 <section class="on"><h1>Subsídio de Natal e de férias líquido</h1>
 <p class="lead">Quanto recebes mesmo de subsídio de Natal ou de férias, depois da Segurança Social e da retenção de IRS autónoma.</p>
-<p style="color:var(--muted);font-size:.92rem">Última atualização: 29 de dezembro de 2026</p>
+<p style="color:var(--muted);font-size:.92rem">Última atualização: 31 de dezembro de 2026</p>
 <div class="box">
 <div class="row"><div><label for="snBase">Retribuição base mensal (€)</label><input id="snBase" type="number" inputmode="decimal" min="0" step="any" value="1200"></div>
 <div><label for="snTipo">Subsídio</label><select id="snTipo"><option value="natal" selected>Subsídio de Natal</option><option value="ferias">Subsídio de férias</option></select></div></div>
 <div class="row"><div><label for="snMeses">Meses de trabalho no ano (proporcional)</label><input id="snMeses" type="number" inputmode="numeric" min="0" max="12" step="any" value="12"></div>
 <div><label for="snRet">Taxa de retenção de IRS (%)</label><input id="snRet" type="number" inputmode="decimal" min="0" step="any" value="12"></div></div>
+<label style="font-weight:500"><input id="snNov" type="checkbox"> Subsídio de Natal pago entre 1 e 30 de novembro de 2026, no continente — retenção a metade (Despacho n.º 12523-A/2026; já terminou)</label>
 <p style="color:var(--muted);font-size:.9rem">Não sabes a tua taxa? Na <a href="/salario-liquido">calculadora de salário líquido</a>, mete o valor do subsídio como salário mensal: a retenção do subsídio é autónoma, ou seja, calcula-se sobre ele sozinho.</p>
 <div class="res" id="snR" aria-live="polite"></div>
 <button type="button" class="btn" id="sh">Partilhar esta simulação</button></div>
 <h2>Como funciona</h2>
 <p>No setor privado, o <strong>subsídio de Natal</strong> é igual a um mês de retribuição base e pago até <strong>15 de dezembro</strong> (Código do Trabalho, artigo 263.º), salvo acordo escrito de pagamento em duodécimos. O <strong>subsídio de férias</strong> é também, em regra, igual à retribuição base (artigo 264.º) e pago antes do início das férias. Quem trabalhou só parte do ano recebe a parte proporcional aos meses de trabalho.</p>
 <p>Dos dois subsídios desconta-se <strong>11% para a Segurança Social</strong> e há <strong>retenção de IRS autónoma</strong>: a taxa é a da tabela de retenção aplicada ao subsídio isolado, sem o somar ao salário desse mês (Código do IRS, artigo 99.º-C). Por isso a taxa costuma ser parecida com a do salário normal. O subsídio conta depois para o rendimento anual no IRS, onde se faz o acerto.</p>
+<h2>Subsídio de Natal pago em novembro de 2026</h2>
+<p>Se o subsídio de Natal foi <strong>pago entre 1 e 30 de novembro de 2026</strong>, no <strong>continente</strong>, a retenção foi <strong>metade</strong> da normal, pelo <strong>Despacho n.º 12523-A/2026, de 14 de outubro</strong> — o despacho diz expressamente que a metade se aplica também quando o pagamento inclui mais do que uma remuneração, como o subsídio de Natal. Ficou de fora quem tinha rendimento mensal acima do limite superior do penúltimo escalão da tabela aplicável, e os Açores e a Madeira têm enquadramentos próprios. Desde 1 de dezembro de 2026 voltou a retenção normal; a retificação de novembro podia ser feita nas retenções seguintes até ao fim de dezembro de 2026. Assinala a opção na calculadora para conferires esse recibo: no exemplo abaixo, a retenção de 144,00&nbsp;€ passaria a 72,00&nbsp;€ e o líquido a <strong>996,00&nbsp;€</strong>.</p>
 <h2>Exemplo</h2>
 <p>Base de 1&nbsp;200&nbsp;€, ano completo e retenção ilustrativa de 12%: subsídio bruto de 1&nbsp;200,00&nbsp;€, menos 132,00&nbsp;€ de Segurança Social (11%) e 144,00&nbsp;€ de retenção, dá <strong>924,00&nbsp;€ líquidos</strong>.</p>
 <h2>Fontes oficiais</h2><ul>
 <li>Código do Trabalho, artigos 263.º (subsídio de Natal) e 264.º (subsídio de férias).</li>
+<li>Novembro de 2026: <a href="https://diariodarepublica.pt/dr/detalhe/despacho/12523-a-2026-1180337885" target="_blank" rel="noopener">Despacho n.º 12523-A/2026, de 14 de outubro (Diário da República)</a>.</li>
 <li>Código do IRS, artigo 99.º-C (retenção autónoma dos subsídios); <a href="/guia-subsidio-de-natal">guia do subsídio de Natal do TudoCalculado</a>.</li>
 <li><a href="/salario-liquido">Salário líquido 2026</a> — tabelas oficiais de retenção para encontrares a tua taxa.</li></ul>
 <p>Resultado indicativo. Diuturnidades, outras componentes da retribuição e regimes especiais podem alterar o valor.</p></section>
@@ -126,14 +130,15 @@ footer p{font-size:12px;color:#91a5bd;max-width:600px}footer a{color:#c1d0e2;tex
 <script>
 var D=document.createElement("div");var $=function(i){return document.getElementById(i)||D};var eur=function(n){return n.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})};
 
-function calcSubsidio(base,meses,ret){var bruto=base*Math.min(12,Math.max(0,meses))/12;var ss=bruto*0.11;var irs=bruto*ret/100;return {bruto:bruto,ss:ss,irs:irs,liquido:bruto-ss-irs}}
-function sn(){var g=function(i){return parseFloat($(i).value)||0};var r=calcSubsidio(g("snBase"),g("snMeses"),g("snRet"));
+function calcSubsidio(base,meses,ret,metade){var bruto=base*Math.min(12,Math.max(0,meses))/12;var ss=bruto*0.11;var irs=bruto*ret/100*(metade?0.5:1);return {bruto:bruto,ss:ss,irs:irs,liquido:bruto-ss-irs}}
+function sn(){var g=function(i){return parseFloat($(i).value)||0};var metade=$("snNov").checked&&$("snTipo").value==="natal";var r=calcSubsidio(g("snBase"),g("snMeses"),g("snRet"),metade);
  var nome=$("snTipo").value==="natal"?"Subsídio de Natal líquido":"Subsídio de férias líquido";
  $("snR").innerHTML="<div class='big'><span>"+nome+"</span><span>"+eur(r.liquido)+"</span></div>"
  +"<div><span>Valor bruto</span><b>"+eur(r.bruto)+"</b></div>"
  +"<div><span>Segurança Social (11%)</span><b>−"+eur(r.ss)+"</b></div>"
- +"<div><span>Retenção de IRS ("+g("snRet").toLocaleString("pt-PT")+"%)</span><b>−"+eur(r.irs)+"</b></div>";}
-["snBase","snTipo","snMeses","snRet"].forEach(function(i){$(i).addEventListener("input",sn);$(i).addEventListener("change",sn)});sn();
+ +"<div><span>Retenção de IRS ("+g("snRet").toLocaleString("pt-PT")+"%"+(metade?", metade em novembro de 2026":"")+")</span><b>−"+eur(r.irs)+"</b></div>"
+ +($("snNov").checked&&$("snTipo").value!=="natal"?"<div><span>A metade de novembro de 2026 aqui só se aplica ao subsídio de Natal pago nesse mês, no continente.</span></div>":"");}
+["snBase","snTipo","snMeses","snRet","snNov"].forEach(function(i){$(i).addEventListener("input",sn);$(i).addEventListener("change",sn)});sn();
 
 
 (function(){var b=document.getElementById("sh");if(!b)return;var f=document.querySelectorAll(".box input,.box select");
